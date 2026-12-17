@@ -219,10 +219,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .end-card,.col-card{transform-origin:center;transform:scale(var(--cu))}
 
 @media (max-width:860px), (max-height:540px){
-  #topBar{padding:5px 8px;gap:4px}
-  .my-badge{font-size:calc(0.84rem * var(--u));padding:3px 8px}
-  .date-box{font-size:calc(0.8rem * var(--u));padding:3px 6px}
-  .res-pill{font-size:calc(0.76rem * var(--u));padding:2px 6px}
+  #topBar{padding:4px 6px;gap:4px;background:transparent!important;border-bottom:none!important;backdrop-filter:none!important;pointer-events:none}
+  .hud-left,.hud-right{pointer-events:auto;gap:4px}
+  .hud-res{pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px}
+  .hud-res::-webkit-scrollbar{display:none}
+  .my-badge{font-size:calc(0.82rem * var(--u));padding:3px 7px;background:rgba(12,18,30,0.68)}
+  .date-box{font-size:calc(0.78rem * var(--u));padding:3px 6px;background:rgba(12,18,30,0.62)}
+  .res-pill{font-size:calc(0.74rem * var(--u));padding:2px 6px;background:rgba(10,16,28,0.45);text-shadow:0 1px 3px #000}
   .spd-btn{font-size:calc(0.76rem * var(--u));padding:4px 7px}
   #sidePanel{width:min(340px, calc(100vw - 16px));right:8px;top:auto;bottom:54px;height:46vh;border-radius:13px}
   #sidePanel.collapsed{height:40px;bottom:54px}
@@ -295,8 +298,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 @keyframes birdsShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
 @media (max-height:500px) and (orientation:landscape){
-  #sidePanel{top:52px;bottom:8px;height:auto;width:min(300px, 44vw)}
-  #sidePanel.collapsed{top:52px;bottom:auto;height:40px}
+  #sidePanel{top:68px;bottom:8px;height:auto;width:min(300px, 44vw)}
+  #sidePanel.collapsed{top:68px;bottom:auto;height:40px}
   .sel-bottom{flex-direction:row;align-items:flex-end;justify-content:flex-end}
   .sel-preview{width:48%;max-height:66vh}
   .title-box{padding:14px 18px}
@@ -1323,6 +1326,19 @@ function getBirthControlCost(n){
   return tenPct <= 300 ? 360 : Math.round(tenPct); // 국고 10%가 300 이하이면 무조건 360
 }
 const fmtPop = m => m >= 10000 ? (m / 10000).toFixed(2) + '억명' : Math.round(m).toLocaleString() + '만명';
+function fmtRes(val){
+  const n = Math.trunc(Number(val) || 0);
+  const sign = n < 0 ? '-' : '';
+  const a = Math.abs(n);
+  if(a >= 1e12) return sign + (Math.floor(a / 1e10) / 100).toLocaleString() + '조';
+  if(a >= 1e8)  return sign + (Math.floor(a / 1e6) / 100).toLocaleString() + '억';
+  if(a >= 1e4)  return sign + (Math.floor(a / 1e2) / 100).toLocaleString() + '만';
+  return sign + a.toLocaleString();
+}
+function fmtDelta(val){
+  const n = Math.trunc(Number(val) || 0);
+  return (n >= 0 ? '+' : '') + fmtRes(n);
+}
 function relLabel(v){
   if(v >= 65) return { txt:'혈맹·우호', col:'#2ecc71' };
   if(v >= 25) return { txt:'우호적', col:'#7ee787' };
@@ -2808,7 +2824,7 @@ function startSpectator(){
 // ⚡ 관전 신 모드: 특정 나라 군사력/자원/전쟁 자유 조작 함수
 function specMod(id, field, delta, minV = 0, maxV = 99999){
   const n = nationById[id]; if(!n || !n.alive) return;
-  if(field === 'money'){ n.res.money = Math.max(0, Math.min(999999, n.res.money + delta)); }
+  if(field === 'money'){ n.res.money = Math.max(0, Math.min(999e12, n.res.money + delta)); }
   else if(field === 'allRes'){ ['wood','oil','ore','food'].forEach(k => n.res[k] = Math.max(0, n.res[k] + delta)); }
   else { n[field] = Math.max(minV, Math.min(maxV, +(n[field] + delta).toFixed(1))); }
   updateTopHUD(); renderSidePanel();
@@ -2892,15 +2908,15 @@ function updateTopHUD(){
   const myColPx = nations.filter(n => n.alive && n.colonyOf === playerId).reduce((s, n) => s + n.pixels, 0);
   document.getElementById('hudMyNation').textContent = `${me.flag} ${me.name}`;
   document.getElementById('hudConq').textContent = `${(((me.pixels + myColPx) / Math.max(1, totalLandPixels)) * 100).toFixed(1)}%`;
-  const fmtD = v => `<small class="${v < 0 ? 'neg' : ''}">${v >= 0 ? '+'+v : v}</small>`;
+  const fmtD = v => `<small class="${v < 0 ? 'neg' : ''}">${fmtDelta(v)}</small>`;
   const hapCol = me.happiness >= 70 ? '#55efc4' : (me.happiness >= 45 ? '#ffd23f' : '#ff6b6b');
   document.getElementById('hudResources').innerHTML = `
     <div class="res-pill" style="border-color:${hapCol}">😊 <b style="color:${hapCol}">${Math.round(me.happiness)}%</b></div>
-    <div class="res-pill">💰 ${Math.floor(me.res.money).toLocaleString()} ${fmtD(p.money)}</div>
-    <div class="res-pill">🪵 ${Math.floor(me.res.wood)} ${fmtD(p.wood)}</div>
-    <div class="res-pill">🛢️ ${Math.floor(me.res.oil)} ${fmtD(p.oil)}</div>
-    <div class="res-pill">⛏️ ${Math.floor(me.res.ore)} ${fmtD(p.ore)}</div>
-    <div class="res-pill">🌾 ${Math.floor(me.res.food)} ${fmtD(p.food)}</div>
+    <div class="res-pill">💰 ${fmtRes(me.res.money)} ${fmtD(p.money)}</div>
+    <div class="res-pill">🪵 ${fmtRes(me.res.wood)} ${fmtD(p.wood)}</div>
+    <div class="res-pill">🛢️ ${fmtRes(me.res.oil)} ${fmtD(p.oil)}</div>
+    <div class="res-pill">⛏️ ${fmtRes(me.res.ore)} ${fmtD(p.ore)}</div>
+    <div class="res-pill">🌾 ${fmtRes(me.res.food)} ${fmtD(p.food)}</div>
     <div class="res-pill" style="border-color:rgba(255,82,82,0.55)">⚔️ <b>${getCombatPower(me).toLocaleString()}</b></div>
     <div class="res-pill" style="border-color:rgba(56,189,248,0.45)">${year < 1900 ? '⛵' : '🚢'} ${me.ships}척</div>`;
 }
@@ -3016,11 +3032,11 @@ function renderSidePanel(){
       <div class="sec-box">
         <div class="sec-title"><span>📦 보유 &amp; 월 생산 자원</span></div>
         <div class="chip-list">
-          <span class="chip chip-prod">💰 ${Math.floor(target.res.money).toLocaleString()} (${p.money>=0?'+'+p.money:p.money})</span>
-          <span class="chip chip-prod">🪵 ${Math.floor(target.res.wood)} (+${p.wood})</span>
-          <span class="chip chip-prod">🛢️ ${Math.floor(target.res.oil)} (${p.oil>=0?'+'+p.oil:p.oil})</span>
-          <span class="chip chip-prod">⛏️ ${Math.floor(target.res.ore)} (+${p.ore})</span>
-          <span class="chip chip-prod">🌾 ${Math.floor(target.res.food)} (${p.food>=0?'+'+p.food:p.food})</span>
+          <span class="chip chip-prod">💰 ${fmtRes(target.res.money)} (${fmtDelta(p.money)})</span>
+          <span class="chip chip-prod">🪵 ${fmtRes(target.res.wood)} (${fmtDelta(p.wood)})</span>
+          <span class="chip chip-prod">🛢️ ${fmtRes(target.res.oil)} (${fmtDelta(p.oil)})</span>
+          <span class="chip chip-prod">⛏️ ${fmtRes(target.res.ore)} (${fmtDelta(p.ore)})</span>
+          <span class="chip chip-prod">🌾 ${fmtRes(target.res.food)} (${fmtDelta(p.food)})</span>
         </div>
       </div>`;
     return;
@@ -3192,7 +3208,7 @@ function renderSidePanel(){
 
     body.innerHTML = `
       <div class="sec-box">
-        <div class="sec-title"><span>🚢 수입 · 수출 상대국 선택</span><span>💰 ${Math.floor(me.res.money).toLocaleString()}</span></div>
+        <div class="sec-title"><span>🚢 수입 · 수출 상대국 선택</span><span>💰 ${fmtRes(me.res.money)}</span></div>
         <select class="styled-sel" onchange="tradePartnerId=this.value;renderSidePanel()">
           ${partners.map(n => `<option value="${n.id}" ${n.id === tradePartnerId ? 'selected' : ''}>${n.flag} ${n.name} (우호 ${getRel(playerId,n.id)>=0?'+'+getRel(playerId,n.id):getRel(playerId,n.id)} · 거래 ${tradeCounts[playerId][n.id]||0}회)</option>`).join('')}
         </select>
@@ -3209,7 +3225,7 @@ function renderSidePanel(){
             const buyC = Math.max(10, Math.round(t.buy * 5 * (1 - rb - ob * 0.5)));
             const sellE = Math.round(t.sell * 5 * (1 + rb + ob + (k==='oil'&&inOrg(playerId,'opec')?0.25:0)));
             return `<div class="trade-row">
-              <div><b>${t.icon} ${t.name}</b> <span style="color:var(--sub);font-size:0.74rem">(보유 ${Math.floor(me.res[k])})</span>
+              <div><b>${t.icon} ${t.name}</b> <span style="color:var(--sub);font-size:0.74rem">(보유 ${fmtRes(me.res[k])})</span>
                 <div style="font-size:0.72rem;color:var(--sub)">수입 💰${buyC} / 수출 💰${sellE} (50단위 · 우호 +4)</div></div>
               <div style="display:flex;gap:4px">
                 <button class="btn btn-blue" style="padding:5px 8px;font-size:0.74rem" onclick="tradeWithNation('${pt.id}','${k}','buy',50)">수입</button>
