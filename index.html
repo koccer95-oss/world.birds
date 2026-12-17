@@ -25,22 +25,25 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 #mapCanvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #mapCanvas:active{cursor:grabbing}
 
-/* 상단 HUD */
+/* 상단 HUD — 검은 배너 제거 & 터치 통과 */
 #topBar{
   position:fixed;top:0;left:0;right:0;z-index:30;
-  display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 12px;background:rgba(7,12,22,0.92);
-  border-bottom:2px solid rgba(255,210,63,0.35);backdrop-filter:blur(8px);
+  display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 10px;background:transparent!important;
+  border-bottom:none!important;backdrop-filter:none!important;pointer-events:none;
 }
-.hud-left,.hud-res,.hud-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hud-left,.hud-res{display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:none}
+.hud-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:auto}
 .my-badge{
-  display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:10px;
-  background:rgba(255,210,63,0.14);border:1.5px solid var(--gold);font-weight:900;font-size:0.95rem;
+  display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:10px;
+  background:transparent!important;border:1.5px solid var(--gold);font-weight:900;font-size:0.9rem;
+  text-shadow:0 1px 4px #000,0 0 8px #000;
 }
 .res-pill{
-  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;
-  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
-  font-size:0.84rem;font-weight:700;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:8px;
+  background:transparent!important;border:none!important;
+  font-size:0.82rem;font-weight:800;white-space:nowrap;
+  text-shadow:0 1px 4px #000,0 0 6px #000;
 }
 .res-pill small{color:#7ee787;font-size:0.74rem;font-weight:700}
 .res-pill small.neg{color:#ff7675}
@@ -220,12 +223,11 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 
 @media (max-width:860px), (max-height:540px){
   #topBar{padding:4px 6px;gap:4px;background:transparent!important;border-bottom:none!important;backdrop-filter:none!important;pointer-events:none}
-  .hud-left,.hud-right{pointer-events:auto;gap:4px}
-  .hud-res{pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px}
-  .hud-res::-webkit-scrollbar{display:none}
-  .my-badge{font-size:calc(0.82rem * var(--u));padding:3px 7px;background:rgba(12,18,30,0.68)}
-  .date-box{font-size:calc(0.78rem * var(--u));padding:3px 6px;background:rgba(12,18,30,0.62)}
-  .res-pill{font-size:calc(0.74rem * var(--u));padding:2px 6px;background:rgba(10,16,28,0.45);text-shadow:0 1px 3px #000}
+  .hud-left,.hud-res{pointer-events:none;gap:4px}
+  .hud-right{pointer-events:auto;gap:4px}
+  .my-badge{font-size:calc(0.8rem * var(--u));padding:2px 6px;background:transparent!important}
+  .date-box{font-size:calc(0.76rem * var(--u));padding:2px 5px;background:transparent!important;text-shadow:0 1px 4px #000}
+  .res-pill{font-size:calc(0.72rem * var(--u));padding:1px 4px;background:transparent!important;text-shadow:0 1px 4px #000,0 0 6px #000}
   .spd-btn{font-size:calc(0.76rem * var(--u));padding:4px 7px}
   #sidePanel{width:min(340px, calc(100vw - 16px));right:8px;top:auto;bottom:54px;height:46vh;border-radius:13px}
   #sidePanel.collapsed{height:40px;bottom:54px}
