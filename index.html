@@ -297,6 +297,25 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 }
 .title-start-btn:hover{transform:scale(1.05);box-shadow:0 0 38px rgba(255,210,63,0.85),0 5px 0 #9a6700}
 .title-start-btn:active{transform:translateY(3px) scale(0.97);box-shadow:0 2px 0 #9a6700}
+.title-sub-actions{
+  display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;
+}
+.portal-link-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;border-radius:999px;padding:9px 20px;font-weight:800;
+  font-size:0.86rem;color:#ffeaa7;background:rgba(241,196,15,0.14);
+  border:1.5px solid rgba(255,210,63,0.55);cursor:pointer;transition:0.16s;
+}
+.portal-link-btn:hover{background:rgba(241,196,15,0.28);transform:translateY(-1px)}
+.portal-link-btn.sm{padding:5px 13px;font-size:0.78rem}
+.load-title-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:999px;padding:9px 20px;font-family:inherit;font-weight:900;
+  font-size:0.86rem;color:#e0f2fe;background:rgba(56,189,248,0.18);
+  border:1.5px solid #38bdf8;cursor:pointer;transition:0.16s;
+}
+.load-title-btn:hover{background:rgba(56,189,248,0.32);transform:translateY(-1px)}
+.load-title-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
 @keyframes birdsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes birdsShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
@@ -331,6 +350,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     <button class="spd-btn" id="spd4" onclick="setSpeed(4)">4x</button>
     <button class="spd-btn" id="spd10" onclick="setSpeed(10)">10x</button>
     <button class="spd-btn" id="spd20" onclick="setSpeed(20)">20x</button>
+    <button class="spd-btn" style="border-color:#2ecc71;color:#86efac" onclick="saveGame()" title="현재 게임 저장">💾 저장</button>
+    <button class="spd-btn" style="border-color:#38bdf8;color:#7dd3fc" onclick="loadGame()" title="저장된 게임 불러오기">📂 불러오기</button>
     <button class="spd-btn" onclick="location.reload()" title="처음 화면으로">🔄</button>
   </div>
 </header>
@@ -379,6 +400,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
     <div class="game-main-title">👑 렌<span>:</span>세계의 지배자</div>
     <div class="game-main-sub">100개국 초대형 픽셀 세계 정복 · 2026 현대 &amp; 1500 역사 시뮬레이션 (v1.0)</div>
     <button class="title-start-btn" onclick="enterCountrySelect()">🌍 게임 시작</button>
+    <div class="title-sub-actions">
+      <button id="btnTitleLoad" class="load-title-btn" onclick="loadGame()" style="display:none">📂 저장된 게임 이어하기</button>
+      <a class="portal-link-btn" data-portal-link href="https://koccer95-oss.github.io/birds/" target="_blank" rel="noopener noreferrer">🦅 Birds 공식 포털 바로가기</a>
+    </div>
   </div>
 </div>
 
@@ -390,6 +415,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       <button class="era-btn on" id="eraModern" onclick="switchEraMode('modern')">🌐 2026년 현대 모드</button>
       <button class="era-btn" id="era1500" onclick="switchEraMode('1500')">⛵ 1500년 역사·식민지 모드</button>
       <button class="era-btn" style="border-color:#a855f7;background:rgba(168,85,247,0.24);color:#e9d5ff" onclick="startSpectator()">👁️ 관전 모드 시작 (군사력 조절·역사 관전)</button>
+    </div>
+    <div class="title-sub-actions" style="margin-top:8px">
+      <button id="btnSelectLoad" class="load-title-btn" style="padding:5px 13px;font-size:0.78rem;display:none" onclick="loadGame()">📂 저장 불러오기</button>
+      <a class="portal-link-btn sm" data-portal-link href="https://koccer95-oss.github.io/birds/" target="_blank" rel="noopener noreferrer">🦅 Birds 공식 포털 바로가기</a>
     </div>
   </div>
   <div class="sel-bottom">
@@ -4039,7 +4068,238 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 
+/* ============================================================================
+   10. 공식 포털 주소 & localStorage 저장 / 불러오기 (RLE 지도 압축)
+============================================================================ */
+// ※ Birds STUDIO 공식 포털 저장소 주소가 다르면 아래 URL 한 줄만 바꿔주세요!
+const BIRDS_PORTAL_URL = 'https://koccer95-oss.github.io/birds,games/';
+const SAVE_KEY = 'ren_world_conqueror_save_v1';
+
+function applyPortalLinks(){
+  document.querySelectorAll('[data-portal-link]').forEach(el => { el.href = BIRDS_PORTAL_URL; });
+}
+
+function encodeGridRLE(arr){
+  const out = [];
+  let cur = arr[0], cnt = 1;
+  for(let i = 1; i < arr.length; i++){
+    if(arr[i] === cur) cnt++;
+    else { out.push(cur + ':' + cnt); cur = arr[i]; cnt = 1; }
+  }
+  out.push(cur + ':' + cnt);
+  return out.join(',');
+}
+
+function decodeGridRLE(str, target){
+  const parts = str.split(',');
+  let idx = 0;
+  for(let p = 0; p < parts.length; p++){
+    const sep = parts[p].indexOf(':');
+    if(sep < 0) continue;
+    const val = parseInt(parts[p].slice(0, sep), 10);
+    const cnt = parseInt(parts[p].slice(sep + 1), 10);
+    for(let k = 0; k < cnt && idx < target.length; k++) target[idx++] = val;
+  }
+}
+
+function updateSaveButtons(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    const b1 = document.getElementById('btnTitleLoad');
+    const b2 = document.getElementById('btnSelectLoad');
+    if(!raw){
+      if(b1) b1.style.display = 'none';
+      if(b2) b2.style.display = 'none';
+      return;
+    }
+    const meta = JSON.parse(raw).meta || {};
+    const lbl = meta.label ? `📂 이어하기 (${meta.label})` : '📂 저장된 게임 이어하기';
+    if(b1){ b1.style.display = 'inline-flex'; b1.textContent = lbl; }
+    if(b2){ b2.style.display = 'inline-flex'; b2.textContent = lbl; }
+  }catch(e){}
+}
+
+function saveGame(){
+  if(phase !== 'play'){ showToast('게임 진행 중에만 저장할 수 있습니다.'); return; }
+  try{
+    const me = (!isSpectator && playerId) ? nationById[playerId] : null;
+    const label = isSpectator
+      ? `👁️ 관전 · ${year}년`
+      : `${me ? me.flag + ' ' + me.name : ''} · ${year}년 ${month}월`;
+
+    const relPairs = [], tcPairs = [], tpPairs = [], napPairs = [], allyPairs = [];
+    for(let i = 0; i < nations.length; i++){
+      const a = nations[i].id;
+      for(let j = i + 1; j < nations.length; j++){
+        const b = nations[j].id;
+        const rv = getRel(a, b);
+        if(rv !== 0) relPairs.push([a, b, rv]);
+        const tc = tradeCounts[a]?.[b] || 0;
+        if(tc > 0) tcPairs.push([a, b, tc]);
+        if(tradePacts[a]?.has(b)) tpPairs.push([a, b]);
+        if(napPacts[a]?.has(b)) napPairs.push([a, b]);
+        if(alliances[a]?.has(b)) allyPairs.push([a, b]);
+      }
+    }
+
+    const orgData = {};
+    ORGS.forEach(o => { orgData[o.id] = Array.from(o.members || []); });
+
+    const payload = {
+      v: 1,
+      meta: { label, savedAt: Date.now() },
+      eraMode, isSpectator, playerId, selectedId, tradePartnerId,
+      year, month, simSpeed,
+      firedHistEvents: Array.from(firedHistEvents),
+      gridRLE: encodeGridRLE(grid),
+      nations: nations.map(n => ({
+        id: n.id, name: n.name, flag: n.flag, alive: n.alive,
+        pop: n.pop, birth: n.birth, workPct: n.workPct, youthPct: n.youthPct, elderlyPct: n.elderlyPct,
+        tech: n.tech, infra: n.infra, welfare: n.welfare, happiness: n.happiness,
+        poverty: n.poverty, inequality: n.inequality, tactics: n.tactics, unrest: n.unrest, strikeMonths: n.strikeMonths,
+        ethPop: n.ethPop, ethCohorts: n.ethCohorts || [], conqueredIds: n.conqueredIds || [],
+        capX: n.capX, capY: n.capY, refugeesOut: n.refugeesOut, refugeesIn: n.refugeesIn,
+        colonyOf: n.colonyOf, warScore: n.warScore || 0,
+        soldiers: n.soldiers, tanks: n.tanks, planes: n.planes, ships: n.ships,
+        carriers: n.carriers || 0, missiles: n.missiles || 0, nukes: n.nukes || 0,
+        nukeAgreed: !!n.nukeAgreed, nukeUnagreedBought: n.nukeUnagreedBought || 0, autoNuke: !!n.autoNuke,
+        res: n.res, baseProd: n.baseProd, exports: n.exports, imports: n.imports,
+        wars: Array.from(n.wars || [])
+      })),
+      relPairs, tcPairs, tpPairs, napPairs, allyPairs, orgData
+    };
+
+    localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    updateSaveButtons();
+    addLog(`💾 게임이 저장되었습니다! (${label})`, '#2ecc71');
+    showToast(`💾 저장 완료! (${label})`);
+  }catch(err){
+    console.error(err);
+    showToast('❌ 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.');
+  }
+}
+
+function loadGame(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){ showToast('저장된 게임 데이터가 없습니다.'); return; }
+    const data = JSON.parse(raw);
+
+    // 1) 시대 기반 지도(origGrid·biomeGrid) 초기화 후 저장된 영토 복원
+    initNationsAndMap(data.eraMode || 'modern');
+    decodeGridRLE(data.gridRLE, grid);
+
+    // 2) 복원된 픽셀 기준으로 영토·바운딩박스 재계산
+    totalLandPixels = 0;
+    nations.forEach(n => {
+      n.pixels = 0; n.sumX = 0; n.sumY = 0;
+      n.minX = MW; n.maxX = 0; n.minY = MH; n.maxY = 0;
+    });
+    for(let y = 0; y < MH; y++){
+      const ro = y * MW;
+      for(let x = 0; x < MW; x++){
+        const idx = grid[ro + x];
+        if(idx >= 0 && nations[idx]){
+          const n = nations[idx];
+          n.pixels++; n.sumX += x; n.sumY += y;
+          expandNationBox(n, x, y);
+          totalLandPixels++;
+        }
+      }
+    }
+    nations.forEach(n => {
+      n.cx = n.pixels ? n.sumX / n.pixels : lonToX(n.lon);
+      n.cy = n.pixels ? n.sumY / n.pixels : latToY(n.lat);
+    });
+    buildRegionsAndCapitals();
+
+    // 3) 국가별 수치·전력·민족·전쟁 상태 복원
+    (data.nations || []).forEach(sn => {
+      const n = nationById[sn.id];
+      if(!n) return;
+      Object.assign(n, {
+        name: sn.name, flag: sn.flag, alive: sn.alive,
+        pop: sn.pop, birth: sn.birth, workPct: sn.workPct, youthPct: sn.youthPct, elderlyPct: sn.elderlyPct,
+        tech: sn.tech, infra: sn.infra, welfare: sn.welfare, happiness: sn.happiness,
+        poverty: sn.poverty, inequality: sn.inequality, tactics: sn.tactics, unrest: sn.unrest, strikeMonths: sn.strikeMonths,
+        ethPop: sn.ethPop || n.ethPop, ethCohorts: sn.ethCohorts || [], conqueredIds: sn.conqueredIds || [],
+        refugeesOut: sn.refugeesOut || 0, refugeesIn: sn.refugeesIn || 0,
+        colonyOf: sn.colonyOf || null, warScore: sn.warScore || 0,
+        soldiers: sn.soldiers, tanks: sn.tanks, planes: sn.planes, ships: sn.ships,
+        carriers: sn.carriers || 0, missiles: sn.missiles || 0, nukes: sn.nukes || 0,
+        nukeAgreed: !!sn.nukeAgreed, nukeUnagreedBought: sn.nukeUnagreedBought || 0, autoNuke: !!sn.autoNuke,
+        res: sn.res || n.res, baseProd: sn.baseProd || n.baseProd,
+        exports: sn.exports || n.exports, imports: sn.imports || n.imports,
+        wars: new Set(sn.wars || [])
+      });
+      if(sn.capX >= 0 && sn.capX < MW && sn.capY >= 0 && sn.capY < MH && grid[sn.capY * MW + sn.capX] === n.idx){
+        n.capX = sn.capX; n.capY = sn.capY;
+      }
+    });
+
+    // 4) 외교·우호도·협정·동맹·국제기구 복원
+    for(const a of nations){
+      relations[a.id] = {}; tradeCounts[a.id] = {};
+      tradePacts[a.id] = new Set(); napPacts[a.id] = new Set(); alliances[a.id] = new Set();
+      for(const b of nations){ if(a.id !== b.id){ relations[a.id][b.id] = 0; tradeCounts[a.id][b.id] = 0; } }
+    }
+    (data.relPairs || []).forEach(([a, b, v]) => setRel(a, b, v));
+    (data.tcPairs || []).forEach(([a, b, c]) => { if(tradeCounts[a] && tradeCounts[b]){ tradeCounts[a][b] = c; tradeCounts[b][a] = c; } });
+    (data.tpPairs || []).forEach(([a, b]) => { if(tradePacts[a] && tradePacts[b]){ tradePacts[a].add(b); tradePacts[b].add(a); } });
+    (data.napPairs || []).forEach(([a, b]) => { if(napPacts[a] && napPacts[b]){ napPacts[a].add(b); napPacts[b].add(a); } });
+    (data.allyPairs || []).forEach(([a, b]) => { if(alliances[a] && alliances[b]){ alliances[a].add(b); alliances[b].add(a); } });
+    ORGS.forEach(o => { o.members = new Set((data.orgData && data.orgData[o.id]) || []); });
+
+    // 5) 게임 전역 상태 & UI 전환
+    eraMode = data.eraMode || 'modern';
+    isSpectator = !!data.isSpectator;
+    playerId = isSpectator ? null : data.playerId;
+    selectedId = data.selectedId || playerId || 'kr';
+    tradePartnerId = data.tradePartnerId || 'us';
+    year = data.year || (eraMode === '1500' ? 1500 : 2026);
+    month = data.month || 1;
+    firedHistEvents.clear();
+    (data.firedHistEvents || []).forEach(k => firedHistEvents.add(k));
+
+    nations.forEach(n => syncNationArmies(n));
+    phase = 'play';
+    document.getElementById('titleOverlay').style.display = 'none';
+    document.getElementById('selectOverlay').style.display = 'none';
+    document.getElementById('topBar').style.display = 'flex';
+    document.getElementById('sidePanel').style.display = 'flex';
+    document.getElementById('logFeed').style.display = 'flex';
+    document.getElementById('btnRelMap').style.display = 'inline-block';
+    document.getElementById('btnFocusMe').style.display = isSpectator ? 'none' : 'inline-block';
+
+    const tMil = document.querySelector('.p-tab[data-tab="mil"]');
+    const tDip = document.querySelector('.p-tab[data-tab="diplo"]');
+    if(isSpectator){
+      document.getElementById('hudMyNation').textContent = eraMode === '1500' ? '👁️ 역사 관전 (신)' : '👁️ 세계 관전 (신)';
+      if(tMil) tMil.textContent = '⚡ 군사조절';
+      if(tDip) tDip.textContent = '⚔️ 전쟁조작';
+      resetCamera();
+    } else {
+      const me = nationById[playerId];
+      document.getElementById('hudMyNation').textContent = `${me.flag} ${me.name}`;
+      if(tMil) tMil.textContent = '🪖 군사';
+      if(tDip) tDip.textContent = '🏛️ 외교·기구';
+      focusNation(playerId);
+    }
+
+    mapDirty = true;
+    setSpeed(data.simSpeed || 1);
+    updateTopHUD(); renderSidePanel();
+    addLog(`📂 저장된 게임을 불러왔습니다! (${data.meta?.label || ''})`, '#38bdf8');
+    showToast(`📂 불러오기 완료! (${data.meta?.label || ''})`);
+  }catch(err){
+    console.error(err);
+    showToast('❌ 저장 데이터를 불러오지 못했습니다.');
+  }
+}
+
 initNationsAndMap();
+applyPortalLinks();
+updateSaveButtons();
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 renderSelectOverlay();
