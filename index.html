@@ -1732,6 +1732,81 @@ function fmtDelta(val){
   const n = Math.trunc(Number(val) || 0);
   return (n >= 0 ? '+' : '') + fmtRes(n);
 }
+
+// 💵 1인당 평균 GDP (평균 국민 보유 재산 · 달러 기준 실시간 계산)
+let rankSortMode = 'power'; // 'power' | 'gdp'
+
+function getGdpPerCapita(n){
+  if(!n || !n.alive) return 0;
+  const bp = n.baseProd || { money:30, oil:5, ore:5, food:10, wood:5 };
+  const techTbl = [0, 2600, 10500, 32000, 68000, 108000];
+  const tLv = n.tech || 1;
+  const techBase = tLv <= 5 ? techTbl[tLv] : (108000 + (tLv - 5) * 28000);
+
+  const econ = (bp.money || 20) * 2.2 + (bp.oil || 0) * 1.15 + (bp.ore || 0) * 0.7 + (bp.food || 0) * 0.45 + (bp.wood || 0) * 0.4;
+  const econFactor = Math.max(0.55, Math.min(2.05, Math.pow(Math.max(20, econ) / 160, 0.44)));
+  const popFactor = Math.max(0.28, Math.min(1.35, Math.pow(Math.max(40, n.pop || 100) / 5000, -0.34)));
+
+  const infraMul = 1 + ((n.infra || 1) - 1) * 0.16;
+  const welfareMul = 1 + ((n.welfare || 1) - 1) * 0.06;
+  const treasuryMul = 1 + Math.min(0.55, Math.log10(1 + Math.max(0, n.res?.money || 0) / 1000) * 0.22);
+  const workMul = Math.max(0.72, Math.min(1.22, (n.workPct || 65) / 65));
+  const hapMul = 0.78 + ((n.happiness ?? 75) / 100) * 0.30;
+  const povMul = Math.max(0.42, 1 - Math.max(0, (n.poverty || 20) - 12) * 0.0075);
+  const ineqMul = Math.max(0.70, 1 - Math.max(0, (n.inequality || 30) - 25) * 0.004);
+  const warMul = Math.max(0.55, 1 - (n.wars ? n.wars.size : 0) * 0.11);
+  const strikeMul = (n.strikeMonths || 0) > 0 ? 0.80 : 1.0;
+  const colMul = n.colonyOf ? 0.58 : 1.0;
+  const pactCnt = tradePacts[n.id] ? tradePacts[n.id].size : 0;
+  const orgMul = (inOrg(n.id, 'eu') ? 1.12 : 1) * (inOrg(n.id, 'opec') ? 1.14 : 1) * (inOrg(n.id, 'asean') ? 1.05 : 1) * (1 + Math.min(0.25, pactCnt * 0.025));
+
+  // 1500년 역사 모드 시대별 평균 소득 수준 보정
+  let eraMul = 1.0;
+  if(eraMode === '1500' && year < 2000){
+    if(year < 1800) eraMul = 0.08 + ((year - 1500) / 300) * 0.07;
+    else if(year < 1945) eraMul = 0.15 + ((year - 1800) / 145) * 0.35;
+    else eraMul = 0.50 + ((year - 1945) / 55) * 0.50;
+  }
+
+  return Math.max(120, Math.round(
+    techBase * econFactor * popFactor * infraMul * welfareMul * treasuryMul *
+    workMul * hapMul * povMul * ineqMul * warMul * strikeMul * colMul * orgMul * eraMul
+  ));
+}
+
+function getGdpRank(n){
+  const myGdp = getGdpPerCapita(n);
+  let rank = 1, total = 0;
+  for(const o of nations){
+    if(!o.alive) continue;
+    total++;
+    if(o.id !== n.id && getGdpPerCapita(o) > myGdp) rank++;
+  }
+  return { rank, total };
+}
+
+function getGdpTier(usd){
+  if(usd >= 60000) return { txt:'💎 초고소득', col:'#38bdf8' };
+  if(usd >= 30000) return { txt:'🌟 선진국', col:'#55efc4' };
+  if(usd >= 12000) return { txt:'📈 중진국', col:'#ffd23f' };
+  if(usd >= 4000)  return { txt:'🌱 개발도상국', col:'#fb923c' };
+  return { txt:'⚠️ 저소득', col:'#ff7675' };
+}
+
+function fmtGdp(usd){
+  const v = Math.round(usd || 0);
+  return '$' + v.toLocaleString();
+}
+function fmtGdpShort(usd){
+  const v = Math.round(usd || 0);
+  if(v >= 10000) return '$' + (v / 10000).toFixed(1) + '만';
+  return '$' + v.toLocaleString();
+}
+function fmtGdpWon(usd){
+  const man = Math.round((usd || 0) * 1400 / 10000); // 1달러 ≈ 1,400원 환산
+  if(man >= 10000) return (man / 10000).toFixed(2) + '억원';
+  return man.toLocaleString() + '만원';
+}
 function relLabel(v){
   if(v >= 65) return { txt:'혈맹·우호', col:'#2ecc71' };
   if(v >= 25) return { txt:'우호적', col:'#7ee787' };
@@ -3685,12 +3760,19 @@ function renderSelectOverlay(){
       </span>
     </div>
     <p style="font-size:0.76rem;color:#cbd5e1;margin-bottom:7px;line-height:1.45">${n.note}</p>
-    <div class="stat-grid" style="margin-bottom:6px">
-      <div class="stat-item"><label>인구 / 최대 수용</label><b>${fmtPop(n.pop)} / ${fmtPop(getMaxPop(n))}</b></div>
-      <div class="stat-item"><label>출산률 / 생산인구</label><b>${n.birth.toFixed(2)}명 · ${n.workPct}%</b></div>
-      <div class="stat-item"><label>초기 전투력</label><b>⚔️ ${getCombatPower(n).toLocaleString()} (Lv.${n.tech})</b></div>
-      <div class="stat-item"><label>육·해·공 전력</label><b>🪖${n.soldiers}만 ${year<1914?'💣':'🛡️'}${n.tanks} ✈️${n.planes} 🚢${n.ships}</b></div>
-    </div>
+    ${(() => {
+      const gdp = getGdpPerCapita(n), tier = getGdpTier(gdp), gr = getGdpRank(n);
+      return `<div class="stat-grid" style="margin-bottom:6px">
+        <div class="stat-item"><label>인구 / 최대 수용</label><b>${fmtPop(n.pop)} / ${fmtPop(getMaxPop(n))}</b></div>
+        <div class="stat-item"><label>출산률 / 생산인구</label><b>${n.birth.toFixed(2)}명 · ${n.workPct}%</b></div>
+        <div class="stat-item"><label>초기 전투력</label><b>⚔️ ${getCombatPower(n).toLocaleString()} (Lv.${n.tech})</b></div>
+        <div class="stat-item"><label>육·해·공 전력</label><b>🪖${n.soldiers}만 ${year<1914?'💣':'🛡️'}${n.tanks} ✈️${n.planes} 🚢${n.ships}</b></div>
+      </div>
+      <div class="stat-item" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(46,204,113,0.3)">
+        <div><label>💵 1인당 평균 GDP (평균 국민 재산)</label><b style="color:${tier.col}">${fmtGdp(gdp)} (약 ${fmtGdpWon(gdp)})</b></div>
+        <span style="font-size:0.74rem;font-weight:900;color:${tier.col}">${tier.txt} · ${gr.rank}위</span>
+      </div>`;
+    })()}
     <div style="font-size:0.73rem;color:#94a3b8;margin-bottom:5px">월 생산: 🪵+${p.wood} · 🛢️${p.oil>=0?'+'+p.oil:p.oil} · ⛏️+${p.ore} · 🌾${p.food>=0?'+'+p.food:p.food} · 💰${p.money>=0?'+'+p.money:p.money}</div>
     <div class="chip-list" style="margin-bottom:8px">
       ${orgs.map(o => `<span class="chip chip-org">${o.icon} ${o.id.toUpperCase()}</span>`).join('')}
@@ -3847,6 +3929,7 @@ function updateTopHUD(){
   document.getElementById('hudResources').innerHTML = `
     <div class="res-pill" style="border-color:${hapCol}">😊 <b style="color:${hapCol}">${Math.round(me.happiness)}%</b></div>
     <div class="res-pill">💰 ${fmtRes(me.res.money)} ${fmtD(p.money)}</div>
+    <div class="res-pill" style="color:#86efac" title="1인당 평균 국민 재산(GDP)">💵 ${fmtGdpShort(getGdpPerCapita(me))}</div>
     <div class="res-pill">🪵 ${fmtRes(me.res.wood)} ${fmtD(p.wood)}</div>
     <div class="res-pill">🛢️ ${fmtRes(me.res.oil)} ${fmtD(p.oil)}</div>
     <div class="res-pill">⛏️ ${fmtRes(me.res.ore)} ${fmtD(p.ore)}</div>
@@ -3871,10 +3954,18 @@ function renderSidePanel(){
     const p = getMonthlyProd(target);
 
     if(activeTab === 'rank'){
-      body.innerHTML = `<div class="sec-box"><div class="sec-title"><span>🌍 세계 전력 랭킹 (${aliveList.length}개국 생존)</span><span>클릭 ➔ 조절</span></div>
-        ${aliveList.map((n, i) => `<div class="rank-row ${n.id===selectedId?'me':(n.wars.size?'war':'')}" onclick="jumpToNation('${n.id}')">
+      const sorted = [...aliveList].sort((a, b) => rankSortMode === 'gdp' ? (getGdpPerCapita(b) - getGdpPerCapita(a)) : (getCombatPower(b) - getCombatPower(a)));
+      body.innerHTML = `<div class="sec-box">
+        <div class="sec-title"><span>🌍 세계 랭킹 (${sorted.length}개국 생존)</span><span>클릭 ➔ 조절</span></div>
+        <div class="btn-row" style="margin-bottom:7px">
+          <button class="btn ${rankSortMode==='power'?'btn-gold':'btn-dark'}" style="padding:5px;font-size:0.75rem" onclick="rankSortMode='power';renderSidePanel()">⚔️ 전투력순</button>
+          <button class="btn ${rankSortMode==='gdp'?'btn-green':'btn-dark'}" style="padding:5px;font-size:0.75rem" onclick="rankSortMode='gdp';renderSidePanel()">💵 1인당 GDP순</button>
+        </div>
+        ${sorted.map((n, i) => `<div class="rank-row ${n.id===selectedId?'me':(n.wars.size?'war':'')}" onclick="jumpToNation('${n.id}')">
           <div><b>${i+1}.</b> ${n.flag} <b>${n.name}</b> ${n.wars.size?'🔥':''}${n.colonyOf?'⛓️':''}</div>
-          <div><span style="color:var(--gold);font-weight:800">⚔️${getCombatPower(n).toLocaleString()}</span> <span style="font-size:0.72rem;color:var(--sub)">${n.pixels}px</span></div>
+          <div>${rankSortMode==='gdp'
+            ? `<span style="color:#55efc4;font-weight:800">💵${fmtGdp(getGdpPerCapita(n))}</span>`
+            : `<span style="color:var(--gold);font-weight:800">⚔️${getCombatPower(n).toLocaleString()}</span> <span style="font-size:0.72rem;color:#86efac">💵${fmtGdpShort(getGdpPerCapita(n))}</span>`}</div>
         </div>`).join('')}</div>`;
       return;
     }
@@ -3950,6 +4041,13 @@ function renderSidePanel(){
           <div class="stat-item"><label>전투력 (기술 Lv.${target.tech})</label><b style="color:var(--gold)">⚔️ ${getCombatPower(target).toLocaleString()}</b></div>
           <div class="stat-item"><label>영토 (픽셀)</label><b>${target.pixels}px (${((target.pixels/totalLandPixels)*100).toFixed(1)}%)</b></div>
         </div>
+        ${(() => {
+          const gdp = getGdpPerCapita(target), tier = getGdpTier(gdp), gr = getGdpRank(target);
+          return `<div class="stat-item" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(46,204,113,0.35)">
+            <div><label>💵 1인당 평균 GDP (평균 국민 재산)</label><b style="color:${tier.col}">${fmtGdp(gdp)} · 약 ${fmtGdpWon(gdp)}</b></div>
+            <span style="font-size:0.74rem;font-weight:900;color:${tier.col}">${tier.txt} (${gr.rank}위)</span>
+          </div>`;
+        })()}
         <div class="stat-grid g4" style="margin-top:6px">
           <div class="stat-item"><label>🪖 보병</label><b>${target.soldiers.toFixed(0)}만</b></div>
           <div class="stat-item"><label>${year<1914?'💣 대포':'🛡️ 탱크'}</label><b>${target.tanks}</b></div>
@@ -4015,6 +4113,22 @@ function renderSidePanel(){
           <div class="stat-item"><label>전투력 / 🎯 전술</label><b style="color:${power > myPower && !isMe ? '#ff7675' : '#55efc4'}">⚔️ ${power.toLocaleString()} · 🎯${Math.round(target.tactics)}</b></div>
           <div class="stat-item"><label>${(eraMode==='1500'&&year<1900)?'난민 (근대 전 없음)':'난민 유입 / 이탈'}</label><b>${(eraMode==='1500'&&year<1900)?'없음':`+${target.refugeesIn}만 / -${target.refugeesOut}만`}</b></div>
         </div>
+        ${(() => {
+          const gdp = getGdpPerCapita(target), myGdp = getGdpPerCapita(me);
+          const tier = getGdpTier(gdp), gr = getGdpRank(target);
+          const diffPct = (!isMe && myGdp > 0) ? Math.round(((gdp - myGdp) / myGdp) * 100) : 0;
+          const diffTxt = !isMe ? `<span style="font-size:0.71rem;color:${diffPct>=0?'#ffd23f':'#94a3b8'}">(내 나라 대비 ${diffPct>=0?'+'+diffPct:diffPct}%)</span>` : '';
+          return `<div style="background:rgba(0,0,0,0.36);border:1px solid rgba(46,204,113,0.35);border-radius:8px;padding:7px 9px;margin-top:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--sub)">
+              <span>💵 1인당 평균 GDP (평균 국민 재산)</span>
+              <span style="font-weight:900;color:${tier.col}">${tier.txt} · 세계 ${gr.rank}위</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:3px;gap:6px;flex-wrap:wrap">
+              <b style="font-size:0.95rem;color:#fff">${fmtGdp(gdp)} <span style="color:#86efac;font-size:0.84rem">(약 ${fmtGdpWon(gdp)})</span></b>
+              ${diffTxt}
+            </div>
+          </div>`;
+        })()}
         <div style="background:rgba(0,0,0,0.34);border-radius:8px;padding:7px 9px;margin-top:6px">
           <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--sub)">
             <span>📊 인구 연령 비율 그래프</span>
@@ -4243,14 +4357,24 @@ function renderSidePanel(){
         }).join('')}
       </div>`;
   } else if(activeTab === 'rank'){
-    const list = nations.filter(n => n.alive).sort((a, b) => getCombatPower(b) - getCombatPower(a));
-    body.innerHTML = `<div class="sec-box"><div class="sec-title"><span>🌍 생존 ${list.length} / ${nations.length}개국</span><span>클릭 ➔ 이동</span></div>
+    const list = nations.filter(n => n.alive).sort((a, b) =>
+      rankSortMode === 'gdp' ? (getGdpPerCapita(b) - getGdpPerCapita(a)) : (getCombatPower(b) - getCombatPower(a))
+    );
+    body.innerHTML = `<div class="sec-box">
+      <div class="sec-title"><span>🌍 생존 ${list.length} / ${nations.length}개국</span><span>클릭 ➔ 이동</span></div>
+      <div class="btn-row" style="margin-bottom:7px">
+        <button class="btn ${rankSortMode==='power'?'btn-gold':'btn-dark'}" style="padding:5px;font-size:0.75rem" onclick="rankSortMode='power';renderSidePanel()">⚔️ 전투력순</button>
+        <button class="btn ${rankSortMode==='gdp'?'btn-green':'btn-dark'}" style="padding:5px;font-size:0.75rem" onclick="rankSortMode='gdp';renderSidePanel()">💵 1인당 GDP순</button>
+      </div>
       ${list.map((n, i) => {
         const isMe = n.id === playerId, isWar = me.wars.has(n.id), isAlly = alliances[playerId].has(n.id);
         const rel = isMe ? null : getRel(playerId, n.id);
+        const gdp = getGdpPerCapita(n);
         return `<div class="rank-row ${isMe?'me':(isWar?'war':(isAlly?'ally':''))}" onclick="jumpToNation('${n.id}')">
           <div><b>${i+1}.</b> ${n.flag} <b>${n.name}</b> ${isWar?'🔥':(isAlly?'🛡️':'')}</div>
-          <div><span style="color:var(--gold);font-weight:800">⚔️${getCombatPower(n).toLocaleString()}</span>${rel!==null?`<span style="font-size:0.72rem;margin-left:5px;color:${relLabel(rel).col}">(${rel>=0?'+'+rel:rel})</span>`:''}</div>
+          <div>${rankSortMode === 'gdp'
+            ? `<span style="color:#55efc4;font-weight:800">💵${fmtGdp(gdp)}</span> <span style="font-size:0.7rem;color:var(--sub)">(${fmtGdpWon(gdp)})</span>`
+            : `<span style="color:var(--gold);font-weight:800">⚔️${getCombatPower(n).toLocaleString()}</span> <span style="font-size:0.71rem;color:#86efac">💵${fmtGdpShort(gdp)}</span>${rel!==null?`<span style="font-size:0.71rem;margin-left:4px;color:${relLabel(rel).col}">(${rel>=0?'+'+rel:rel})</span>`:''}`}</div>
         </div>`;
       }).join('')}</div>`;
   }
@@ -4684,6 +4808,7 @@ const GUIDE_CONTENTS = {
         <li><b>💰 자금:</b> 군비 생산, 기술 연구, 복지, 미사일·핵 구매에 쓰이며 <b>만 · 억 · 조</b> 단위로 표기됩니다. (자동 마이너스 방지 적용)</li>
         <li><b>🪵 나무 / 🛢️ 석유 / ⛏️ 광석 / 🌾 식량:</b> <b>식량이나 석유가 0이 되면 보급률이 떨어져 전투력이 대폭 하락</b>합니다. 부족한 자원은 반드시 수입으로 채우세요!</li>
         <li><b>🏭 산업개발:</b> 레벨을 올릴수록 영토의 모든 자원 생산량이 +25%씩 크게 늘어납니다.</li>
+        <li><b>💵 1인당 평균 GDP (평균 국민 재산):</b> 국민 1명이 보유한 평균 재산(달러·원화 환산)입니다. 산업·기술·복지·무역·국고가 늘면 상승하고, 전쟁·빈곤·빈부격차·파업이 심하면 하락합니다. 지도에서 다른 나라를 누르거나 <b>🌍 세계 ➔ 💵 1인당 GDP순</b>으로 전 세계 부자 나라 순위를 비교할 수 있습니다.</li>
       </ul>
     </div>
     <div class="g-box">
