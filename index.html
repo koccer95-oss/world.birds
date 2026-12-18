@@ -68,6 +68,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   font-size:0.78rem;font-weight:800;cursor:pointer;border-bottom:2.5px solid transparent;transition:0.15s;
 }
 .stat-grid.g4{grid-template-columns:repeat(4,1fr)}
+.stat-grid.g3{grid-template-columns:repeat(3,1fr)}
 .chip-org{background:rgba(168,85,247,0.2);border:1px solid rgba(192,132,252,0.45);color:#e9d5ff}
 .rel-bar-wrap{height:7px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;margin:4px 0 6px}
 .rel-bar-fill{height:100%;transition:width 0.25s}
@@ -539,7 +540,33 @@ const NATIONS_DEF = [
   { id:'na', name:'나미비아', flag:'🇳🇦', color:[59,130,246], lon:17.2, lat:-22.5, pop:260, birth:3.22, workPct:60, tech:1, soldiers:8, tanks:18, planes:4, ships:4, prod:{wood:6,oil:4,ore:32,food:12,money:28}, exports:['우라늄','다이아몬드','구리'], imports:['석유','식량'] },
   { id:'mg', name:'마다가스카르', flag:'🇲🇬', color:[239,68,68], lon:46.8, lat:-19.2, pop:3030, birth:3.78, workPct:57, tech:1, soldiers:12, tanks:15, planes:4, ships:5, prod:{wood:24,oil:2,ore:22,food:22,money:24}, exports:['니켈·코발트','바닐라','목재'], imports:['석유','쌀'] },
   { id:'so', name:'소말리아', flag:'🇸🇴', color:[56,189,248], lon:46.2, lat:5.2, pop:1810, birth:6.10, workPct:51, tech:1, soldiers:14, tanks:20, planes:2, ships:4, prod:{wood:6,oil:4,ore:8,food:12,money:16}, exports:['축산물','수산물'], imports:['식량','석유'] },
-  { id:'py', name:'파라과이', flag:'🇵🇾', color:[244,63,94], lon:-58.2, lat:-23.4, pop:685, birth:2.42, workPct:65, tech:1, soldiers:10, tanks:22, planes:6, ships:0, prod:{wood:20,oil:1,ore:8,food:30,money:32}, exports:['대두·소고기','수력전력'], imports:['석유','기계'] }
+  { id:'py', name:'파라과이', flag:'🇵🇾', color:[244,63,94], lon:-58.2, lat:-23.4, pop:685, birth:2.42, workPct:65, tech:1, soldiers:10, tanks:22, planes:6, ships:0, prod:{wood:20,oil:1,ore:8,food:30,money:32}, exports:['대두·소고기','수력전력'], imports:['석유','기계'] },
+  // ── 신규 추가 25개국 (총 125개국: 아이슬란드·발트3국 등) ──
+  { id:'is', name:'아이슬란드', flag:'🇮🇸', color:[56,189,248], lon:-18.8, lat:64.9, pop:40, birth:1.68, workPct:66, tech:3, soldiers:4, tanks:8, planes:6, ships:10, prod:{wood:2,oil:2,ore:14,food:18,money:62}, exports:['수산물','알루미늄','지열에너지'], imports:['석유','기계','곡물'] },
+  { id:'ee', name:'에스토니아', flag:'🇪🇪', color:[96,165,250], lon:25.2, lat:58.7, pop:136, birth:1.38, workPct:64, tech:3, soldiers:8, tanks:30, planes:8, ships:6, prod:{wood:18,oil:4,ore:8,food:14,money:46}, exports:['IT·사이버','목재','전자부품'], imports:['원유','기계'] },
+  { id:'lv', name:'라트비아', flag:'🇱🇻', color:[190,18,60], lon:24.8, lat:56.9, pop:188, birth:1.36, workPct:64, tech:2, soldiers:8, tanks:28, planes:6, ships:5, prod:{wood:20,oil:2,ore:8,food:16,money:42}, exports:['목재','의약품','물류'], imports:['원유','가스'] },
+  { id:'sk', name:'슬로바키아', flag:'🇸🇰', color:[37,99,235], lon:19.5, lat:48.7, pop:545, birth:1.51, workPct:66, tech:2, soldiers:12, tanks:45, planes:14, ships:0, prod:{wood:14,oil:2,ore:14,food:16,money:52}, exports:['자동차','기계','철강'], imports:['석유','가스'] },
+  { id:'si', name:'슬로베니아', flag:'🇸🇮', color:[14,165,233], lon:14.8, lat:46.1, pop:212, birth:1.55, workPct:64, tech:3, soldiers:8, tanks:30, planes:8, ships:4, prod:{wood:16,oil:1,ore:10,food:14,money:50}, exports:['의약품','자동차','정밀기계'], imports:['석유','전자제품'] },
+  { id:'ba', name:'보스니아', flag:'🇧🇦', color:[250,204,21], lon:17.8, lat:44.0, pop:320, birth:1.35, workPct:65, tech:2, soldiers:10, tanks:35, planes:6, ships:2, prod:{wood:16,oil:2,ore:16,food:14,money:28}, exports:['목재','알루미늄','전력'], imports:['석유','기계'] },
+  { id:'al', name:'알바니아', flag:'🇦🇱', color:[220,38,38], lon:20.1, lat:41.1, pop:276, birth:1.42, workPct:66, tech:2, soldiers:10, tanks:30, planes:6, ships:6, prod:{wood:10,oil:8,ore:16,food:14,money:28}, exports:['크롬광석','원유','농산물'], imports:['기계','곡물'] },
+  { id:'md', name:'몰도바', flag:'🇲🇩', color:[234,179,8], lon:28.5, lat:47.2, pop:255, birth:1.68, workPct:66, tech:1, soldiers:8, tanks:20, planes:4, ships:0, prod:{wood:8,oil:1,ore:6,food:24,money:22}, exports:['곡물','와인','전선'], imports:['천연가스','석유'] },
+  { id:'am', name:'아르메니아', flag:'🇦🇲', color:[249,115,22], lon:44.8, lat:40.2, pop:295, birth:1.58, workPct:66, tech:2, soldiers:14, tanks:55, planes:10, ships:0, prod:{wood:4,oil:1,ore:20,food:12,money:28}, exports:['구리·금 광석','IT'], imports:['천연가스','석유'] },
+  { id:'lb', name:'레바논', flag:'🇱🇧', color:[239,68,68], lon:35.8, lat:33.9, pop:535, birth:2.05, workPct:64, tech:2, soldiers:12, tanks:40, planes:6, ships:4, prod:{wood:4,oil:2,ore:6,food:12,money:26}, exports:['금융·농산물','보석'], imports:['석유','식량'] },
+  { id:'kw', name:'쿠웨이트', flag:'🇰🇼', color:[16,185,129], lon:47.6, lat:29.3, pop:430, birth:2.08, workPct:74, tech:3, soldiers:12, tanks:80, planes:24, ships:8, prod:{wood:1,oil:48,ore:4,food:4,money:96}, exports:['원유(석유)','석유화학'], imports:['식량','목재','방산'] },
+  { id:'qa', name:'카타르', flag:'🇶🇦', color:[159,18,57], lon:51.2, lat:25.3, pop:275, birth:1.80, workPct:82, tech:3, soldiers:12, tanks:65, planes:28, ships:10, prod:{wood:1,oil:52,ore:4,food:4,money:108}, exports:['LNG·원유','금융'], imports:['식량','목재','첨단무기'] },
+  { id:'kg', name:'키르기스스탄', flag:'🇰🇬', color:[225,29,72], lon:74.6, lat:41.4, pop:710, birth:2.85, workPct:62, tech:1, soldiers:12, tanks:40, planes:6, ships:0, prod:{wood:6,oil:4,ore:24,food:14,money:24}, exports:['금·광석','농산물'], imports:['석유','기계'] },
+  { id:'tj', name:'타지키스탄', flag:'🇹🇯', color:[22,163,74], lon:71.2, lat:38.8, pop:1010, birth:3.12, workPct:60, tech:1, soldiers:14, tanks:40, planes:6, ships:0, prod:{wood:4,oil:2,ore:26,food:14,money:22}, exports:['알루미늄·금','면화'], imports:['석유','밀'] },
+  { id:'gt', name:'과테말라', flag:'🇬🇹', color:[56,189,248], lon:-90.3, lat:15.5, pop:1810, birth:2.35, workPct:62, tech:1, soldiers:14, tanks:20, planes:6, ships:4, prod:{wood:20,oil:6,ore:14,food:24,money:32}, exports:['커피·바나나','설탕'], imports:['정제유','기계'] },
+  { id:'cr', name:'코스타리카', flag:'🇨🇷', color:[37,99,235], lon:-84.0, lat:9.9, pop:520, birth:1.52, workPct:68, tech:2, soldiers:6, tanks:12, planes:6, ships:6, prod:{wood:18,oil:2,ore:8,food:22,money:44}, exports:['의료기기','과일·커피'], imports:['석유','전자제품'] },
+  { id:'pa', name:'파나마', flag:'🇵🇦', color:[239,68,68], lon:-80.2, lat:8.6, pop:445, birth:2.28, workPct:65, tech:2, soldiers:8, tanks:14, planes:6, ships:12, prod:{wood:14,oil:4,ore:16,food:14,money:64}, exports:['파나마운하 물류','구리'], imports:['석유','기계'] },
+  { id:'do', name:'도미니카공화국', flag:'🇩🇴', color:[59,130,246], lon:-70.5, lat:18.9, pop:1130, birth:2.22, workPct:64, tech:1, soldiers:14, tanks:22, planes:8, ships:8, prod:{wood:12,oil:2,ore:18,food:20,money:38}, exports:['금·니켈','농산물','관광'], imports:['원유','기계'] },
+  { id:'ml', name:'말리', flag:'🇲🇱', color:[234,179,8], lon:-4.0, lat:17.2, pop:2320, birth:5.85, workPct:50, tech:1, soldiers:16, tanks:35, planes:6, ships:0, prod:{wood:8,oil:4,ore:28,food:16,money:22}, exports:['금','면화','가축'], imports:['석유','식량'] },
+  { id:'ne', name:'니제르', flag:'🇳🇪', color:[249,115,22], lon:9.2, lat:17.4, pop:2720, birth:6.65, workPct:49, tech:1, soldiers:14, tanks:30, planes:4, ships:0, prod:{wood:4,oil:12,ore:32,food:14,money:20}, exports:['우라늄','원유','금'], imports:['식량','기계'] },
+  { id:'td', name:'차드', flag:'🇹🇩', color:[30,64,175], lon:18.8, lat:15.2, pop:1830, birth:6.10, workPct:50, tech:1, soldiers:16, tanks:40, planes:6, ships:0, prod:{wood:6,oil:24,ore:14,food:14,money:22}, exports:['원유','금','면화'], imports:['기계','식량'] },
+  { id:'ci', name:'코트디부아르', flag:'🇨🇮', color:[245,158,11], lon:-5.5, lat:7.6, pop:2880, birth:4.35, workPct:56, tech:1, soldiers:16, tanks:30, planes:6, ships:6, prod:{wood:22,oil:14,ore:18,food:28,money:38}, exports:['코코아','금','원유'], imports:['기계','쌀'] },
+  { id:'bw', name:'보츠와나', flag:'🇧🇼', color:[56,189,248], lon:24.2, lat:-22.3, pop:265, birth:2.72, workPct:62, tech:2, soldiers:10, tanks:35, planes:8, ships:0, prod:{wood:6,oil:2,ore:38,food:12,money:44}, exports:['다이아몬드','구리·니켈'], imports:['석유','식량'] },
+  { id:'zw', name:'짐바브웨', flag:'🇿🇼', color:[22,163,74], lon:29.8, lat:-19.0, pop:1660, birth:3.42, workPct:56, tech:1, soldiers:16, tanks:40, planes:8, ships:0, prod:{wood:14,oil:2,ore:32,food:18,money:24}, exports:['백금·금·리튬','담배'], imports:['석유','기계'] },
+  { id:'zm', name:'잠비아', flag:'🇿🇲', color:[16,185,129], lon:27.8, lat:-13.2, pop:2050, birth:4.25, workPct:55, tech:1, soldiers:14, tanks:30, planes:6, ships:0, prod:{wood:18,oil:2,ore:36,food:18,money:26}, exports:['구리·코발트','옥수수'], imports:['석유','기계'] }
 ];
 
 const TRADE_PRICES = {
@@ -590,7 +617,11 @@ const ETH_MAP = {
   tr:'튀르크계',kz:'튀르크계',uz:'튀르크계',az:'튀르크계',tm:'튀르크계', ge:'슬라브계',
   ir:'페르시아계',af:'페르시아계', il:'유대계', gr:'그리스계',
   no:'북유럽계',se:'북유럽계',fi:'북유럽계',dk:'북유럽계',
-  ug:'아프리카계',ng:'아프리카계',et:'아프리카계',ke:'아프리카계',tz:'아프리카계',cd:'아프리카계',za:'아프리카계',gh:'아프리카계',ao:'아프리카계',mz:'아프리카계',sn:'아프리카계',cm:'아프리카계',na:'아프리카계',mg:'아프리카계',so:'아프리카계'
+  ug:'아프리카계',ng:'아프리카계',et:'아프리카계',ke:'아프리카계',tz:'아프리카계',cd:'아프리카계',za:'아프리카계',gh:'아프리카계',ao:'아프리카계',mz:'아프리카계',sn:'아프리카계',cm:'아프리카계',na:'아프리카계',mg:'아프리카계',so:'아프리카계',
+  is:'북유럽계',ee:'북유럽계',lv:'슬라브계',sk:'슬라브계',si:'슬라브계',ba:'슬라브계',al:'그리스계',md:'라틴계',am:'슬라브계',
+  lb:'아랍계',kw:'아랍계',qa:'아랍계',kg:'튀르크계',tj:'페르시아계',
+  gt:'라틴계',cr:'라틴계',pa:'라틴계',do:'라틴계',
+  ml:'아프리카계',ne:'아프리카계',td:'아프리카계',ci:'아프리카계',bw:'아프리카계',zw:'아프리카계',zm:'아프리카계'
 };
 const CAP_NAMES = {
   kr:'서울',vn:'하노이',us:'워싱턴',pe:'리마',ug:'캄팔라',sa:'리야드',uk:'런던',fr:'파리',
@@ -600,7 +631,10 @@ const CAP_NAMES = {
   in:'뉴델리',pk:'이슬라마바드',lk:'콜롬보',la:'비엔티안',pg:'포트모르즈비',
   tr:'앙카라',ir:'테헤란',il:'예루살렘',jo:'암만',az:'바쿠',ge:'트빌리시',tm:'아시가바트',
   eg:'카이로',tn:'튀니스',sn:'다카르',cm:'야운데',na:'빈트후크',mg:'안타나나리보',so:'모가디슈',
-  br:'브라질리아',ar:'부에노스아이레스',py:'아순시온',mx:'멕시코시티',ca:'오타와',au:'캔버라',id:'자카르타',th:'방콕',ua:'키이우',pl:'바르샤바'
+  br:'브라질리아',ar:'부에노스아이레스',py:'아순시온',mx:'멕시코시티',ca:'오타와',au:'캔버라',id:'자카르타',th:'방콕',ua:'키이우',pl:'바르샤바',
+  is:'레이캬비크',ee:'탈린',lv:'리가',sk:'브라티슬라바',si:'류블랴나',ba:'사라예보',al:'티라나',md:'키시너우',am:'예레반',
+  lb:'베이루트',kw:'쿠웨이트시티',qa:'도하',kg:'비슈케크',tj:'두샨베',gt:'과테말라시티',cr:'산호세',pa:'파나마시티',do:'산토도밍고',
+  ml:'바마코',ne:'니아메',td:'은자메나',ci:'야무수크로',bw:'가보로네',zw:'하라레',zm:'루사카'
 };
 const MAJOR_RIVERS = [
   [[-74,-12],[-72,-4],[-62,-3],[-50,0]],
@@ -681,7 +715,10 @@ const MERGE_1500 = {
   nl:'de', be:'de', at:'de', cz:'de', hr:'hu', ie:'uk',
   az:'ir', ge:'ir', tm:'uz', pg:'au',
   tn:'dz', sn:'ng', gh:'ng', cm:'ng', tz:'ke', mz:'ke', ao:'cd', na:'za',
-  ca:'us', cu:'es', co:'pe', cl:'pe', ec:'pe', bo:'pe', ve:'br', uy:'ar', py:'ar', nz:'au'
+  ca:'us', cu:'es', co:'pe', cl:'pe', ec:'pe', bo:'pe', ve:'br', uy:'ar', py:'ar', nz:'au',
+  is:'se', ee:'se', lv:'pl', sk:'hu', si:'de', ba:'tr', al:'tr', md:'tr', am:'ir',
+  lb:'tr', kw:'sa', qa:'sa', kg:'kz', tj:'uz', gt:'mx', cr:'mx', pa:'co', do:'es',
+  ml:'ng', ne:'ng', td:'sd', ci:'ng', bw:'za', zw:'za', zm:'cd'
 };
 
 // 🌏 태평양 중심 실제 지구 투영 (-26° 서경 기준: 좌측 유럽·아프리카 ➔ 중앙 한국·아시아·태평양 ➔ 우측 아메리카·그린란드)
@@ -755,11 +792,11 @@ const EXACT_POLYS = [
 ];
 
 const SEEDS = {
-  NA:[['us',-118,38],['us',-98,39],['us',-82,36],['us',-154,64],['ca',-122,58],['ca',-98,58],['ca',-70,54],['ca',-42,68],['mx',-102,23],['mx',-90,16]],
+  NA:[['us',-118,38],['us',-98,39],['us',-82,36],['us',-154,64],['ca',-122,58],['ca',-98,58],['ca',-70,54],['ca',-42,68],['mx',-102,23],['gt',-90.3,15.5],['cr',-84.0,9.9],['pa',-80.2,8.6]],
   SA:[['co',-74,4.5],['ve',-66,7.5],['ec',-78.5,-1.5],['bo',-64.8,-16.5],['py',-58.2,-23.4],['br',-54,-8],['br',-43,-13],['br',-52,-21],['uy',-56.0,-32.8],['ar',-64,-34],['ar',-66,-46]],
   SCAND:[['no',8.5,61.5],['se',16.0,62.5],['fi',26.5,63.2]],
-  AF:[['ma',-6.5,32.0],['dz',3.0,28.0],['tn',9.5,34.2],['ly',17.5,27.0],['eg',30.2,26.8],['sn',-14.5,14.5],['gh',-1.2,7.9],['ng',7.5,9.5],['cm',12.4,5.8],['sd',30.0,15.5],['et',40.5,9.0],['so',46.2,5.2],['ke',38.2,0.5],['tz',34.8,-6.8],['cd',22.5,-2.8],['ao',17.5,-12.2],['na',17.2,-22.5],['mz',35.5,-18.2],['za',24.5,-29.0]],
-  EURASIA:[['pt',-8.2,39.5],['es',-3.6,40.2],['be',4.5,50.6],['nl',5.3,52.2],['dk',9.8,56.0],['ch',8.2,46.8],['de',10.5,51.2],['at',14.2,47.5],['cz',15.5,49.8],['hu',19.4,47.2],['hr',15.8,45.2],['rs',20.8,44.0],['it',12.6,42.5],['pl',19.5,52.0],['lt',24.0,55.3],['ro',25.0,45.9],['bg',25.5,42.7],['gr',22.5,39.2],['by',28.0,53.7],['ua',31.5,49.0],['tr',35.0,39.2],['ge',43.4,42.2],['az',47.6,40.3],['sy',38.5,35.0],['jo',36.8,31.2],['iq',43.8,33.2],['om',56.0,21.5],['ir',53.5,32.5],['tm',59.0,39.0],['af',66.5,33.8],['kz',67.0,48.5],['uz',64.5,41.2],['ru',42,58],['ru',68,62],['ru',98,64],['ru',132,63],['ru',162,62],['mn',103.5,46.8],['cn',88,38],['cn',105,35],['cn',116,29],['cn',122,45],['np',84.2,28.3],['pk',69.5,30.0],['in',78.5,22.0],['in',78.0,13.0],['bd',90.3,23.8],['mm',96.2,21.0],['th',101.0,15.2],['la',102.6,19.0],['kh',104.9,12.6]]
+  AF:[['ma',-6.5,32.0],['dz',3.0,28.0],['tn',9.5,34.2],['ly',17.5,27.0],['eg',30.2,26.8],['sn',-14.5,14.5],['ml',-4.0,17.2],['ci',-5.5,7.6],['gh',-1.2,7.9],['ne',9.2,17.4],['ng',7.5,9.5],['td',18.8,15.2],['cm',12.4,5.8],['sd',30.0,15.5],['et',40.5,9.0],['so',46.2,5.2],['ke',38.2,0.5],['tz',34.8,-6.8],['cd',22.5,-2.8],['ao',17.5,-12.2],['zm',27.8,-13.2],['zw',29.8,-19.0],['bw',24.2,-22.3],['na',17.2,-22.5],['mz',35.5,-18.2],['za',24.5,-29.0]],
+  EURASIA:[['pt',-8.2,39.5],['es',-3.6,40.2],['be',4.5,50.6],['nl',5.3,52.2],['dk',9.8,56.0],['ch',8.2,46.8],['de',10.5,51.2],['at',14.2,47.5],['si',14.8,46.1],['cz',15.5,49.8],['sk',19.5,48.7],['hu',19.4,47.2],['hr',15.8,45.2],['ba',17.8,44.0],['rs',20.8,44.0],['al',20.1,41.1],['it',12.6,42.5],['pl',19.5,52.0],['ee',25.2,58.7],['lv',24.8,56.9],['lt',24.0,55.3],['md',28.5,47.2],['ro',25.0,45.9],['bg',25.5,42.7],['gr',22.5,39.2],['by',28.0,53.7],['ua',31.5,49.0],['tr',35.0,39.2],['ge',43.4,42.2],['am',44.8,40.2],['az',47.6,40.3],['lb',35.8,33.9],['sy',38.5,35.0],['jo',36.8,31.2],['iq',43.8,33.2],['kw',47.6,29.3],['qa',51.2,25.3],['om',56.0,21.5],['ir',53.5,32.5],['tm',59.0,39.0],['af',66.5,33.8],['kz',67.0,48.5],['uz',64.5,41.2],['kg',74.6,41.4],['tj',71.2,38.8],['ru',42,58],['ru',68,62],['ru',98,64],['ru',132,63],['ru',162,62],['mn',103.5,46.8],['cn',88,38],['cn',105,35],['cn',116,29],['cn',122,45],['np',84.2,28.3],['pk',69.5,30.0],['in',78.5,22.0],['in',78.0,13.0],['bd',90.3,23.8],['mm',96.2,21.0],['th',101.0,15.2],['la',102.6,19.0],['kh',104.9,12.6]]
 };
 
 function initGeopolitics(is1500 = false){
@@ -907,6 +944,20 @@ function buildRegionsAndCapitals(){
       regionGrid[pi] = r.id; r.pixels++; r.sumX += px; r.sumY += py;
     }
     n.regionIds.forEach(rid => { const r = regions[rid]; if(r.pixels > 0){ r.cx = r.sumX / r.pixels; r.cy = r.sumY / r.pixels; } });
+    // ⚓ 해안 인접 바다 픽셀 탐색 (함대·항공모함 출항 지점)
+    n.hasCoast = false; n.seaX = n.capX; n.seaY = n.capY;
+    const coastStep = list.length > 800 ? 4 : 1;
+    let bestSeaD = 1e9;
+    for(let s = 0; s < list.length; s += coastStep){
+      const pi = list[s], px = pi % MW, py = (pi / MW) | 0;
+      const nb = [[px-1,py],[px+1,py],[px,py-1],[px,py+1]];
+      for(const [nx, ny] of nb){
+        if(nx >= 0 && nx < MW && ny >= 0 && ny < MH && grid[ny * MW + nx] === -1 && biomeGrid[ny * MW + nx] !== 7){
+          const d2 = (nx - n.capX) ** 2 + (ny - n.capY) ** 2;
+          if(d2 < bestSeaD){ bestSeaD = d2; n.hasCoast = true; n.seaX = nx; n.seaY = ny; }
+        }
+      }
+    }
   }
 }
 
@@ -940,6 +991,111 @@ function syncNationArmies(n){
       u.tx = (reg && reg.pixels > 0) ? reg.cx : n.capX;
       u.ty = (reg && reg.pixels > 0) ? reg.cy : n.capY;
       u.inCombat = false;
+    }
+  });
+  syncNationFleetsAndTanks(n, warList);
+}
+
+// 🚢 해상 함대(군함·항공모함) · 🛡️ 기갑(탱크) · ✈️ 공군 부대 분할 & 수량 비례 크기 동기화
+function splitWeights(cnt){
+  const w = Array.from({ length: cnt }, (_, i) => i === 0 ? 1.55 : (i === 1 ? 1.15 : 0.85));
+  const sum = w.reduce((a, b) => a + b, 0) || 1;
+  return w.map(v => v / sum);
+}
+
+function syncNationFleetsAndTanks(n, warList){
+  if(!n.alive || n.pixels <= 0){ n.fleets = []; n.tankUnits = []; n.airUnits = []; return; }
+
+  // 1) 🚢 군함 함대 & 🛳️ 항공모함 전단 (많을수록 여러 부대로 분할 + 부대별 척수 차등)
+  const shipGroups = (n.hasCoast && n.ships > 0) ? Math.min(6, Math.max(1, Math.floor(Math.sqrt(n.ships / 6)) + (n.ships >= 20 ? 1 : 0))) : 0;
+  const carGroups = (n.hasCoast && (n.carriers || 0) > 0) ? Math.min(5, Math.max(1, Math.floor(Math.sqrt((n.carriers || 0) / 1.5)))) : 0;
+  const needFleets = shipGroups + carGroups;
+  if(!n.fleets) n.fleets = [];
+  while(n.fleets.length < needFleets){
+    const isCar = n.fleets.length >= shipGroups;
+    const ang = n.fleets.length * 1.45;
+    const fx = Math.max(2, Math.min(MW - 3, n.seaX + Math.cos(ang) * 4));
+    const fy = Math.max(2, Math.min(MH - 3, n.seaY + Math.sin(ang) * 4));
+    n.fleets.push({ x: fx, y: fy, tx: fx, ty: fy, isCarrier: isCar, count: 1, inCombat: false, cd: 0 });
+  }
+  while(n.fleets.length > needFleets) n.fleets.pop();
+
+  const shipW = splitWeights(shipGroups), carW = splitWeights(carGroups);
+  n.fleets.forEach((f, idx) => {
+    f.isCarrier = idx >= shipGroups;
+    if(f.isCarrier){
+      const ci = idx - shipGroups;
+      f.count = Math.max(1, Math.round((n.carriers || 1) * (carW[ci] || 1)));
+    } else {
+      f.count = Math.max(1, Math.round(n.ships * (shipW[idx] || 1)));
+    }
+    if(warList.length > 0){
+      const en = warList[idx % warList.length];
+      const enFleet = en.fleets && en.fleets.length ? en.fleets[idx % en.fleets.length] : null;
+      const baseX = enFleet ? enFleet.x : (en.hasCoast ? en.seaX : en.capX);
+      const baseY = enFleet ? enFleet.y : (en.hasCoast ? en.seaY : en.capY);
+      const ang = idx * 1.4 + (n.idx % 4);
+      f.tx = Math.max(2, Math.min(MW - 3, baseX + Math.cos(ang) * 8));
+      f.ty = Math.max(2, Math.min(MH - 3, baseY + Math.sin(ang) * 8));
+      f.inCombat = true;
+    } else {
+      const ang = idx * 1.55 + (n.idx % 5);
+      const rad = f.isCarrier ? 7.5 : 5.0;
+      f.tx = Math.max(2, Math.min(MW - 3, n.seaX + Math.cos(ang) * rad));
+      f.ty = Math.max(2, Math.min(MH - 3, n.seaY + Math.sin(ang) * rad));
+      f.inCombat = false;
+    }
+  });
+
+  // 2) 🛡️ 탱크 기갑 부대 (평시에도 배치 표시 · 구매할수록 부대 분할 및 크기 확대)
+  const tankCnt = n.tanks > 0 ? Math.min(6, Math.max(1, Math.floor(Math.sqrt(n.tanks / 35)) + (n.tanks >= 90 ? 1 : 0))) : 0;
+  if(!n.tankUnits) n.tankUnits = [];
+  while(n.tankUnits.length < tankCnt){
+    const rId = n.regionIds?.[n.tankUnits.length % Math.max(1, n.regionIds.length)];
+    const reg = rId !== undefined ? regions[rId] : null;
+    const sx = (reg ? reg.cx : n.capX) + (Math.random() - 0.5) * 4;
+    const sy = (reg ? reg.cy : n.capY) + (Math.random() - 0.5) * 4;
+    n.tankUnits.push({ x: sx, y: sy, tx: sx, ty: sy, count: 10, inCombat: false, cd: 0 });
+  }
+  while(n.tankUnits.length > tankCnt) n.tankUnits.pop();
+  const tankW = splitWeights(tankCnt);
+  n.tankUnits.forEach((tk, idx) => {
+    tk.count = Math.max(1, Math.round(n.tanks * (tankW[idx] || 1)));
+    if(warList.length > 0){
+      const en = warList[idx % warList.length], ang = idx * 1.9 + 0.5;
+      tk.tx = en.capX + Math.cos(ang) * Math.min(11, Math.sqrt(en.pixels) * 0.22);
+      tk.ty = en.capY + Math.sin(ang) * Math.min(11, Math.sqrt(en.pixels) * 0.22);
+      tk.inCombat = true;
+    } else {
+      const rId = n.regionIds?.[idx % Math.max(1, n.regionIds.length)];
+      const reg = rId !== undefined ? regions[rId] : null;
+      const ang = idx * 2.0 + 1.1;
+      tk.tx = ((reg && reg.pixels > 0) ? reg.cx : n.capX) + Math.cos(ang) * 3.5;
+      tk.ty = ((reg && reg.pixels > 0) ? reg.cy : n.capY) + Math.sin(ang) * 3.5;
+      tk.inCombat = false;
+    }
+  });
+
+  // 3) ✈️ 전투기 비행단 (구매할수록 편대 분할 및 크기 확대)
+  const airCnt = (year >= 1914 && n.planes > 0) ? Math.min(5, Math.max(1, Math.floor(Math.sqrt(n.planes / 18)) + (n.planes >= 45 ? 1 : 0))) : 0;
+  if(!n.airUnits) n.airUnits = [];
+  while(n.airUnits.length < airCnt){
+    n.airUnits.push({ x: n.capX, y: n.capY, tx: n.capX, ty: n.capY, count: 5, inCombat: false });
+  }
+  while(n.airUnits.length > airCnt) n.airUnits.pop();
+  const airW = splitWeights(airCnt);
+  n.airUnits.forEach((au, idx) => {
+    au.count = Math.max(1, Math.round(n.planes * (airW[idx] || 1)));
+    if(warList.length > 0){
+      const en = warList[idx % warList.length], ang = idx * 2.2;
+      au.tx = (n.capX + en.capX) * 0.5 + Math.cos(ang) * 6;
+      au.ty = (n.capY + en.capY) * 0.5 + Math.sin(ang) * 6;
+      au.inCombat = true;
+    } else {
+      const ang = idx * 1.8 + 0.6;
+      au.tx = n.capX + Math.cos(ang) * 5;
+      au.ty = n.capY + Math.sin(ang) * 5;
+      au.inCombat = false;
     }
   });
 }
@@ -1066,7 +1222,32 @@ const MODERN_NOTES = {
   // 오세아니아
   au:'거대한 대륙에 철광석·석탄·LNG·식량이 넘치는 태평양 자원 강국입니다. 강력한 해군으로 아시아에 진출하세요.',
   nz:'남태평양의 평화로운 천연 요새이자 높은 기술·식량 생산력을 갖춘 섬나라입니다. 안전한 내정 후 세계로 나아가세요.',
-  pg:'풍부한 열대목재·금·LNG를 품은 남태평양 군도국입니다. 해군을 키워 오세아니아와 동남아를 연결하세요.'
+  pg:'풍부한 열대목재·금·LNG를 품은 남태평양 군도국입니다. 해군을 키워 오세아니아와 동남아를 연결하세요.',
+  is:'북대서양의 천연 요새 아이슬란드! 지열·알루미늄 자금력과 함대로 북유럽과 대서양을 넘보세요.',
+  ee:'발트3국 최북단의 첨단 IT·사이버 강국 에스토니아입니다. 높은 기술력으로 발트해 패권을 노리세요.',
+  lv:'발트3국 중심의 삼림·물류 허브 라트비아입니다. 북유럽·동유럽 교역으로 국력을 키우세요.',
+  sk:'자동차·기계 공업이 탄탄한 중부 유럽 내륙 강국 슬로바키아입니다. 산악 지형을 방패로 활용하세요.',
+  si:'알프스와 아드리아해를 잇는 정밀 공업·제약 강국 슬로베니아입니다. 소수정예 기술력이 무기입니다.',
+  ba:'발칸 반도 중심의 산악 요새 보스니아입니다. 험준한 지형 전술로 대국의 공세를 막아내세요.',
+  al:'아드리아해 입구와 크롬·원유를 보유한 발칸의 해양 요충지 알바니아입니다.',
+  md:'비옥한 곡창지대를 품은 동유럽 농업국 몰도바입니다. 외교와 동맹으로 생존 후 반격하세요.',
+  am:'코카서스 산맥의 고산 요새 아르메니아입니다. 광물 자원과 산악 매복전으로 주변 대국에 맞서세요.',
+  lb:'지중해 동부 항구를 쥔 레반트의 무역 국가 레바논입니다. 해상 교역으로 재건을 이끄세요.',
+  kw:'압도적인 원유 생산량과 오일 머니를 자랑하는 페르시아만 부국 쿠웨이트입니다.',
+  qa:'세계 최정상 LNG·자금력을 바탕으로 초고속 군비·미사일 증강이 가능한 카타르입니다.',
+  kg:'톈산 산맥의 금광과 천연 산악 방어선을 갖춘 중앙아시아 고산국 키르기스스탄입니다.',
+  tj:'파미르 고원의 막대한 광석과 높은 출산율을 보유한 중앙아시아 요충지 타지키스탄입니다.',
+  gt:'풍부한 식량과 목재를 지닌 중미 최대 인구 국가 과테말라입니다. 중미 통합을 주도하세요.',
+  cr:'중미의 안정된 경제·의료기기 수출국 코스타리카입니다. 높은 행복도와 자금력이 강점입니다.',
+  pa:'태평양과 대서양을 잇는 파나마 운하 물류 자금으로 강력한 함대를 키울 수 있는 해양 요충지입니다.',
+  do:'카리브해의 금·니켈 광물과 해군 거점을 갖춘 섬나라 도미니카공화국입니다.',
+  ml:'광대한 영토와 황금 광맥, 폭발적 출산율을 보유한 서아프리카 사헬의 중심국 말리입니다.',
+  ne:'세계 최상위권 우라늄 매장량과 초고속 출산율을 지닌 사하라 자원국 니제르입니다.',
+  td:'아프리카 정중앙에서 원유와 기갑 전력을 바탕으로 사방 진출이 가능한 전략국 차드입니다.',
+  ci:'서아프리카 경제 거점이자 코코아·원유·항구를 고루 갖춘 성장 강국 코트디부아르입니다.',
+  bw:'세계 최대급 다이아몬드 수출과 안정된 내정을 자랑하는 남부 아프리카 부국 보츠와나입니다.',
+  zw:'풍부한 백금·리튬·금 광맥을 품은 남부 아프리카 자원국 짐바브웨입니다.',
+  zm:'세계적 구리·코발트 벨트와 높은 출산율을 갖춘 중남부 아프리카 핵심 자원국 잠비아입니다.'
 };
 
 // ⛵ 1500년 역사 모드 50개국 고유 시작 설명
@@ -1157,6 +1338,11 @@ function initNationsAndMap(mode = 'modern'){
       tanks: ov.tanks !== undefined ? ov.tanks : (is1500 ? Math.max(4, Math.round(d.tanks * 0.14)) : d.tanks),
       planes: is1500 ? 0 : d.planes,
       ships: ov.ships !== undefined ? ov.ships : (is1500 ? Math.round(d.ships * 0.7) : d.ships),
+      carriers: is1500 ? 0 : ({ us:11, cn:3, uk:2, in:2, it:2, jp:2, fr:1, ru:1, kr:1, es:1, tr:1, th:1 }[d.id] || 0),
+      missiles: is1500 ? 0 : ({ us:120, ru:110, cn:100, in:45, ir:45, kp:40, il:40, kr:35, uk:30, fr:30, jp:25, sa:20, tr:20, ua:20, de:15, pk:25 }[d.id] || (d.tech >= 3 ? 10 : 0)),
+      nukes: is1500 ? 0 : ({ us:8, ru:8, cn:5, fr:3, uk:3, in:2, pk:2, il:2, kp:2 }[d.id] || 0),
+      nukeAgreed: false, nukeUnagreedBought: 0, autoNuke: false,
+      fleets: [], tankUnits: [], airUnits: [], hasCoast: false, seaX: 0, seaY: 0,
       res: d.res ? { ...d.res } : { money:650 + d.prod.money * 5, wood:150, oil:150, ore:150, food:180 },
       baseProd:{ ...d.prod }, modernExports:[...d.exports], modernImports:[...d.imports],
       exports: ov.exports ? [...ov.exports] : [...d.exports],
@@ -1171,7 +1357,8 @@ function initNationsAndMap(mode = 'modern'){
   });
 
   const EXTRA_ISLANDS = [
-    { id:'no', pts:[[-24.2,63.5],[-13.8,63.5],[-13.8,66.4],[-24.2,66.4]] }, // 아이슬란드 (좌상단)
+    { id:'is', pts:[[-24.4,63.4],[-13.4,63.4],[-13.4,66.6],[-24.4,66.6]] }, // 아이슬란드 독립 국가
+    { id:'do', pts:[[-74.2,17.8],[-68.2,18.0],[-68.4,20.0],[-74.0,19.9]] }, // 도미니카공화국(히스파니올라)
     { id:'kr', pts:[[126.4,31.8],[129.2,31.8],[129.2,32.8],[126.4,32.8]] }  // 제주도
   ];
 
@@ -1281,6 +1468,7 @@ function initNationsAndMap(mode = 'modern'){
 
   buildRegionsAndCapitals();
   battleSparks.length = 0;
+  if(typeof activeMissiles !== 'undefined'){ activeMissiles.length = 0; activeAirstrikes.length = 0; navalShots.length = 0; explosions.length = 0; }
   initGeopolitics(is1500);
   nations.forEach(n => { if(!n.wars) n.wars = new Set(); syncNationArmies(n); });
 }
@@ -1357,7 +1545,10 @@ function getCombatPower(n, naval = false){
   let mult = (1 + (n.tech - 1) * 0.25) * (inOrg(n.id, 'nato') ? 1.12 : 1);
   const allies = Array.from(alliances[n.id] || []).filter(aid => nationById[aid]?.alive).length;
   mult *= (1 + Math.min(0.32, allies * 0.08));
-  const raw = n.soldiers * 10 + n.tanks * 3.5 + n.planes * 8.5 + n.ships * (naval ? 22 : 12);
+  const carP = (n.carriers || 0) * (naval ? 75 : 42);
+  const misP = Math.min(1500, n.missiles || 0) * 1.8;
+  const nukeP = Math.min(50, n.nukes || 0) * 160;
+  const raw = n.soldiers * 10 + n.tanks * 3.5 + n.planes * 8.5 + n.ships * (naval ? 22 : 12) + carP + misP + nukeP;
   return Math.round(raw * mult * getSupplyFactor(n));
 }
 function getElderlyWelfareCost(n){
@@ -1380,14 +1571,18 @@ function getMonthlyProd(n){
   if(inOrg(n.id, 'brics')) ore *= 1.22;
   money += Array.from(tradePacts[n.id] || []).filter(pid => nationById[pid]?.alive && !n.wars.has(pid)).length * 22;
 
-  const elderlyCost = getElderlyWelfareCost(n); // 노인 인구 비례 자동 복지 지출
-  const milMoney = n.soldiers * 0.30 + n.tanks * 0.12 + n.planes * 0.35 + n.ships * 0.40;
+  const elderlyCost = getElderlyWelfareCost(n);
+  const cCnt = n.carriers || 0;
+  const milMoney = n.soldiers * 0.22 + n.tanks * 0.08 + n.planes * 0.25 + n.ships * 0.28 + cCnt * 1.1;
+  // 초반·평시 자금이 자동으로 줄어들지 않도록 최소 흑자선 보장 (전시에도 자동 마이너스 차단)
+  const minNetMoney = n.wars.size > 0 ? 0 : Math.max(12, Math.round(n.baseProd.money * 0.30));
+  const netMoney = Math.max(minNetMoney, Math.round(money - milMoney - elderlyCost));
   return {
     wood: Math.round(wood),
-    oil: Math.round(oil - (n.soldiers * 0.05 + n.tanks * 0.04 + n.planes * 0.14 + n.ships * 0.12)),
+    oil: Math.round(oil - (n.soldiers * 0.05 + n.tanks * 0.04 + n.planes * 0.14 + n.ships * 0.12 + cCnt * 0.45)),
     ore: Math.round(ore),
     food: Math.round(food - n.soldiers * 0.20),
-    money: Math.round(money - milMoney - elderlyCost),
+    money: netMoney,
     elderlyCost
   };
 }
@@ -1618,13 +1813,15 @@ function stepMonth(){
     }
     syncNationArmies(n);
 
-    // 6) AI 군비 증강 (1914년 이전엔 전투기 생산 안 함)
+    // 6) AI 군비 증강 (보병·탱크·전투기·군함·항모·미사일)
     if(n.id !== playerId && !n.colonyOf){
       const maxS = Math.max(12, getWorkingPop(n) * 0.055);
       if(n.soldiers < maxS && n.res.money > 180){ const inc = Math.min(5, Math.max(1, Math.round(n.pixels * 0.015))); n.soldiers += inc; n.res.money -= inc * 18; }
       if(n.res.money > 280 && n.res.ore > 45 && Math.random() < 0.32){ n.tanks += 8; n.res.money -= 160; n.res.ore -= 30; }
       if(year >= 1914 && n.res.money > 420 && n.res.oil > 50 && Math.random() < 0.25){ n.planes += 5; n.res.money -= 260; n.res.oil -= 30; }
-      if(n.res.money > 400 && n.res.wood > 40 && n.ships < 45 && Math.random() < 0.22){ n.ships += 2; n.res.money -= 220; n.res.wood -= 30; }
+      if(n.hasCoast && n.res.money > 400 && n.res.wood > 40 && n.ships < 45 && Math.random() < 0.22){ n.ships += 2; n.res.money -= 220; n.res.wood -= 30; }
+      if(year >= 1918 && n.hasCoast && n.res.money > 1800 && (n.carriers || 0) < 8 && Math.random() < 0.08){ n.carriers = (n.carriers || 0) + 1; n.res.money -= 450; }
+      if(year >= 1945 && n.res.money > 4500 && (n.missiles || 0) < 120 && Math.random() < 0.14){ n.missiles = (n.missiles || 0) + 10; n.res.money -= 2000; }
       if(n.tech < 5 && n.res.money > 950 && Math.random() < 0.03){ n.tech++; n.res.money -= 750; }
     }
   }
@@ -1957,10 +2154,31 @@ function capturePixels(winner, loser, count){
     }
   }
   if(!allL.length) return;
-  const scaledCount = Math.max(2, Math.round(count * 3.2)); // 4배 지도에 맞춘 전선 속도
+  const scaledCount = Math.max(2, Math.round(count * 3.6));
   const taken = [];
   if(border.length > 0){
-    for(let k = 0; k < scaledCount && border.length > 0; k++) taken.push(border.splice(Math.floor(Math.random() * border.length), 1)[0]);
+    // 군사력 차이가 클수록 국경 1겹에 막히지 않고 여러 겹을 연속 돌파!
+    const pickedSet = new Set();
+    let frontier = border;
+    while(taken.length < scaledCount && frontier.length > 0){
+      const nextFrontier = [];
+      for(let k = frontier.length - 1; k > 0; k--){
+        const j = Math.floor(Math.random() * (k + 1));
+        const tmp = frontier[k]; frontier[k] = frontier[j]; frontier[j] = tmp;
+      }
+      for(let k = 0; k < frontier.length && taken.length < scaledCount; k++){
+        const pi = frontier[k];
+        if(pickedSet.has(pi)) continue;
+        pickedSet.add(pi);
+        taken.push(pi);
+        const px = pi % MW, py = (pi / MW) | 0;
+        if(px > 0 && grid[pi - 1] === lIdx && !pickedSet.has(pi - 1)) nextFrontier.push(pi - 1);
+        if(px < MW - 1 && grid[pi + 1] === lIdx && !pickedSet.has(pi + 1)) nextFrontier.push(pi + 1);
+        if(py > 0 && grid[pi - MW] === lIdx && !pickedSet.has(pi - MW)) nextFrontier.push(pi - MW);
+        if(py < MH - 1 && grid[pi + MW] === lIdx && !pickedSet.has(pi + MW)) nextFrontier.push(pi + MW);
+      }
+      frontier = nextFrontier;
+    }
   } else {
     if(winner.ships < 1) return;
     let bestI = allL[0], bestD = 1e9;
@@ -1993,7 +2211,8 @@ function capturePixels(winner, loser, count){
   mapDirty = true;
 
   if(loser.pixels <= 0){
-    loser.alive = false; loser.soldiers = loser.tanks = loser.planes = loser.ships = 0;
+    loser.alive = false; loser.soldiers = loser.tanks = loser.planes = loser.ships = loser.carriers = loser.missiles = loser.nukes = 0;
+    loser.armies = []; loser.fleets = []; loser.tankUnits = []; loser.airUnits = [];
     for(const wid of Array.from(loser.wars)) nationById[wid]?.wars.delete(loser.id);
     loser.wars.clear(); ORGS.forEach(o => o.members.delete(loser.id));
 
@@ -2079,16 +2298,20 @@ function stepWars(){
       // 1) 격차 작음 (1.38 미만): 서로 점령했다 뺏었다 반복 (우세측 56~64% 승률, 1~3px)
       // 2) 격차 큼 (1.38~2.2 미만): 한쪽으로 쏠림 (우세측 85% 승률, 5~10px)
       // 3) 격차 매우 큼 (2.2 이상): 초고속 전격 점령 (우세측 98% 승률, 14~28px)
+      // 군사력 격차에 따른 공방 & 초고속 침공 스케일링
       let favWinChance = 0.58, pxGain = 2;
       if(gap < 1.38){
         favWinChance = 0.53 + (gap - 1) * 0.30;
         pxGain = 1 + Math.floor(Math.random() * 3);
       } else if(gap < 2.2){
-        favWinChance = 0.85;
-        pxGain = Math.round(4 + (gap - 1.38) * 7);
+        favWinChance = 0.86;
+        pxGain = Math.round(6 + (gap - 1.38) * 11);
+      } else if(gap < 4.5){
+        favWinChance = 0.97;
+        pxGain = Math.round(18 + (gap - 2.2) * 18);
       } else {
-        favWinChance = 0.98;
-        pxGain = Math.min(28, Math.round(12 + (gap - 2.2) * 8));
+        favWinChance = 0.995;
+        pxGain = Math.min(260, Math.round(60 + (gap - 4.5) * 28));
       }
 
       const win = (Math.random() < favWinChance) ? fav : dog;
@@ -2108,6 +2331,19 @@ function stepWars(){
       if(win.tanks > 0 && Math.random() < 0.28) win.tanks = Math.max(0, win.tanks - 1);
       if(lose.planes > 0 && Math.random() < 0.45) lose.planes = Math.max(0, lose.planes - Math.ceil(Math.min(3, gap)));
       if(naval){ if(lose.ships > 0 && Math.random() < 0.5) lose.ships--; if(win.ships > 1 && Math.random() < 0.2) win.ships--; }
+
+      // 🚀 전투 중 미사일 자동 발사 & ☢️ 핵미사일 자동 발사(옵션 ON 시)
+      if(year >= 1945){
+        if((a.missiles || 0) > 0 && Math.random() < 0.65) launchMissileVolley(a, b);
+        if((b.missiles || 0) > 0 && Math.random() < 0.65) launchMissileVolley(b, a);
+        if((a.nukes || 0) > 0 && a.autoNuke && Math.random() < 0.25) launchNukeStrike(a, b);
+        if((b.nukes || 0) > 0 && b.autoNuke && Math.random() < 0.25) launchNukeStrike(b, a);
+      }
+      // ✈️ 전투기 공습 (지상 기지 및 항공모함 출격!)
+      if(year >= 1914){
+        if((a.planes || 0) > 0 && Math.random() < 0.55) launchAirstrike(a, b);
+        if((b.planes || 0) > 0 && Math.random() < 0.55) launchAirstrike(b, a);
+      }
 
       capturePixels(win, lose, pxGain + (win.planes > lose.planes ? 1 : 0));
     }
@@ -2130,17 +2366,19 @@ function triggerGameOver(win, desc){
 }
 
 function recruitSoldiers(amount){
-  const me = nationById[playerId], maxS = Math.floor(getWorkingPop(me) * 0.14);
+  const me = nationById[playerId], maxS = Math.floor(getWorkingPop(me) * 0.28);
   if(me.soldiers + amount > maxS){ showToast(`생산 가능 인구 한도 초과! (최대 ${maxS.toLocaleString()}만명)`); return; }
   const d = inOrg(playerId, 'au') ? 0.85 : 1.0, cM = Math.round(amount*20*d), cF = Math.round(amount*5*d), cO = Math.round(amount*4*d);
-  if(me.res.money < cM || me.res.food < cF || me.res.ore < cO){ showToast(`자원 부족! (💰${cM} / 🌾${cF} / ⛏️${cO})`); return; }
+  if(me.res.money < cM || me.res.food < cF || me.res.ore < cO){ showToast(`자원 부족! (💰${fmtRes(cM)} / 🌾${fmtRes(cF)} / ⛏️${fmtRes(cO)})`); return; }
   me.res.money -= cM; me.res.food -= cF; me.res.ore -= cO; me.soldiers = +(me.soldiers + amount).toFixed(1);
-  showToast(`🪖 보병 +${amount}만명 모집!`); updateTopHUD(); renderSidePanel();
+  syncNationArmies(me);
+  showToast(`🪖 보병 +${amount.toLocaleString()}만명 모집 완료!`); updateTopHUD(); renderSidePanel();
 }
 function buildTanks(cnt){
   const me = nationById[playerId], cM = cnt*14, cO = cnt*4, cOil = year < 1914 ? 0 : cnt*2;
   if(me.res.money < cM || me.res.ore < cO || me.res.oil < cOil){ showToast(`자원 부족! (💰${cM} / ⛏️${cO}${cOil?` / 🛢️${cOil}`:''})`); return; }
   me.res.money -= cM; me.res.ore -= cO; me.res.oil -= cOil; me.tanks += cnt;
+  syncNationArmies(me);
   showToast(year < 1914 ? `💣 대포 +${cnt}문 배치!` : `🛡️ 탱크 +${cnt}대 배치!`); updateTopHUD(); renderSidePanel();
 }
 function buildPlanes(cnt){
@@ -2148,13 +2386,115 @@ function buildPlanes(cnt){
   const me = nationById[playerId], cM = cnt*36, cO = cnt*7, cOil = cnt*6;
   if(me.res.money < cM || me.res.ore < cO || me.res.oil < cOil){ showToast(`전투기 자원 부족! (💰${cM} / ⛏️${cO} / 🛢️${cOil})`); return; }
   me.res.money -= cM; me.res.ore -= cO; me.res.oil -= cOil; me.planes += cnt;
+  syncNationArmies(me);
   showToast(`✈️ 전투기 +${cnt}대 배치!`); updateTopHUD(); renderSidePanel();
 }
 function buildShips(cnt){
   const me = nationById[playerId], cM = cnt*65, cW = cnt*18, cO = cnt*14, cOil = year < 1900 ? 0 : cnt*8;
   if(me.res.money < cM || me.res.wood < cW || me.res.ore < cO || me.res.oil < cOil){ showToast(`함선 자원 부족! (💰${cM} / 🪵${cW} / ⛏️${cO}${cOil?` / 🛢️${cOil}`:''})`); return; }
   me.res.money -= cM; me.res.wood -= cW; me.res.ore -= cO; me.res.oil -= cOil; me.ships += cnt;
+  syncNationArmies(me);
   showToast(year < 1900 ? `⛵ 범선 함대 +${cnt}척 진수!` : `🚢 군함 +${cnt}척 진수!`); updateTopHUD(); renderSidePanel();
+}
+function buildCarriers(cnt){
+  if(year < 1918){ showToast(`🛳️ 항공모함은 1918년 이후 해금됩니다! (현재 ${year}년)`); return; }
+  const me = nationById[playerId], cM = cnt*380, cO = cnt*95, cOil = cnt*65, cW = cnt*40;
+  if(me.res.money < cM || me.res.ore < cO || me.res.oil < cOil || me.res.wood < cW){
+    showToast(`항공모함 자원 부족! (💰${fmtRes(cM)} / ⛏️${cO} / 🛢️${cOil} / 🪵${cW})`); return;
+  }
+  me.res.money -= cM; me.res.ore -= cO; me.res.oil -= cOil; me.res.wood -= cW;
+  me.carriers = (me.carriers || 0) + cnt;
+  me.ships += cnt; // 항모 전단 호위함 포함
+  syncNationArmies(me);
+  addLog(`🛳️ ${me.flag} ${me.name} 항공모함 +${cnt}척 진수! (해상 전투기 공습 지원)`, '#38bdf8');
+  showToast(`🛳️ 항공모함 +${cnt}척 진수 완료! (보유 ${me.carriers}척)`);
+  updateTopHUD(); renderSidePanel();
+}
+function buyMissiles(cnt){
+  if(year < 1945){ showToast(`🚀 미사일은 1945년 이후 해금됩니다! (현재 ${year}년)`); return; }
+  const me = nationById[playerId];
+  const cost = cnt * 200; // 10발당 2,000
+  if(me.res.money < cost){ showToast(`미사일 구매 자금 부족! (필요: 💰${fmtRes(cost)})`); return; }
+  me.res.money -= cost;
+  me.missiles = (me.missiles || 0) + cnt;
+  showToast(`🚀 미사일 +${cnt.toLocaleString()}발 배치! (-💰${fmtRes(cost)} · 전투 시 자동 발사)`);
+  updateTopHUD(); renderSidePanel();
+}
+
+// ☢️ 주변국 목록 추출 (육지 인접국 + 가장 가까운 인근 10개국)
+function getNearbyNations(id){
+  const me = nationById[id];
+  if(!me) return [];
+  return nations
+    .filter(n => n.alive && n.id !== id)
+    .map(n => ({ n, d: Math.hypot(n.capX - me.capX, n.capY - me.capY), adj: areLandAdjacent(me.idx, n.idx) }))
+    .sort((a, b) => (a.adj === b.adj ? a.d - b.d : (a.adj ? -1 : 1)))
+    .filter((x, idx) => x.adj || x.d <= 165 || idx < 8)
+    .slice(0, 12)
+    .map(x => x.n);
+}
+
+// 🤝 주변국들과 핵무기 합의(상담)
+function consultNukeTreaty(){
+  if(year < 1945){ showToast(`☢️ 핵무기 합의는 1945년 이후 진행할 수 있습니다.`); return; }
+  const me = nationById[playerId];
+  if(me.nukeAgreed){ showToast(`✅ 이미 주변국들과 핵무기 합의를 마친 상태입니다!`); return; }
+  const cost = 1500;
+  if(me.res.money < cost){ showToast(`외교 상담 비용 💰${fmtRes(cost)}가 부족합니다.`); return; }
+  const neighbors = getNearbyNations(playerId);
+  const avgRel = neighbors.length ? neighbors.reduce((s, nb) => s + getRel(playerId, nb.id), 0) / neighbors.length : 0;
+  if(avgRel < 0){
+    showToast(`합의 결렬! 주변국 평균 우호도 0 이상 필요 (현재 ${avgRel.toFixed(0)} · 무역·원조로 높이세요)`);
+    return;
+  }
+  me.res.money -= cost;
+  me.nukeAgreed = true;
+  neighbors.forEach(nb => { if(getRel(playerId, nb.id) >= -15) addRel(playerId, nb.id, 5); });
+  addLog(`🤝 [핵무기 합의 타결!] 주변 ${neighbors.length}개국과 사전 상담을 마쳐 대량 구매 시 우호도 하락이 면제됩니다!`, '#2ecc71');
+  showToast(`🤝 주변국 핵무기 합의 완료! 이제 안전하게 구매할 수 있습니다.`);
+  mapDirty = true; updateTopHUD(); renderSidePanel();
+}
+
+// ☢️ 핵미사일 구매 (1발당 5만 · 합의 없이 다량 구매 시 주변국 우호도 급락!)
+function buyNukes(cnt){
+  if(year < 1945){ showToast(`☢️ 핵미사일은 1945년 이후 해금됩니다! (현재 ${year}년)`); return; }
+  const me = nationById[playerId];
+  const cost = cnt * 50000; // 1개당 5만
+  if(me.res.money < cost){ showToast(`핵미사일 자금 부족! (1발 5만 · 필요: 💰${fmtRes(cost)})`); return; }
+  me.res.money -= cost;
+  me.nukes = (me.nukes || 0) + cnt;
+
+  if(!me.nukeAgreed){
+    me.nukeUnagreedBought = (me.nukeUnagreedBought || 0) + cnt;
+    if(cnt >= 3 || me.nukeUnagreedBought >= 3){
+      const neighbors = getNearbyNations(playerId);
+      const drop = Math.min(45, 10 + cnt * 5);
+      neighbors.forEach(nb => addRel(playerId, nb.id, -drop));
+      addLog(`🚨 [무단 핵무장 반발!] 핵 합의 없이 다량 구매 ➔ 주변 ${neighbors.length}개국 우호도 -${drop} 하락!`, '#ff5252');
+      showToast(`⚠️ 주변국 합의 없이 핵 다량 구매! 주변국 우호도 -${drop} 하락!`);
+    } else {
+      showToast(`☢️ 핵미사일 +${cnt}발 배치! (주의: 합의 없이 3발 이상 구매 시 주변국 우호도 하락)`);
+    }
+  } else {
+    showToast(`☢️ [합의 하에] 핵미사일 +${cnt}발 배치 완료! (보유 ${me.nukes}발)`);
+  }
+  mapDirty = true; updateTopHUD(); renderSidePanel();
+}
+
+function toggleAutoNuke(){
+  const me = nationById[playerId];
+  me.autoNuke = !me.autoNuke;
+  showToast(me.autoNuke ? '☢️ 전투 중 핵미사일 자동 발사 ON' : '☢️ 핵미사일 수동 발사 모드');
+  renderSidePanel();
+}
+
+function launchNukeAt(targetId){
+  const me = nationById[playerId], def = nationById[targetId];
+  if(!me || !def || !def.alive) return;
+  if((me.nukes || 0) <= 0){ showToast(`보유한 핵미사일이 없습니다! (군사 탭에서 구매)`); return; }
+  if(!me.wars.has(targetId)) startWar(playerId, targetId, false);
+  launchNukeStrike(me, def);
+  updateTopHUD(); renderSidePanel();
 }
 function upgradeTech(){
   const me = nationById[playerId], cM = me.tech*480, cO = me.tech*90, cOil = year < 1900 ? 0 : me.tech*70;
@@ -2527,6 +2867,156 @@ function drawMap(){
     }
   }
 
+  // 1-B) 🚢 해상 이동 함대(배) · 항공모함 · 🛡️ 진입 탱크 · ✈️ 전투기 공습 · 🚀 미사일 발사 그리기
+  if(phase === 'play'){
+    // 🚢 배(군함·항모) · 🛡️ 탱크 · ✈️ 전투기 부대 — 수량 비례 크기 & 분할 표시
+    const zScale = Math.min(1.5, Math.max(0.68, cam.zoom / 4.2));
+    for(const n of nations){
+      if(!n.alive) continue;
+      const showU = n.id === playerId || n.id === selectedId || n.wars.size > 0 || cam.zoom >= 2.0;
+      if(!showU) continue;
+      const [cr, cg, cb] = n.color;
+
+      // 1) 군함 & 항공모함 부대 (척수 비례 크기)
+      if(n.fleets && n.fleets.length){
+        for(const f of n.fleets){
+          const fx = dx + (f.x + 0.5) * cam.zoom, fy = dy + (f.y + 0.5) * cam.zoom;
+          if(fx < -36 || fx > canvas.width + 36 || fy < -36 || fy > canvas.height + 36) continue;
+          const baseSz = f.isCarrier ? (5.2 + Math.sqrt(f.count) * 2.6) : (3.4 + Math.sqrt(f.count) * 1.15);
+          const sz = Math.max(4.5, Math.min(19, baseSz * zScale));
+          const ang = Math.atan2(f.ty - f.y, f.tx - f.x);
+
+          if(f.inCombat){
+            ctx.strokeStyle = 'rgba(125,211,252,0.55)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx - Math.cos(ang) * sz * 2.2, fy - Math.sin(ang) * sz * 2.2); ctx.stroke();
+          }
+          ctx.save(); ctx.translate(fx, fy); ctx.rotate(ang);
+          ctx.fillStyle = `rgb(${Math.min(255,cr+40)},${Math.min(255,cg+40)},${Math.min(255,cb+40)})`;
+          ctx.strokeStyle = f.isCarrier ? '#38bdf8' : (f.inCombat ? '#ffdf22' : '#ffffff');
+          ctx.lineWidth = f.isCarrier ? 2.2 : 1.4;
+          ctx.beginPath();
+          if(f.isCarrier){
+            ctx.rect(-sz * 1.25, -sz * 0.55, sz * 2.5, sz * 1.1); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(-sz * 0.9, 0); ctx.lineTo(sz * 0.9, 0); ctx.stroke();
+          } else {
+            ctx.moveTo(sz * 1.25, 0); ctx.lineTo(-sz * 0.8, -sz * 0.55); ctx.lineTo(-sz * 1.0, 0); ctx.lineTo(-sz * 0.8, sz * 0.55); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+          ctx.restore();
+          if(sz >= 7){
+            ctx.font = `900 ${Math.max(7.5, Math.min(10.5, sz * 0.72))}px 'Malgun Gothic', sans-serif`;
+            ctx.lineWidth = 2.4; ctx.strokeStyle = '#000';
+            const tag = f.isCarrier ? `🛳️${f.count}` : `${f.count}`;
+            ctx.strokeText(tag, fx, fy + sz * 0.95 + 4);
+            ctx.fillStyle = f.isCarrier ? '#7dd3fc' : '#fff';
+            ctx.fillText(tag, fx, fy + sz * 0.95 + 4);
+          }
+        }
+      }
+
+      // 2) 🛡️ 탱크 기갑 부대 (대수 비례 크기 · 평시 배치 & 전시 전선 진입)
+      if(n.tankUnits && n.tankUnits.length){
+        for(const tk of n.tankUnits){
+          const tx = dx + (tk.x + 0.5) * cam.zoom, ty = dy + (tk.y + 0.5) * cam.zoom;
+          if(tx < -30 || tx > canvas.width + 30 || ty < -30 || ty > canvas.height + 30) continue;
+          const ts = Math.max(4, Math.min(15, (2.6 + Math.sqrt(tk.count) * 0.52) * zScale));
+          const ang = tk.inCombat ? Math.atan2(tk.ty - tk.y, tk.tx - tk.x) : 0;
+          ctx.save(); ctx.translate(tx, ty); ctx.rotate(ang);
+          ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = tk.inCombat ? '#ffdf22' : '#111'; ctx.lineWidth = 1.5;
+          ctx.fillRect(-ts, -ts * 0.62, ts * 2, ts * 1.24);
+          ctx.strokeRect(-ts, -ts * 0.62, ts * 2, ts * 1.24);
+          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = Math.max(1.5, ts * 0.28);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ts * 1.55, 0); ctx.stroke();
+          ctx.restore();
+          if(ts >= 6.5){
+            ctx.font = `900 ${Math.max(7.5, Math.min(10, ts * 0.78))}px 'Malgun Gothic', sans-serif`;
+            ctx.fillStyle = '#060c17';
+            ctx.fillText(tk.count, tx, ty + 0.5);
+          }
+        }
+      }
+
+      // 3) ✈️ 전투기 비행단 (대수 비례 크기)
+      if(n.airUnits && n.airUnits.length){
+        for(const au of n.airUnits){
+          const ax = dx + (au.x + 0.5) * cam.zoom, ay = dy + (au.y + 0.5) * cam.zoom;
+          if(ax < -24 || ax > canvas.width + 24 || ay < -24 || ay > canvas.height + 24) continue;
+          const as = Math.max(4, Math.min(13, (2.8 + Math.sqrt(au.count) * 0.62) * zScale));
+          const ang = au.inCombat ? Math.atan2(au.ty - au.y, au.tx - au.x) : -0.6;
+          ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang);
+          ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(as * 1.2, 0); ctx.lineTo(-as * 0.7, -as * 0.85); ctx.lineTo(-as * 0.3, 0); ctx.lineTo(-as * 0.7, as * 0.85); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    // 💥 해전 함포 & 탱크 포격선
+    for(const sh of navalShots){
+      const x1 = dx + (sh.x1 + 0.5) * cam.zoom, y1 = dy + (sh.y1 + 0.5) * cam.zoom;
+      const x2 = dx + (sh.x2 + 0.5) * cam.zoom, y2 = dy + (sh.y2 + 0.5) * cam.zoom;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, sh.life);
+      ctx.strokeStyle = sh.col; ctx.lineWidth = sh.isTank ? 2.2 : 1.8;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // ✈️ 전투기 공습 비행
+    for(const a of activeAirstrikes){
+      const px = dx + (a.sx + (a.tx - a.sx) * a.t + 0.5) * cam.zoom;
+      const py = dy + (a.sy + (a.ty - a.sy) * a.t + 0.5) * cam.zoom;
+      const ang = Math.atan2(a.ty - a.sy, a.tx - a.sx);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(ang) * 18, py - Math.sin(ang) * 18); ctx.stroke();
+      ctx.translate(px, py); ctx.rotate(ang);
+      ctx.fillStyle = a.fromCarrier ? '#38bdf8' : '#f8fafc';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-5, -5.5); ctx.lineTo(-2, 0); ctx.lineTo(-5, 5.5); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 🚀 포물선 미사일 비행 과정 (발사 ➔ 탄도 궤적 ➔ 착탄)
+    for(const m of activeMissiles){
+      const sx = dx + (m.sx + 0.5) * cam.zoom, sy = dy + (m.sy + 0.5) * cam.zoom;
+      const tx = dx + (m.tx + 0.5) * cam.zoom, ty = dy + (m.ty + 0.5) * cam.zoom;
+      const dist = Math.hypot(tx - sx, ty - sy);
+      const arcH = Math.min(140, Math.max(24, dist * 0.32));
+      const mx = sx + (tx - sx) * m.t;
+      const my = sy + (ty - sy) * m.t - Math.sin(m.t * Math.PI) * arcH;
+      const pt = Math.max(0, m.t - 0.14);
+      const pmx = sx + (tx - sx) * pt;
+      const pmy = sy + (ty - sy) * pt - Math.sin(pt * Math.PI) * arcH;
+
+      // 미사일 / ☢️ 핵미사일 화염 궤적
+      ctx.save();
+      ctx.strokeStyle = m.isNuke ? 'rgba(163,230,53,0.95)' : 'rgba(255,120,40,0.88)';
+      ctx.lineWidth = m.isNuke ? 4.2 : 2.6;
+      ctx.beginPath(); ctx.moveTo(pmx, pmy); ctx.lineTo(mx, my); ctx.stroke();
+      ctx.fillStyle = m.isNuke ? '#ecfccb' : '#fff3b0';
+      ctx.beginPath(); ctx.arc(mx, my, m.isNuke ? 6 : 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = m.isNuke ? '#65a30d' : '#ff3b3b'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    }
+
+    // 🔥 착탄 폭발 충격파
+    for(const ex of explosions){
+      const exX = dx + (ex.x + 0.5) * cam.zoom, exY = dy + (ex.y + 0.5) * cam.zoom;
+      const rad = Math.max(4, ex.r * Math.min(2.2, Math.max(0.75, cam.zoom * 0.55)));
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ex.life);
+      ctx.fillStyle = ex.col;
+      ctx.beginPath(); ctx.arc(exX, exY, rad * 0.65, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = ex.isMissile ? 2.6 : 1.5;
+      ctx.beginPath(); ctx.arc(exX, exY, rad, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   // 2) ★ 수도 마커 및 수도 바로 위 국가 이름 · 전투력 표시
   for(const n of nations){
     if(!n.alive || n.pixels <= 0) continue;
@@ -2594,22 +3084,226 @@ function pickNationAt(sx, sy){
   return idx >= 0 ? nations[idx] : null;
 }
 
+const activeMissiles = [];   // 🚀 포물선 미사일
+const activeAirstrikes = []; // ✈️ 전투기 공습 편대
+const navalShots = [];       // 💥 함포·탱크 포격선
+const explosions = [];       // 🔥 착탄 폭발 이펙트
+
+function launchMissileVolley(att, def){
+  if(!att.alive || !def.alive || (att.missiles || 0) <= 0 || activeMissiles.length >= 65) return;
+  // 보유량에 비례해 한 번에 1~25발 자동 발사 (많이 살수록 폭격 위력 급증!)
+  const volley = Math.min(att.missiles, Math.max(1, Math.min(25, Math.ceil(att.missiles * 0.09))));
+  att.missiles = Math.max(0, att.missiles - volley);
+
+  const visualCnt = Math.min(3, Math.max(1, Math.ceil(volley / 7)));
+  const perPower = volley / visualCnt;
+  for(let k = 0; k < visualCnt; k++){
+    const targetUnit = (def.armies && def.armies.length) ? def.armies[Math.floor(Math.random() * def.armies.length)] : null;
+    const tx = targetUnit ? targetUnit.x : def.capX;
+    const ty = targetUnit ? targetUnit.y : def.capY;
+    activeMissiles.push({
+      sx: att.capX + (Math.random() - 0.5) * 4,
+      sy: att.capY + (Math.random() - 0.5) * 4,
+      tx: tx + (Math.random() - 0.5) * 3,
+      ty: ty + (Math.random() - 0.5) * 3,
+      t: 0,
+      speed: 0.42 + Math.random() * 0.16,
+      power: perPower,
+      attId: att.id, defId: def.id,
+      color: att.color
+    });
+  }
+}
+
+function launchAirstrike(att, def){
+  if(!att.alive || !def.alive || (att.planes || 0) <= 0 || activeAirstrikes.length >= 36) return;
+  // 항공모함이 있으면 바다 위 항모에서 전투기 출격!
+  const carFleet = (att.fleets || []).find(f => f.isCarrier);
+  const sx = carFleet ? carFleet.x : att.capX;
+  const sy = carFleet ? carFleet.y : att.capY;
+  const targetUnit = (def.armies && def.armies.length) ? def.armies[Math.floor(Math.random() * def.armies.length)] : null;
+  const tx = targetUnit ? targetUnit.x : def.capX;
+  const ty = targetUnit ? targetUnit.y : def.capY;
+  activeAirstrikes.push({
+    sx, sy, tx, ty, t: 0,
+    speed: 0.72 + Math.random() * 0.2,
+    planes: Math.min(20, Math.max(2, Math.round(att.planes * 0.15))),
+    fromCarrier: !!carFleet,
+    attId: att.id, defId: def.id,
+    color: att.color
+  });
+}
+
+function launchNukeStrike(att, def){
+  if(!att.alive || !def.alive || (att.nukes || 0) <= 0) return;
+  att.nukes = Math.max(0, att.nukes - 1);
+  const targetUnit = (def.armies && def.armies.length) ? def.armies[0] : null;
+  activeMissiles.push({
+    sx: att.capX, sy: att.capY,
+    tx: targetUnit ? targetUnit.x : def.capX,
+    ty: targetUnit ? targetUnit.y : def.capY,
+    t: 0, speed: 0.28, power: 100, isNuke: true,
+    attId: att.id, defId: def.id, color: [57, 255, 20]
+  });
+  addLog(`☢️ [핵미사일 발사!!] ${att.flag} ${att.name} ➔ ${def.flag} ${def.name} 핵 탄도미사일 출격!`, '#a3e635');
+  if(att.id === playerId || def.id === playerId) showToast(`☢️ 핵미사일 발사! 목표: ${def.flag} ${def.name}`);
+}
+
 function updateArmyMovement(dt){
   const moveSpd = Math.min(54, (6.5 + simSpeed * 2.6)) * dt;
+  const shipSpd = Math.min(36, (4.2 + simSpeed * 1.8)) * dt;
+  const tankSpd = Math.min(44, (5.5 + simSpeed * 2.2)) * dt;
+
+  // 1) 보병 부대 · 함대(배) · 탱크 이동 및 해전/기갑 교전
   for(const n of nations){
-    if(!n.alive || !n.armies) continue;
-    for(const u of n.armies){
-      const ddx = u.tx - u.x, ddy = u.ty - u.y, dist = Math.hypot(ddx, ddy);
-      if(dist > 0.35){
-        const step = Math.min(dist, moveSpd);
-        u.x += (ddx / dist) * step;
-        u.y += (ddy / dist) * step;
-      } else if(u.inCombat && Math.random() < 0.08){
-        // 교전 중 전선에서 소폭 기동
-        u.tx += (Math.random() - 0.5) * 3;
-        u.ty += (Math.random() - 0.5) * 3;
+    if(!n.alive) continue;
+    if(n.armies){
+      for(const u of n.armies){
+        const ddx = u.tx - u.x, ddy = u.ty - u.y, dist = Math.hypot(ddx, ddy);
+        if(dist > 0.35){ const s = Math.min(dist, moveSpd); u.x += (ddx / dist) * s; u.y += (ddy / dist) * s; }
+        else if(u.inCombat && Math.random() < 0.08){ u.tx += (Math.random() - 0.5) * 3; u.ty += (Math.random() - 0.5) * 3; }
       }
     }
+
+    // 🚢 배(군함·항공모함) 이동 + 배끼리 실시간 해전 교전!
+    if(n.fleets && n.fleets.length){
+      for(const f of n.fleets){
+        f.cd = Math.max(0, (f.cd || 0) - dt * Math.max(1, simSpeed * 0.5));
+        const ddx = f.tx - f.x, ddy = f.ty - f.y, dist = Math.hypot(ddx, ddy);
+        if(dist > 0.8){
+          const step = Math.min(dist, shipSpd);
+          const nx = f.x + (ddx / dist) * step, ny = f.y + (ddy / dist) * step;
+          f.x = nx; f.y = ny;
+        }
+        // 전쟁 중인 적 함대가 사거리 내에 있으면 실제 함포 교전!
+        if(f.inCombat && f.cd <= 0 && n.wars.size > 0){
+          for(const wid of n.wars){
+            const en = nationById[wid];
+            if(!en || !en.alive || !en.fleets || !en.fleets.length) continue;
+            const ef = en.fleets.find(of => Math.hypot(of.x - f.x, of.y - f.y) < 42);
+            if(ef){
+              f.cd = 0.75;
+              if(navalShots.length < 90){
+                navalShots.push({ x1: f.x, y1: f.y, x2: ef.x, y2: ef.y, life: 1, col: f.isCarrier ? '#38bdf8' : '#ffd23f', isTank: false });
+              }
+              if(explosions.length < 90){
+                explosions.push({ x: ef.x + (Math.random()-0.5)*2, y: ef.y + (Math.random()-0.5)*2, r: 1.5, maxR: f.isCarrier ? 5.5 : 3.8, life: 1, col: '#38bdf8' });
+              }
+              // 해전 실제 피해
+              if(Math.random() < (f.isCarrier ? 0.28 : 0.14)){
+                if(en.ships > 0) en.ships--;
+                else if((en.carriers || 0) > 0 && Math.random() < 0.25) en.carriers--;
+              }
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // 🛡️ 탱크 진입 및 기갑 포격
+    if(n.tankUnits && n.tankUnits.length){
+      for(const tk of n.tankUnits){
+        tk.cd = Math.max(0, (tk.cd || 0) - dt * Math.max(1, simSpeed * 0.5));
+        const ddx = tk.tx - tk.x, ddy = tk.ty - tk.y, dist = Math.hypot(ddx, ddy);
+        if(dist > 1.2){ const s = Math.min(dist, tankSpd); tk.x += (ddx / dist) * s; tk.y += (ddy / dist) * s; }
+        else if(tk.inCombat && tk.cd <= 0 && n.wars.size > 0){
+          tk.cd = 0.9;
+          if(navalShots.length < 90){
+            navalShots.push({ x1: tk.x, y1: tk.y, x2: tk.tx + (Math.random()-0.5)*4, y2: tk.ty + (Math.random()-0.5)*4, life: 1, col: '#fb923c', isTank: true });
+          }
+        }
+      }
+    }
+
+    // ✈️ 전투기 편대 이동
+    if(n.airUnits && n.airUnits.length){
+      const airSpd = moveSpd * 1.35;
+      for(const au of n.airUnits){
+        const ddx = au.tx - au.x, ddy = au.ty - au.y, dist = Math.hypot(ddx, ddy);
+        if(dist > 0.8){ const s = Math.min(dist, airSpd); au.x += (ddx / dist) * s; au.y += (ddy / dist) * s; }
+      }
+    }
+  }
+
+  // 2) 🚀 일반 미사일 & ☢️ 핵미사일 비행 및 착탄 폭격
+  const fxRate = Math.min(4.5, 0.7 + simSpeed * 0.35);
+  for(let i = activeMissiles.length - 1; i >= 0; i--){
+    const m = activeMissiles[i];
+    m.t += dt * m.speed * fxRate;
+    if(m.t >= 1){
+      activeMissiles.splice(i, 1);
+      const def = nationById[m.defId], att = nationById[m.attId];
+      if(m.isNuke){
+        // ☢️ 핵미사일 초대형 폭발!
+        explosions.push({ x: m.tx, y: m.ty, r: 4, maxR: 36, life: 1.4, col: '#a3e635', isMissile: true, isNuke: true });
+        if(def && def.alive){
+          const sLoss = Math.min(def.soldiers, Math.max(18, +(def.soldiers * 0.38).toFixed(1)));
+          const tLoss = Math.min(def.tanks, Math.max(30, Math.round(def.tanks * 0.42)));
+          const pLoss = Math.min(def.planes, Math.round(def.planes * 0.30));
+          def.soldiers = Math.max(0, +(def.soldiers - sLoss).toFixed(1));
+          def.tanks = Math.max(0, def.tanks - tLoss);
+          def.planes = Math.max(0, def.planes - pLoss);
+          def.happiness = Math.max(0, +(def.happiness - 22).toFixed(1));
+          def.poverty = Math.min(95, +(def.poverty + 14).toFixed(1));
+          if(att && att.alive) capturePixels(att, def, 45);
+          syncNationArmies(def);
+          addLog(`☢️ [핵폭발!!] ${def.flag} ${def.name} 괴멸적 피해! (병력 -${sLoss}만 · 탱크 -${tLoss} · 전투기 -${pLoss})`, '#a3e635');
+          // 핵 사용 시 주변국 충격
+          if(att && !att.nukeAgreed) getNearbyNations(att.id).forEach(nb => { if(nb.id !== def.id) addRel(att.id, nb.id, -10); });
+        }
+      } else {
+        if(explosions.length < 100){
+          explosions.push({ x: m.tx, y: m.ty, r: 2, maxR: Math.min(18, 6 + m.power * 1.4), life: 1, col: '#ff5252', isMissile: true });
+        }
+        if(def && def.alive){
+          const soldierLoss = +(m.power * (0.55 + Math.random() * 0.45)).toFixed(1);
+          const tankLoss = Math.round(m.power * (1.8 + Math.random() * 1.5));
+          def.soldiers = Math.max(0, +(def.soldiers - soldierLoss).toFixed(1));
+          def.tanks = Math.max(0, def.tanks - tankLoss);
+          if(def.armies && def.armies.length){
+            let nearest = def.armies[0], minD = 1e9;
+            for(const u of def.armies){ const d = Math.hypot(u.x - m.tx, u.y - m.ty); if(d < minD){ minD = d; nearest = u; } }
+            if(nearest) nearest.size = Math.max(0.5, +(nearest.size - soldierLoss).toFixed(1));
+          }
+          syncNationArmies(def);
+          if(soldierLoss >= 4 && (m.attId === playerId || m.defId === playerId) && Math.random() < 0.35){
+            addLog(`🚀 [미사일 폭격!] ${att?.flag||''}${att?.name||''} ➔ ${def.flag}${def.name} 부대 -${soldierLoss}만명 · 탱크 -${tankLoss}대 타격!`, '#ff5252');
+          }
+        }
+      }
+    }
+  }
+
+  // 3) ✈️ 전투기 공습 비행 & 폭격
+  for(let i = activeAirstrikes.length - 1; i >= 0; i--){
+    const a = activeAirstrikes[i];
+    a.t += dt * a.speed * fxRate;
+    if(a.t >= 1){
+      activeAirstrikes.splice(i, 1);
+      const def = nationById[a.defId];
+      if(explosions.length < 100){
+        explosions.push({ x: a.tx, y: a.ty, r: 1.5, maxR: 7.5, life: 1, col: '#ffd23f' });
+      }
+      if(def && def.alive){
+        const sLoss = +(a.planes * 0.14).toFixed(1);
+        const tLoss = Math.ceil(a.planes * 0.55);
+        def.soldiers = Math.max(0, +(def.soldiers - sLoss).toFixed(1));
+        def.tanks = Math.max(0, def.tanks - tLoss);
+      }
+    }
+  }
+
+  // 4) 포격선 & 폭발 이펙트 수명 갱신
+  for(let i = navalShots.length - 1; i >= 0; i--){
+    navalShots[i].life -= dt * 2.8;
+    if(navalShots[i].life <= 0) navalShots.splice(i, 1);
+  }
+  for(let i = explosions.length - 1; i >= 0; i--){
+    const ex = explosions[i];
+    ex.life -= dt * (ex.isMissile ? 1.35 : 2.1);
+    ex.r = ex.maxR * (1 - ex.life * 0.7);
+    if(ex.life <= 0) explosions.splice(i, 1);
   }
 }
 
@@ -2919,8 +3613,11 @@ function updateTopHUD(){
     <div class="res-pill">🛢️ ${fmtRes(me.res.oil)} ${fmtD(p.oil)}</div>
     <div class="res-pill">⛏️ ${fmtRes(me.res.ore)} ${fmtD(p.ore)}</div>
     <div class="res-pill">🌾 ${fmtRes(me.res.food)} ${fmtD(p.food)}</div>
-    <div class="res-pill" style="border-color:rgba(255,82,82,0.55)">⚔️ <b>${getCombatPower(me).toLocaleString()}</b></div>
-    <div class="res-pill" style="border-color:rgba(56,189,248,0.45)">${year < 1900 ? '⛵' : '🚢'} ${me.ships}척</div>`;
+    <div class="res-pill" style="border-color:rgba(255,82,82,0.55)">⚔️ <b>${fmtRes(getCombatPower(me))}</b></div>
+    <div class="res-pill" style="border-color:rgba(56,189,248,0.45)">${year < 1900 ? '⛵' : '🚢'} ${me.ships}척</div>
+    ${year >= 1918 ? `<div class="res-pill">🛳️ ${me.carriers || 0}</div>` : ''}
+    ${year >= 1945 ? `<div class="res-pill">🚀 ${fmtRes(me.missiles || 0)}</div>` : ''}
+    ${year >= 1945 ? `<div class="res-pill" style="color:#bef264">☢️ ${me.nukes || 0}</div>` : ''}`;
 }
 
 function renderSidePanel(){
@@ -3124,11 +3821,13 @@ function renderSidePanel(){
               }).join('')}</div>
             </div>`;
         })()}
-        <div class="stat-grid g4" style="margin-top:6px">
+        <div class="stat-grid g3" style="margin-top:6px">
           <div class="stat-item"><label>🪖 보병</label><b>${target.soldiers.toFixed(0)}만</b></div>
           <div class="stat-item"><label>${year<1914?'💣 대포':'🛡️ 탱크'}</label><b>${target.tanks}</b></div>
           <div class="stat-item"><label>✈️ 전투기</label><b>${year<1914?'잠김':target.planes}</b></div>
           <div class="stat-item"><label>${year<1900?'⛵ 범선':'🚢 군함'}</label><b>${target.ships}척</b></div>
+          <div class="stat-item"><label>🛳️ 항공모함</label><b>${year<1918?'잠김':(target.carriers||0)+'척'}</b></div>
+          <div class="stat-item"><label>🚀 미사일</label><b>${year<1945?'잠김':fmtRes(target.missiles||0)+'발'}</b></div>
         </div>
         ${!isMe && target.alive ? `
           <div class="btn-row" style="margin-top:9px">
@@ -3139,6 +3838,11 @@ function renderSidePanel(){
               : `<button class="btn btn-blue" onclick="makePeace('${target.id}')">🏳️ 휴전 (💰260)</button>`}
             <button class="btn btn-green" onclick="tradePartnerId='${target.id}';switchTab('trade')">🚢 무역하기</button>
           </div>
+          ${year >= 1945 && (me.nukes || 0) > 0 ? `
+            <button class="btn" style="width:100%;margin-top:6px;background:linear-gradient(135deg,#4d7c0f,#84cc16);color:#061102" onclick="launchNukeAt('${target.id}')">
+              ☢️ ${target.name}에 핵미사일 발사! (보유 ${me.nukes}발)
+            </button>
+          ` : ''}
         ` : ''}
       </div>
       <div class="sec-box">
@@ -3159,15 +3863,17 @@ function renderSidePanel(){
         <div class="chip-list">${target.imports.map(x => `<span class="chip chip-imp">📥 ${x}</span>`).join('')}</div>
       </div>`;
   } else if(activeTab === 'mil'){
-    const maxS = Math.floor(getWorkingPop(me) * 0.14);
+    const maxS = Math.floor(getWorkingPop(me) * 0.28);
     body.innerHTML = `
       <div class="sec-box">
-        <div class="sec-title"><span>⚔️ ${me.flag} 육·해·공 보유 전력</span><span>보급 ${Math.round(getSupplyFactor(me)*100)}%</span></div>
-        <div class="stat-grid g4">
+        <div class="sec-title"><span>⚔️ ${me.flag} 육·해·공·미사일 전력</span><span>보급 ${Math.round(getSupplyFactor(me)*100)}%</span></div>
+        <div class="stat-grid g3">
           <div class="stat-item"><label>🪖 보병</label><b>${me.soldiers.toFixed(0)}만</b></div>
-          <div class="stat-item"><label>🛡️ 탱크</label><b>${me.tanks}대</b></div>
-          <div class="stat-item"><label>✈️ 전투기</label><b>${me.planes}대</b></div>
-          <div class="stat-item"><label>🚢 군함</label><b>${me.ships}척</b></div>
+          <div class="stat-item"><label>${year<1914?'💣 대포':'🛡️ 탱크'}</label><b>${me.tanks}</b></div>
+          <div class="stat-item"><label>✈️ 전투기</label><b>${year<1914?'잠김':me.planes}</b></div>
+          <div class="stat-item"><label>${year<1900?'⛵ 범선':'🚢 군함'}</label><b>${me.ships}척</b></div>
+          <div class="stat-item"><label>🛳️ 항공모함</label><b>${year<1918?'잠김':(me.carriers||0)+'척'}</b></div>
+          <div class="stat-item"><label>🚀 미사일</label><b>${year<1945?'잠김':fmtRes(me.missiles||0)+'발'}</b></div>
         </div>
       </div>
       <div class="sec-box">
@@ -3175,15 +3881,45 @@ function renderSidePanel(){
         <div class="btn-row">
           <button class="btn btn-blue" onclick="recruitSoldiers(5)">+5만명<br><small>💰100 🌾25 ⛏️20</small></button>
           <button class="btn btn-blue" onclick="recruitSoldiers(20)">+20만명<br><small>💰400 🌾100 ⛏️80</small></button>
+          <button class="btn btn-gold" onclick="recruitSoldiers(100)">+100만명<br><small>💰2천 🌾500 ⛏️400</small></button>
         </div>
       </div>
       <div class="sec-box">
-        <div class="sec-title"><span>${year<1914?'💣 대포 · ⛵ 함대 생산':'🛡️ 탱크 · ✈️ 전투기 · 🚢 군함 생산'}</span></div>
+        <div class="sec-title"><span>${year<1914?'💣 대포 · ⛵ 함대 생산':'🛡️ 탱크 · ✈️ 전투기 · 🚢 군함 · 🛳️ 항모'}</span></div>
         <div class="btn-row" style="margin-bottom:6px">
           <button class="btn btn-dark" style="border-color:#f59e0b" onclick="buildTanks(20)">${year<1914?'💣 대포 +20문':'🛡️ 탱크 +20대'}<br><small>💰280 ⛏️80${year<1914?'':' 🛢️40'}</small></button>
           <button class="btn btn-dark" style="border-color:#38bdf8" ${year<1914?'disabled':''} onclick="buildPlanes(10)">${year<1914?'🔒 전투기 (1914년)':'✈️ 전투기 +10대'}<br><small>${year<1914?'미발명':'💰360 ⛏️70 🛢️60'}</small></button>
         </div>
-        <button class="btn btn-purple" style="width:100%" onclick="buildShips(3)">${year<1900?'⛵ 범선 함대':'🚢 군함'} +3척 건조 (해상 침공 필수 · 💰195 🪵54 ⛏️42${year<1900?'':' 🛢️24'})</button>
+        <div class="btn-row">
+          <button class="btn btn-purple" onclick="buildShips(3)">${year<1900?'⛵ 범선':'🚢 군함'} +3척<br><small>💰195 🪵54 ⛏️42${year<1900?'':' 🛢️24'}</small></button>
+          <button class="btn btn-dark" style="border-color:#38bdf8" ${year<1918?'disabled':''} onclick="buildCarriers(1)">${year<1918?'🔒 항모 (1918년)':'🛳️ 항공모함 +1척'}<br><small>${year<1918?'미발명':'💰380 ⛏️95 🛢️65 🪵40'}</small></button>
+        </div>
+      </div>
+      <div class="sec-box">
+        <div class="sec-title"><span>🚀 전략 미사일 (자동 발사)</span><span>보유 ${fmtRes(me.missiles||0)}발</span></div>
+        <p style="font-size:0.74rem;color:var(--sub);margin-bottom:7px">10발당 💰2,000 · 전투 중 자동 발사되어 적 부대 인원을 크게 줄입니다.</p>
+        <div class="btn-row">
+          <button class="btn btn-red" ${year<1945?'disabled':''} onclick="buyMissiles(10)">🚀 10발<br><small>💰2,000</small></button>
+          <button class="btn btn-red" ${year<1945?'disabled':''} onclick="buyMissiles(100)">🚀 100발<br><small>💰2만</small></button>
+          <button class="btn btn-gold" ${year<1945?'disabled':''} onclick="buyMissiles(1000)">🚀 1000발<br><small>💰20만</small></button>
+        </div>
+      </div>
+      <div class="sec-box" style="border-color:rgba(163,230,53,0.4)">
+        <div class="sec-title"><span style="color:#bef264">☢️ 핵미사일 (1발 💰5만)</span><span>보유 ${me.nukes||0}발</span></div>
+        <p style="font-size:0.74rem;color:var(--sub);margin-bottom:7px">
+          ${me.nukeAgreed
+            ? '<b style="color:#55efc4">✅ 주변국 핵 합의 완료!</b> 우호도 하락 없이 대량 구매 가능'
+            : '<b style="color:#fb923c">⚠️ 미합의 상태:</b> 주변국 상담 없이 3발 이상 구매 시 주변국 우호도 급락!'}
+        </p>
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn btn-green" ${year<1945||me.nukeAgreed?'disabled':''} onclick="consultNukeTreaty()">${me.nukeAgreed?'✅ 핵 합의 완료':'🤝 주변국 핵 합의 (💰1,500)'}</button>
+          <button class="btn btn-dark" style="border-color:${me.autoNuke?'#84cc16':'#475569'}" ${year<1945?'disabled':''} onclick="toggleAutoNuke()">${me.autoNuke?'☢️ 자동발사 ON':'☢️ 수동발사'}</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" style="background:linear-gradient(135deg,#4d7c0f,#84cc16);color:#061102" ${year<1945?'disabled':''} onclick="buyNukes(1)">☢️ 1발<br><small>💰5만</small></button>
+          <button class="btn" style="background:linear-gradient(135deg,#3f6212,#a3e635);color:#061102" ${year<1945?'disabled':''} onclick="buyNukes(5)">☢️ 5발<br><small>💰25만</small></button>
+          <button class="btn btn-gold" ${year<1945?'disabled':''} onclick="buyNukes(10)">☢️ 10발<br><small>💰50만</small></button>
+        </div>
       </div>
       <div class="sec-box">
         <div class="sec-title"><span>⚙️ 기술 · 🏭 산업 · 🏥 복지(행복도) · 👶 출산</span></div>
