@@ -5512,7 +5512,7 @@ function checkMilitaryBuildup(n, gain){
 
   if(n.buildupShock >= 18){
     const neighbors = getNearbyNations(n.id).filter(nb => !alliances[n.id]?.has(nb.id));
-    const relDrop = Math.min(22, Math.round(5 + n.buildupShock * 0.28));
+    const relDrop = 1;
     neighbors.forEach(nb => addRel(n.id, nb.id, -relDrop));
     if(n.id === playerId){
       addLog(`⚠️ [군비 급증 경계!] 갑작스러운 군사력 팽창으로 세계 긴장도 +${tAdd}% · 주변국 우호도 -${relDrop}!`, '#ffd23f');
