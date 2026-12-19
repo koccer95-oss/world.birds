@@ -399,6 +399,51 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .slot-actions{display:flex;gap:6px;flex-wrap:wrap}
 .slot-actions .btn{flex:1;padding:7px 10px;font-size:0.79rem;min-width:74px}
 
+/* 🔥 세계 긴장도 · 경제 · 외교 협상 · 독립 운동 모달 */
+.crisis-modal{
+  position:fixed;inset:0;z-index:98;display:none;align-items:center;justify-content:center;
+  background:rgba(4,8,16,0.9);backdrop-filter:blur(9px);padding:14px;
+}
+.crisis-card{
+  width:100%;max-width:600px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,#182238,#0a101d);border:2px solid var(--danger);
+  border-radius:18px;box-shadow:0 0 48px rgba(255,82,82,0.32);
+}
+.crisis-card.econ{border-color:var(--gold);box-shadow:0 0 46px rgba(255,210,63,0.28)}
+.crisis-card.nego{border-color:var(--accent);box-shadow:0 0 46px rgba(56,189,248,0.3)}
+.crisis-body{
+  flex:1;overflow-y:auto;padding:15px 18px;display:flex;flex-direction:column;gap:10px;
+  font-size:0.86rem;line-height:1.62;color:#dbe4f3;word-break:keep-all;
+}
+.crisis-choice{
+  width:100%;text-align:left;padding:11px 13px;border-radius:11px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);
+  color:#fff;font-family:inherit;transition:0.15s;display:flex;flex-direction:column;gap:3px;
+}
+.crisis-choice:hover{transform:translateY(-1px);filter:brightness(1.14)}
+.crisis-choice b{font-size:0.9rem}
+.crisis-choice small{font-size:0.75rem;color:#cbd5e1;font-weight:600}
+.crisis-choice.c-ok{border-color:#2ecc71;background:rgba(46,204,113,0.14)}
+.crisis-choice.c-warn{border-color:#ffd23f;background:rgba(255,210,63,0.14)}
+.crisis-choice.c-red{border-color:#ff5252;background:rgba(255,82,82,0.18)}
+.hud-click{pointer-events:auto!important;cursor:pointer;transition:0.15s}
+.hud-click:hover{transform:translateY(-1px);filter:brightness(1.2)}
+
+/* 🎯 드래그 우선 침략 · 50% 조약 영토 선택 플로팅 배너 */
+#dragBanner{
+  position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:94;
+  display:none;flex-direction:column;align-items:center;gap:6px;
+  max-width:min(94vw, 620px);padding:10px 15px;border-radius:14px;
+  background:rgba(8,14,26,0.94);border:2px solid var(--gold);
+  box-shadow:0 8px 34px rgba(0,0,0,0.65);backdrop-filter:blur(8px);
+}
+#dragBanner.invade-mode{border-color:#ff5252}
+#dragBanner.treaty-mode{border-color:#2ecc71}
+.drag-b-title{font-size:0.88rem;font-weight:900;color:#fff;text-align:center}
+.drag-b-sub{font-size:0.76rem;color:#cbd5e1;text-align:center}
+.drag-b-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.drag-b-btns .btn{padding:6px 11px;font-size:0.77rem}
+
 @keyframes birdsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes birdsShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
@@ -560,6 +605,54 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
       <button class="guide-close" onclick="closeSaveModal()" aria-label="닫기">✖</button>
     </div>
     <div class="save-body" id="saveModalBody"></div>
+  </div>
+</div>
+
+<!-- 🌐 세계 긴장도 · 세계 경제 실시간 현황 모달 -->
+<div id="econModal" class="crisis-modal" onclick="if(event.target === this) closeEconModal()">
+  <div class="crisis-card econ" role="dialog" aria-modal="true">
+    <div class="guide-head">
+      <h2>🌐 세계 경제 · 긴장도 실시간 현황</h2>
+      <button class="guide-close" onclick="closeEconModal()" aria-label="닫기">✖</button>
+    </div>
+    <div class="crisis-body" id="econModalBody"></div>
+  </div>
+</div>
+
+<!-- 🤝 군비 급증·제국주의 외교 긴급 협상 모달 -->
+<div id="negoModal" class="crisis-modal">
+  <div class="crisis-card nego" role="dialog" aria-modal="true">
+    <div class="guide-head" style="background:rgba(56,189,248,0.12);border-bottom-color:rgba(56,189,248,0.3)">
+      <h2 id="negoModalTitle" style="color:var(--accent)">🤝 긴급 외교 협상 요청</h2>
+    </div>
+    <div class="crisis-body" id="negoModalBody"></div>
+  </div>
+</div>
+
+<!-- ✊ 지역 갈등 · 신규 독립 운동 협상 모달 -->
+<div id="indepModal" class="crisis-modal">
+  <div class="crisis-card" role="dialog" aria-modal="true">
+    <div class="guide-head" style="background:rgba(255,82,82,0.14);border-bottom-color:rgba(255,82,82,0.35)">
+      <h2 id="indepModalTitle" style="color:#ff8a80">✊ 지역 독립 운동 발생!</h2>
+    </div>
+    <div class="crisis-body" id="indepModalBody"></div>
+  </div>
+</div>
+
+<!-- 🎯 드래그 우선 침략 & 50% 이하 조약 영토 선택 플로팅 배너 -->
+<div id="dragBanner">
+  <div class="drag-b-title" id="dragBannerTitle">🎯 드래그 모드</div>
+  <div class="drag-b-sub" id="dragBannerSub">지도 위를 드래그하세요.</div>
+  <div class="drag-b-btns" id="dragBannerBtns"></div>
+</div>
+
+<!-- 🏆 상대국 격파 시 점령 방식 선택 모달 (50% 이하 조약 vs 국가 완전 점령) -->
+<div id="victoryModal" class="crisis-modal">
+  <div class="crisis-card econ" role="dialog" aria-modal="true">
+    <div class="guide-head">
+      <h2 id="victoryModalTitle">🏆 전승 조약 · 점령 방식 선택</h2>
+    </div>
+    <div class="crisis-body" id="victoryModalBody"></div>
   </div>
 </div>
 
@@ -1267,26 +1360,33 @@ function syncNationFleetsAndTanks(n, warList){
     }
   });
 
-  // 3) ✈️ 전투기 비행단 (구매할수록 편대 분할 및 크기 확대)
+  // 3) ✈️ 전투기 비행단 (전쟁 시 적 영토·구역 내부로 직접 침투 비행)
   const airCnt = (year >= 1914 && n.planes > 0) ? Math.min(5, Math.max(1, Math.floor(Math.sqrt(n.planes / 18)) + (n.planes >= 45 ? 1 : 0))) : 0;
   if(!n.airUnits) n.airUnits = [];
   while(n.airUnits.length < airCnt){
-    n.airUnits.push({ x: n.capX, y: n.capY, tx: n.capX, ty: n.capY, count: 5, inCombat: false });
+    n.airUnits.push({ x: n.capX, y: n.capY, tx: n.capX, ty: n.capY, count: 5, inCombat: false, overEnemy: false, cd: 0 });
   }
   while(n.airUnits.length > airCnt) n.airUnits.pop();
   const airW = splitWeights(airCnt);
   n.airUnits.forEach((au, idx) => {
     au.count = Math.max(1, Math.round(n.planes * (airW[idx] || 1)));
     if(warList.length > 0){
-      const en = warList[idx % warList.length], ang = idx * 2.2;
-      au.tx = (n.capX + en.capX) * 0.5 + Math.cos(ang) * 6;
-      au.ty = (n.capY + en.capY) * 0.5 + Math.sin(ang) * 6;
+      const en = warList[idx % warList.length];
+      const regs = (en.regionIds || []).map(rid => regions[rid]).filter(r => r && r.pixels > 0);
+      const targetReg = regs.length ? regs[idx % regs.length] : null;
+      const baseTx = targetReg ? targetReg.cx : en.capX;
+      const baseTy = targetReg ? targetReg.cy : en.capY;
+      const ang = idx * 2.1 + (n.idx % 5);
+      const spread = Math.min(14, Math.sqrt(Math.max(1, en.pixels)) * 0.14);
+      au.tx = Math.max(2, Math.min(MW - 3, baseTx + Math.cos(ang) * spread));
+      au.ty = Math.max(2, Math.min(MH - 3, baseTy + Math.sin(ang) * spread));
       au.inCombat = true;
     } else {
       const ang = idx * 1.8 + 0.6;
       au.tx = n.capX + Math.cos(ang) * 5;
       au.ty = n.capY + Math.sin(ang) * 5;
       au.inCombat = false;
+      au.overEnemy = false;
     }
   });
 }
@@ -1531,8 +1631,12 @@ function initNationsAndMap(mode = 'modern'){
       ships: ov.ships !== undefined ? ov.ships : (is1500 ? Math.round(d.ships * 0.7) : d.ships),
       carriers: is1500 ? 0 : ({ us:11, cn:3, uk:2, in:2, it:2, jp:2, fr:1, ru:1, kr:1, es:1, tr:1, th:1 }[d.id] || 0),
       missiles: is1500 ? 0 : ({ us:120, ru:110, cn:100, in:45, ir:45, kp:40, il:40, kr:35, uk:30, fr:30, jp:25, sa:20, tr:20, ua:20, de:15, pk:25 }[d.id] || (d.tech >= 3 ? 10 : 0)),
-      nukes: is1500 ? 0 : ({ us:8, ru:8, cn:5, fr:3, uk:3, in:2, pk:2, il:2, kp:2 }[d.id] || 0),
+      nukes: is1500 ? 0 : ({ us:4, ru:4, cn:3, fr:3, uk:3, in:2, pk:2, il:2, kp:2 }[d.id] || 0),
       nukeAgreed: false, nukeUnagreedBought: 0, autoNuke: false,
+      invadedNations: new Set(), isImperial: false, baseName: ov.name || d.name,
+      regionalFriction: 10, buildupShock: 0, lastRecordedPower: 0,
+      lastAutoTrade: { money:0, wood:0, oil:0, ore:0, food:0, items:[] },
+      militaryBases: [], deployMode: 'even', armySplitTarget: 0,
       fleets: [], tankUnits: [], airUnits: [], hasCoast: false, seaX: 0, seaY: 0,
       res: d.res ? { ...d.res } : { money:650 + d.prod.money * 5, wood:150, oil:150, ore:150, food:180 },
       baseProd:{ ...d.prod }, modernExports:[...d.exports], modernImports:[...d.imports],
@@ -1559,7 +1663,9 @@ function initNationsAndMap(mode = 'modern'){
     { id:'it', pts:[[8.2,39.0],[9.8,39.1],[9.7,41.2],[8.3,41.1]] },         // 사르데냐
     { id:'fr', pts:[[8.5,41.4],[9.6,41.5],[9.5,42.9],[8.6,42.8]] },         // 코르시카
     { id:'gr', pts:[[23.5,35.0],[26.3,35.1],[26.2,35.6],[23.6,35.6]] },     // 크레타
-    { id:'ar', pts:[[-61.5,-52.4],[-57.6,-52.2],[-57.8,-51.2],[-61.2,-51.4]] } // 포클랜드 제도
+    { id:'ar', pts:[[-61.5,-52.4],[-57.6,-52.2],[-57.8,-51.2],[-61.2,-51.4]] }, // 포클랜드 제도
+    { id:'us', pts:[[-159.4,21.6],[-156.2,21.4],[-154.6,19.4],[-155.8,18.6],[-158.8,20.2]] }, // 🌺 하와이 (미국)
+    { id:'us', pts:[[143.6,14.5],[146.1,14.4],[145.9,12.7],[143.7,12.8]] } // 🏝️ 괌 (미국)
   ];
 
   // AABB 사전 계산 (왜곡 없는 정확한 대륙 외곽선)
@@ -1673,7 +1779,12 @@ function initNationsAndMap(mode = 'modern'){
   battleSparks.length = 0;
   if(typeof activeMissiles !== 'undefined'){ activeMissiles.length = 0; activeAirstrikes.length = 0; navalShots.length = 0; explosions.length = 0; }
   initGeopolitics(is1500);
-  nations.forEach(n => { if(!n.wars) n.wars = new Set(); syncNationArmies(n); });
+  if(typeof initWorldRealism === 'function') initWorldRealism(is1500);
+  nations.forEach(n => {
+    if(!n.wars) n.wars = new Set();
+    n.lastRecordedPower = getCombatPower(n);
+    syncNationArmies(n);
+  });
 }
 
 // 바운딩 박스 기반 고속 인접 검사 (1120x560에서도 지연 없음)
@@ -1768,9 +1879,12 @@ function getGdpPerCapita(n){
     else eraMul = 0.50 + ((year - 1945) / 55) * 0.50;
   }
 
+  const econIdxMul = typeof worldEcon !== 'undefined' ? (0.76 + (worldEcon.index / 100) * 0.26) : 1.0;
+  const conscriptRatio = (n.soldiers || 0) / Math.max(1, n.pop || 1);
+  const conscriptMul = Math.max(0.65, 1 - Math.max(0, conscriptRatio - 0.08) * 0.85);
   return Math.max(120, Math.round(
     techBase * econFactor * popFactor * infraMul * welfareMul * treasuryMul *
-    workMul * hapMul * povMul * ineqMul * warMul * strikeMul * colMul * orgMul * eraMul
+    workMul * hapMul * povMul * ineqMul * warMul * strikeMul * colMul * orgMul * eraMul * econIdxMul * conscriptMul
   ));
 }
 
@@ -1852,9 +1966,12 @@ function getMonthlyProd(n){
   const elderlyCost = getElderlyWelfareCost(n);
   const cCnt = n.carriers || 0;
   const milMoney = n.soldiers * 0.22 + n.tanks * 0.08 + n.planes * 0.25 + n.ships * 0.28 + cCnt * 1.1;
-  // 초반·평시 자금이 자동으로 줄어들지 않도록 최소 흑자선 보장 (전시에도 자동 마이너스 차단)
-  const minNetMoney = n.wars.size > 0 ? 0 : Math.max(12, Math.round(n.baseProd.money * 0.30));
-  const netMoney = Math.max(minNetMoney, Math.round(money - milMoney - elderlyCost));
+  // 정기 무역 협정의 고정 공짜 자금(+22) 제거 -> 실제 생산/수입 자동 거래로 대체
+  const flatPactCut = (tradePacts[n.id] ? tradePacts[n.id].size : 0) * 22;
+  const econMul = typeof worldEcon !== 'undefined' ? (worldEcon.index / 100) : 1.0;
+  const adjMoney = Math.max(0, (money - flatPactCut) * econMul);
+  const minNetMoney = n.wars.size > 0 ? 0 : Math.max(12, Math.round(n.baseProd.money * 0.28 * econMul));
+  const netMoney = Math.max(minNetMoney, Math.round(adjMoney - milMoney - elderlyCost));
   return {
     wood: Math.round(wood),
     oil: Math.round(oil - (n.soldiers * 0.05 + n.tanks * 0.04 + n.planes * 0.14 + n.ships * 0.12 + cCnt * 0.45)),
@@ -1892,6 +2009,7 @@ function stepMonth(){
     month++;
     if(month > 12){ month = 1; year++; }
   }
+  if(typeof stepGlobalEconomyAndTrade === 'function') stepGlobalEconomyAndTrade(dtYears);
 
   const refugeesActive = (eraMode === 'modern' || year >= 1900);
 
@@ -2107,6 +2225,8 @@ function stepMonth(){
     if(foreignRatio >= 0.50 && foreignList.length > 0 && n.pixels > 60 && Math.random() < (0.075 + n.unrest * 0.0018)){
       triggerIndependence(n, foreignList[0][0], Math.round(foreignRatio * 100));
     }
+    // 5-3) 보병 비율 행복도 하락 · 지역 간 갈등 & 신규 독립국 운동 · AI 군비 급증 체크
+    if(typeof stepNationRealism === 'function') stepNationRealism(n, dtYears);
     syncNationArmies(n);
 
     // 6) AI 군비 증강 (보병·탱크·전투기·군함·항모·미사일)
@@ -2449,15 +2569,45 @@ function capturePixels(winner, loser, count){
   // 1920x960 (3배 면적)에 맞춘 공방 및 초고속 돌파 스케일
   const scaledCount = count <= 2 ? Math.max(3, Math.round(count * 4.5)) : Math.max(10, Math.round(count * 9.5));
   const taken = [];
+  // 🎯 해상 상륙 함대 · ✈️ 전투기 진입 지점 · 빈 공간 돌파 지점부터 즉시 점령 시작!
+  if(typeof _captureFocus !== 'undefined' && _captureFocus && (border.length === 0 || _captureFocus.direct)){
+    let bestPi = -1, bestD = 1e12;
+    const fx = _captureFocus.x, fy = _captureFocus.y;
+    const step = loser.pixels > 3000 ? 3 : 1;
+    for(let i = 0; i < grid.length; i += step){
+      if(grid[i] !== lIdx) continue;
+      const px = i % MW, py = (i / MW) | 0;
+      const d2 = (px - fx) * (px - fx) + (py - fy) * (py - fy);
+      if(d2 < bestD){ bestD = d2; bestPi = i; }
+    }
+    if(bestPi >= 0){
+      if(_captureFocus.direct) border.length = 0;
+      border.push(bestPi);
+    }
+  }
   if(border.length > 0){
     // 군사력 차이가 클수록 국경 1겹에 막히지 않고 여러 겹을 연속 돌파!
     const pickedSet = new Set();
     let frontier = border;
     while(taken.length < scaledCount && frontier.length > 0){
       const nextFrontier = [];
-      for(let k = frontier.length - 1; k > 0; k--){
-        const j = Math.floor(Math.random() * (k + 1));
-        const tmp = frontier[k]; frontier[k] = frontier[j]; frontier[j] = tmp;
+      if(typeof _captureFocus !== 'undefined' && _captureFocus){
+        const fx = _captureFocus.x, fy = _captureFocus.y;
+        const pb = (typeof _priorityBox !== 'undefined') ? _priorityBox : null;
+        frontier.sort((a, b) => {
+          const ax = a % MW, ay = (a / MW) | 0;
+          const bx = b % MW, by = (b / MW) | 0;
+          const aIn = pb && ax >= pb.x0 && ax <= pb.x1 && ay >= pb.y0 && ay <= pb.y1 ? -1e9 : 0;
+          const bIn = pb && bx >= pb.x0 && bx <= pb.x1 && by >= pb.y0 && by <= pb.y1 ? -1e9 : 0;
+          const da = aIn + (ax - fx) ** 2 + (ay - fy) ** 2;
+          const db = bIn + (bx - fx) ** 2 + (by - fy) ** 2;
+          return (da - db) + (Math.random() - 0.5) * 600;
+        });
+      } else {
+        for(let k = frontier.length - 1; k > 0; k--){
+          const j = Math.floor(Math.random() * (k + 1));
+          const tmp = frontier[k]; frontier[k] = frontier[j]; frontier[j] = tmp;
+        }
       }
       for(let k = 0; k < frontier.length && taken.length < scaledCount; k++){
         const pi = frontier[k];
@@ -2643,7 +2793,11 @@ function stepWars(){
         if((b.planes || 0) > 0 && Math.random() < 0.55) launchAirstrike(b, a);
       }
 
-      capturePixels(win, lose, pxGain + (win.planes > lose.planes ? 1 : 0));
+      if(typeof resolveTacticalInvasion === 'function'){
+        resolveTacticalInvasion(a, b, win, lose, pxGain + (win.planes > lose.planes ? 1 : 0), naval);
+      } else {
+        capturePixels(win, lose, pxGain + (win.planes > lose.planes ? 1 : 0));
+      }
     }
   }
   if(done.size > 0){ updateTopHUD(); if(activeTab === 'info' || activeTab === 'rank') renderSidePanel(); }
@@ -2664,13 +2818,25 @@ function triggerGameOver(win, desc){
 }
 
 function recruitSoldiers(amount){
-  const me = nationById[playerId], maxS = Math.floor(getWorkingPop(me) * 0.28);
-  if(me.soldiers + amount > maxS){ showToast(`생산 가능 인구 한도 초과! (최대 ${maxS.toLocaleString()}만명)`); return; }
+  const me = nationById[playerId], maxS = Math.floor(me.pop * 0.50);
+  if(me.soldiers + amount > maxS){
+    showToast(`징병 한도 초과! 전 국민 최대 50%까지만 모집 가능 (최대 ${maxS.toLocaleString()}만명)`); return;
+  }
   const d = inOrg(playerId, 'au') ? 0.85 : 1.0, cM = Math.round(amount*20*d), cF = Math.round(amount*5*d), cO = Math.round(amount*4*d);
   if(me.res.money < cM || me.res.food < cF || me.res.ore < cO){ showToast(`자원 부족! (💰${fmtRes(cM)} / 🌾${fmtRes(cF)} / ⛏️${fmtRes(cO)})`); return; }
+  const prevP = getCombatPower(me);
   me.res.money -= cM; me.res.food -= cF; me.res.ore -= cO; me.soldiers = +(me.soldiers + amount).toFixed(1);
+  // 보병 비율이 높아질수록 즉시 행복도 하락 & 지역 갈등 누적
+  const milRatio = me.soldiers / Math.max(1, me.pop);
+  if(milRatio > 0.08){
+    const hDrop = Math.min(8, +(amount / Math.max(10, me.pop) * 32).toFixed(1));
+    me.happiness = Math.max(5, +(me.happiness - hDrop).toFixed(1));
+    me.regionalFriction = Math.min(100, +((me.regionalFriction || 10) + hDrop * 0.65).toFixed(1));
+  }
   syncNationArmies(me);
-  showToast(`🪖 보병 +${amount.toLocaleString()}만명 모집 완료!`); updateTopHUD(); renderSidePanel();
+  if(typeof checkMilitaryBuildup === 'function') checkMilitaryBuildup(me, getCombatPower(me) - prevP);
+  showToast(`🪖 보병 +${amount.toLocaleString()}만명 모집! (징병률 ${(milRatio*100).toFixed(1)}%${milRatio>0.12?' · ⚠️행복도 하락':''})`);
+  updateTopHUD(); renderSidePanel();
 }
 function buildTanks(cnt){
   const me = nationById[playerId], cM = cnt*14, cO = cnt*4, cOil = year < 1914 ? 0 : cnt*2;
@@ -3250,15 +3416,23 @@ function drawMap(){
         }
       }
 
-      // 3) ✈️ 전투기 비행단 (대수 비례 크기)
+      // 3) ✈️ 전투기 비행단 (대수 비례 크기 · 적 영토 침략 중 강조 표시)
       if(n.airUnits && n.airUnits.length){
         for(const au of n.airUnits){
           const ax = dx + (au.x + 0.5) * cam.zoom, ay = dy + (au.y + 0.5) * cam.zoom;
           if(ax < -24 || ax > canvas.width + 24 || ay < -24 || ay > canvas.height + 24) continue;
           const as = Math.max(4, Math.min(13, (2.8 + Math.sqrt(au.count) * 0.62) * zScale));
           const ang = au.inCombat ? Math.atan2(au.ty - au.y, au.tx - au.x) : -0.6;
+          if(au.overEnemy){
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,82,82,0.75)'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(ax, ay, as * 1.45, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+          }
           ctx.save(); ctx.translate(ax, ay); ctx.rotate(ang);
-          ctx.fillStyle = '#e0f2fe'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.3;
+          ctx.fillStyle = au.overEnemy ? '#fef08a' : '#e0f2fe';
+          ctx.strokeStyle = au.overEnemy ? '#ef4444' : '#0284c7';
+          ctx.lineWidth = au.overEnemy ? 1.8 : 1.3;
           ctx.beginPath(); ctx.moveTo(as * 1.2, 0); ctx.lineTo(-as * 0.7, -as * 0.85); ctx.lineTo(-as * 0.3, 0); ctx.lineTo(-as * 0.7, as * 0.85); ctx.closePath();
           ctx.fill(); ctx.stroke();
           ctx.restore();
@@ -3329,6 +3503,47 @@ function drawMap(){
       ctx.restore();
     }
   }
+
+  // 1-C) 🛡️ 군사 기지 마커 및 방어 반경(+20% 방어 구역) 표시
+  if(phase === 'play'){
+    for(const n of nations){
+      if(!n.alive || !n.militaryBases || !n.militaryBases.length) continue;
+      const showB = n.id === playerId || n.id === selectedId || n.wars.size > 0 || cam.zoom >= 0.85;
+      if(!showB) continue;
+      for(const b of n.militaryBases){
+        if(b.x < 0 || b.x >= MW || b.y < 0 || b.y >= MH || grid[b.y * MW + b.x] !== n.idx) continue;
+        const bx = dx + (b.x + 0.5) * cam.zoom, by = dy + (b.y + 0.5) * cam.zoom;
+        if(bx < -40 || bx > canvas.width + 40 || by < -40 || by > canvas.height + 40) continue;
+        const rZone = Math.max(10, Math.min(48, 34 * cam.zoom));
+        ctx.save();
+        ctx.fillStyle = n.id === playerId ? 'rgba(56,189,248,0.14)' : 'rgba(255,210,63,0.12)';
+        ctx.strokeStyle = n.id === playerId ? 'rgba(56,189,248,0.75)' : 'rgba(255,210,63,0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(bx, by, rZone, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([]);
+        // 기지 방패 마커
+        const ms = Math.max(5.5, Math.min(10, 5.5 + cam.zoom * 1.1));
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bx, by, ms, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = `900 ${Math.max(8, Math.min(12, ms * 1.1))}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fde047';
+        ctx.fillText('★', bx, by + 0.5);
+        if(cam.zoom >= 0.9 || n.id === playerId || n.id === selectedId){
+          ctx.font = `900 ${Math.max(9, Math.min(12, 8.5 + cam.zoom))}px 'Malgun Gothic', sans-serif`;
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+          ctx.strokeText(`🛡️ ${b.name}`, bx, by - ms - 7);
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText(`🛡️ ${b.name}`, bx, by - ms - 7);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  // 1-D) 🎯 우선 침략 구역 · 실시간 드래그 박스 · 50% 조약 영토 선택 하이라이트
+  if(typeof drawDragAndTreatyOverlay === 'function') drawDragAndTreatyOverlay(dx, dy, dw, dh);
 
   // 2) ★ 수도 마커 및 수도 바로 위 국가 이름 · 전투력 표시
   for(const n of nations){
@@ -3529,12 +3744,31 @@ function updateArmyMovement(dt){
       }
     }
 
-    // ✈️ 전투기 편대 이동
+    // ✈️ 전투기 편대 이동 & 적 영토 침투(상공 점령 강습) 감지
     if(n.airUnits && n.airUnits.length){
       const airSpd = moveSpd * 1.35;
       for(const au of n.airUnits){
+        au.cd = Math.max(0, (au.cd || 0) - dt * Math.max(1, simSpeed * 0.5));
         const ddx = au.tx - au.x, ddy = au.ty - au.y, dist = Math.hypot(ddx, ddy);
-        if(dist > 0.8){ const s = Math.min(dist, airSpd); au.x += (ddx / dist) * s; au.y += (ddy / dist) * s; }
+        if(dist > 0.8){
+          const s = Math.min(dist, airSpd);
+          au.x += (ddx / dist) * s; au.y += (ddy / dist) * s;
+        } else if(au.inCombat && Math.random() < 0.09){
+          au.tx = Math.max(2, Math.min(MW - 3, au.tx + (Math.random() - 0.5) * 14));
+          au.ty = Math.max(2, Math.min(MH - 3, au.ty + (Math.random() - 0.5) * 14));
+        }
+        // 현재 위치가 전쟁 중인 적국 영토 내부인지 체크
+        const gx = Math.max(0, Math.min(MW - 1, Math.round(au.x)));
+        const gy = Math.max(0, Math.min(MH - 1, Math.round(au.y)));
+        const ownerIdx = grid[gy * MW + gx];
+        const overEn = (au.inCombat && ownerIdx >= 0 && nations[ownerIdx] && n.wars.has(nations[ownerIdx].id));
+        au.overEnemy = !!overEn;
+        if(overEn && au.cd <= 0){
+          au.cd = 0.85;
+          if(explosions.length < 95){
+            explosions.push({ x: au.x + (Math.random() - 0.5) * 3, y: au.y + (Math.random() - 0.5) * 3, r: 1.2, maxR: 4.8, life: 0.9, col: '#fde047' });
+          }
+        }
       }
     }
   }
@@ -3930,6 +4164,8 @@ function updateTopHUD(){
     <div class="res-pill" style="border-color:${hapCol}">😊 <b style="color:${hapCol}">${Math.round(me.happiness)}%</b></div>
     <div class="res-pill">💰 ${fmtRes(me.res.money)} ${fmtD(p.money)}</div>
     <div class="res-pill" style="color:#86efac" title="1인당 평균 국민 재산(GDP)">💵 ${fmtGdpShort(getGdpPerCapita(me))}</div>
+    <div class="res-pill hud-click" onclick="openEconModal()" style="color:${worldTension>=70?'#ff6b6b':(worldTension>=40?'#ffd23f':'#7dd3fc')}" title="세계 긴장도 · 클릭해 현황 보기">🔥 긴장 ${Math.round(worldTension)}%</div>
+    <div class="res-pill hud-click" onclick="openEconModal()" style="color:${worldEcon.index>=108?'#55efc4':(worldEcon.index<=86?'#ff8a80':'#fde68a')}" title="세계 경기지수 · 클릭해 원자재 시세 보기">${worldEcon.index>=100?'📈':'📉'} ${worldEcon.phase}</div>
     <div class="res-pill">🪵 ${fmtRes(me.res.wood)} ${fmtD(p.wood)}</div>
     <div class="res-pill">🛢️ ${fmtRes(me.res.oil)} ${fmtD(p.oil)}</div>
     <div class="res-pill">⛏️ ${fmtRes(me.res.ore)} ${fmtD(p.ore)}</div>
@@ -4118,6 +4354,10 @@ function renderSidePanel(){
           const tier = getGdpTier(gdp), gr = getGdpRank(target);
           const diffPct = (!isMe && myGdp > 0) ? Math.round(((gdp - myGdp) / myGdp) * 100) : 0;
           const diffTxt = !isMe ? `<span style="font-size:0.71rem;color:${diffPct>=0?'#ffd23f':'#94a3b8'}">(내 나라 대비 ${diffPct>=0?'+'+diffPct:diffPct}%)</span>` : '';
+          const fric = Math.round(target.regionalFriction || 0);
+          const fCol = fric >= 60 ? '#ff6b6b' : (fric >= 35 ? '#ffd23f' : '#55efc4');
+          const milPct = ((target.soldiers / Math.max(1, target.pop)) * 100).toFixed(1);
+          const tr = target.lastAutoTrade || { money:0, items:[] };
           return `<div style="background:rgba(0,0,0,0.36);border:1px solid rgba(46,204,113,0.35);border-radius:8px;padding:7px 9px;margin-top:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--sub)">
               <span>💵 1인당 평균 GDP (평균 국민 재산)</span>
@@ -4127,6 +4367,13 @@ function renderSidePanel(){
               <b style="font-size:0.95rem;color:#fff">${fmtGdp(gdp)} <span style="color:#86efac;font-size:0.84rem">(약 ${fmtGdpWon(gdp)})</span></b>
               ${diffTxt}
             </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.72rem;gap:6px;flex-wrap:wrap">
+              <span>${target.isImperial ? '<b style="color:var(--gold)">👑 제국 체제</b>' : `정복 ${target.invadedNations ? target.invadedNations.size : 0}/3`} · 징병률 <b>${milPct}%</b></span>
+              <span style="color:${fCol};font-weight:800">🗺️ 지역갈등 ${fric}%</span>
+            </div>
+            ${isMe && fric >= 25 ? `<button class="btn btn-dark" style="width:100%;margin-top:5px;padding:5px;font-size:0.74rem;border-color:#2ecc71;color:#86efac" onclick="sootheRegions()">🤝 지역 균형 발전 투자 (💰250 · 지역갈등 -22%)</button>` : ''}
+            ${target.militaryBases && target.militaryBases.length ? `<div style="margin-top:5px;font-size:0.71rem;color:#7dd3fc">🛡️ 군사 기지(+20% 방어): ${target.militaryBases.map(b => b.name).join(', ')}</div>` : ''}
+            ${tr.items && tr.items.length ? `<div style="margin-top:5px;font-size:0.71rem;color:#93c5fd">🚢 자동 무역: ${tr.items.slice(0,2).join(' / ')}</div>` : ''}
           </div>`;
         })()}
         <div style="background:rgba(0,0,0,0.34);border-radius:8px;padding:7px 9px;margin-top:6px">
@@ -4193,6 +4440,14 @@ function renderSidePanel(){
               : `<button class="btn btn-blue" onclick="makePeace('${target.id}')">🏳️ 휴전 (💰260)</button>`}
             <button class="btn btn-green" onclick="tradePartnerId='${target.id}';switchTab('trade')">🚢 무역하기</button>
           </div>
+          ${me.wars.has(target.id) ? `
+            <div class="btn-row" style="margin-top:6px">
+              <button class="btn ${invadeDragMode?'btn-gold':'btn-red'}" onclick="toggleInvadeDragMode('${target.id}')">
+                ${invadeDragMode ? '📍 적 영토 드래그 중… (취소)' : '🎯 드래그 우선 침략 지정'}
+              </button>
+              ${(me.priorityInvasion && me.priorityInvasion[target.id]) ? `<button class="btn btn-dark" style="flex:0.48" onclick="clearPriorityInvasion('${target.id}')">해제</button>` : ''}
+            </div>
+          ` : ''}
           ${year >= 1945 && (me.nukes || 0) > 0 ? `
             <button class="btn" style="width:100%;margin-top:6px;background:linear-gradient(135deg,#4d7c0f,#84cc16);color:#061102" onclick="launchNukeAt('${target.id}')">
               ☢️ ${target.name}에 핵미사일 발사! (보유 ${me.nukes}발)
@@ -4218,7 +4473,8 @@ function renderSidePanel(){
         <div class="chip-list">${target.imports.map(x => `<span class="chip chip-imp">📥 ${x}</span>`).join('')}</div>
       </div>`;
   } else if(activeTab === 'mil'){
-    const maxS = Math.floor(getWorkingPop(me) * 0.28);
+    const maxS = Math.floor(me.pop * 0.50);
+    const milPct = ((me.soldiers / Math.max(1, me.pop)) * 100).toFixed(1);
     body.innerHTML = `
       <div class="sec-box">
         <div class="sec-title"><span>⚔️ ${me.flag} 육·해·공·미사일 전력</span><span>보급 ${Math.round(getSupplyFactor(me)*100)}%</span></div>
@@ -4231,8 +4487,38 @@ function renderSidePanel(){
           <div class="stat-item"><label>🚀 미사일</label><b>${year<1945?'잠김':fmtRes(me.missiles||0)+'발'}</b></div>
         </div>
       </div>
+      <div class="sec-box" style="border-color:rgba(56,189,248,0.4)">
+        <div class="sec-title"><span style="color:#7dd3fc">🛡️ 군사 기지 (+20% 방어) &amp; 부대 편제</span><span>${(me.militaryBases||[]).length}/6 기지</span></div>
+        <p style="font-size:0.72rem;color:var(--sub);margin-bottom:6px">
+          부대가 비어 있는 구역은 침략당할 수 있습니다. 부대를 더 나누고 <b>고르게 배치</b>하거나 핵심 구역·섬에 <b>군사 기지</b>를 세우세요!
+        </p>
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn ${(me.deployMode||'even')==='even'?'btn-green':'btn-dark'}" style="padding:5px;font-size:0.74rem" onclick="setDeployMode('even')">⚖️ 고르게 배치</button>
+          <button class="btn ${me.deployMode==='front'?'btn-red':'btn-dark'}" style="padding:5px;font-size:0.74rem" onclick="setDeployMode('front')">⚔️ 전선 집중</button>
+          <button class="btn ${me.deployMode==='base'?'btn-blue':'btn-dark'}" style="padding:5px;font-size:0.74rem" onclick="setDeployMode('base')">🛡️ 기지 방어</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:7px">
+          ${[0, 4, 8, 12, 16].map(cnt => `<button class="btn ${(me.armySplitTarget||0)===cnt?'btn-gold':'btn-dark'}" style="padding:4px 2px;font-size:0.72rem" onclick="setArmySplit(${cnt})">${cnt===0?'자동':cnt+'부대'}</button>`).join('')}
+        </div>
+        <button class="btn ${basePlaceMode?'btn-gold':'btn-blue'}" style="width:100%;margin-bottom:6px" onclick="toggleBasePlaceMode()">
+          ${basePlaceMode ? '📍 자국 영토(구역·섬) 클릭 대기 중… (클릭해 취소)' : '🚩 지도 클릭해 군사 기지 지정 (💰300 · 방어 +20%)'}
+        </button>
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn ${invadeDragMode?'btn-gold':'btn-red'}" onclick="toggleInvadeDragMode()">
+            ${invadeDragMode ? '📍 적 영토 위를 드래그하세요 (취소)' : '🎯 드래그로 특정 영토 우선 침략'}
+          </button>
+          ${(me.priorityInvasion && Object.keys(me.priorityInvasion).length) ? `<button class="btn btn-dark" style="flex:0.45" onclick="clearPriorityInvasion()">목표 해제</button>` : ''}
+        </div>
+        ${(me.militaryBases && me.militaryBases.length) ? `<div style="display:flex;flex-direction:column;gap:4px">
+          ${me.militaryBases.map((b, bi) => `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.34);padding:5px 8px;border-radius:7px;font-size:0.75rem">
+            <span style="cursor:pointer;color:#bae6fd" onclick="focusPoint(${b.x},${b.y})">🛡️ <b>${b.name}</b> <small style="color:#55efc4">(방어+20%)</small></span>
+            <button class="btn btn-red" style="padding:2px 7px;font-size:0.7rem" onclick="removeMilitaryBase(${bi})">해제</button>
+          </div>`).join('')}
+        </div>` : ''}
+      </div>
       <div class="sec-box">
-        <div class="sec-title"><span>🪖 보병 모집</span><span>한도 ${maxS.toLocaleString()}만명</span></div>
+        <div class="sec-title"><span>🪖 보병 모집 (징병률 ${milPct}% / 최대 50%)</span><span>한도 ${maxS.toLocaleString()}만명</span></div>
+        <p style="font-size:0.72rem;color:${Number(milPct)>=15?'#ff8a80':'var(--sub)'};margin-bottom:6px">보병 비율이 높을수록 국민 행복도가 하락하고 지역 갈등이 쌓입니다.</p>
         <div class="btn-row">
           <button class="btn btn-blue" onclick="recruitSoldiers(5)">+5만명<br><small>💰100 🌾25 ⛏️20</small></button>
           <button class="btn btn-blue" onclick="recruitSoldiers(20)">+20만명<br><small>💰400 🌾100 ⛏️80</small></button>
@@ -4608,7 +4894,7 @@ function saveGame(slotIdx = 1){
       v: 2, mw: MW, mh: MH,
       meta: { label, era: eraMode === '1500' ? '⛵ 1500 역사' : '🌐 2026 현대', conq, savedAt },
       eraMode, isSpectator, playerId, selectedId, tradePartnerId,
-      year, month, simSpeed,
+      year, month, simSpeed, worldTension, worldEcon, dynNationSeq,
       firedHistEvents: Array.from(firedHistEvents),
       gridRLE: encodeGridRLE(grid),
       nations: nations.map(n => ({
@@ -4623,6 +4909,11 @@ function saveGame(slotIdx = 1){
         carriers: n.carriers || 0, missiles: n.missiles || 0, nukes: n.nukes || 0,
         nukeAgreed: !!n.nukeAgreed, nukeUnagreedBought: n.nukeUnagreedBought || 0, autoNuke: !!n.autoNuke,
         res: n.res, baseProd: n.baseProd, exports: n.exports, imports: n.imports,
+        isDynamic: !!n.isDynamic, color: n.color, lon: n.lon, lat: n.lat, nativeEth: n.nativeEth,
+        baseName: n.baseName || n.name, isImperial: !!n.isImperial,
+        invadedNations: Array.from(n.invadedNations || []),
+        regionalFriction: n.regionalFriction || 10, buildupShock: n.buildupShock || 0,
+        militaryBases: n.militaryBases || [], deployMode: n.deployMode || 'even', armySplitTarget: n.armySplitTarget || 0,
         wars: Array.from(n.wars || [])
       })),
       relPairs, tcPairs, tpPairs, napPairs, allyPairs, orgData
@@ -4650,6 +4941,36 @@ function loadGame(slotIdx = 1){
 
     // 1) 시대 기반 지도 초기화 후 저장된 영토 복원 (구버전 1120x560 저장 자동 업스케일!)
     initNationsAndMap(data.eraMode || 'modern');
+    // 저장된 동적 신규 독립국이 있으면 지도 디코딩 전에 국가 배열에 복원
+    dynNationSeq = data.dynNationSeq || 0;
+    (data.nations || []).forEach(sn => {
+      if(!nationById[sn.id]){
+        const dyn = {
+          idx: nations.length, id: sn.id, name: sn.name, baseName: sn.baseName || sn.name,
+          flag: sn.flag || '🏴', color: sn.color || [180,140,240],
+          lon: sn.lon || 0, lat: sn.lat || 0, playable: true, isDynamic: true,
+          pop: sn.pop || 100, birth: sn.birth || 1.8, workPct: sn.workPct || 64, youthPct: sn.youthPct || 18, elderlyPct: sn.elderlyPct || 18,
+          tech: sn.tech || 2, infra: sn.infra || 1, welfare: sn.welfare || 1, happiness: sn.happiness || 70,
+          poverty: sn.poverty || 22, inequality: sn.inequality || 30, tactics: sn.tactics || 20, unrest: sn.unrest || 15, strikeMonths: 0,
+          nativeEth: sn.nativeEth || '기타계', ethPop: sn.ethPop || {}, ethCohorts: [], conqueredIds: [],
+          capX: sn.capX || 0, capY: sn.capY || 0, refugeesOut: 0, refugeesIn: 0, colonyOf: null, warScore: 0,
+          soldiers: sn.soldiers || 5, tanks: sn.tanks || 0, planes: sn.planes || 0, ships: sn.ships || 0,
+          carriers: sn.carriers || 0, missiles: sn.missiles || 0, nukes: sn.nukes || 0,
+          nukeAgreed: false, nukeUnagreedBought: 0, autoNuke: false,
+          invadedNations: new Set(sn.invadedNations || []), isImperial: !!sn.isImperial,
+          regionalFriction: sn.regionalFriction || 10, buildupShock: sn.buildupShock || 0, lastRecordedPower: 0,
+          lastAutoTrade: { money:0, wood:0, oil:0, ore:0, food:0, items:[] },
+          res: sn.res || { wood:60, oil:60, ore:60, food:80, money:300 },
+          baseProd: sn.baseProd || { wood:10, oil:8, ore:10, food:15, money:35 },
+          exports: sn.exports || ['농산물'], imports: sn.imports || ['석유'],
+          pixels: 0, initPixels: 0, sumX: 0, sumY: 0, cx: 0, cy: 0, alive: sn.alive, wars: new Set(),
+          armies: [], fleets: [], tankUnits: [], airUnits: [], hasCoast: false, seaX: 0, seaY: 0, regionIds: []
+        };
+        nations.push(dyn); nationById[dyn.id] = dyn;
+      }
+    });
+    if(data.worldTension !== undefined) worldTension = data.worldTension;
+    if(data.worldEcon) Object.assign(worldEcon, data.worldEcon);
     const smw = data.mw || 1120, smh = data.mh || 560;
     if(smw === MW && smh === MH){
       decodeGridRLE(data.gridRLE, grid);
@@ -4706,6 +5027,10 @@ function loadGame(slotIdx = 1){
         nukeAgreed: !!sn.nukeAgreed, nukeUnagreedBought: sn.nukeUnagreedBought || 0, autoNuke: !!sn.autoNuke,
         res: sn.res || n.res, baseProd: sn.baseProd || n.baseProd,
         exports: sn.exports || n.exports, imports: sn.imports || n.imports,
+        baseName: sn.baseName || n.baseName || sn.name, isImperial: !!sn.isImperial,
+        invadedNations: new Set(sn.invadedNations || []),
+        regionalFriction: sn.regionalFriction ?? 10, buildupShock: sn.buildupShock || 0,
+        militaryBases: sn.militaryBases || [], deployMode: sn.deployMode || 'even', armySplitTarget: sn.armySplitTarget || 0,
         wars: new Set(sn.wars || [])
       });
       if(sn.capX >= 0 && sn.capX < MW && sn.capY >= 0 && sn.capY < MH && grid[sn.capY * MW + sn.capX] === n.idx){
@@ -4936,7 +5261,1872 @@ function switchGuideTab(tab){
     body.scrollTop = 0;
   }
 }
-window.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeGuideModal(); closeSaveModal(); } });
+/* ============================================================================
+   12. 세계 긴장도 · 동적 세계 경제 · 실시간 자동 무역 · 제국주의 · 군비 반발 협상 · 지역 독립 운동
+============================================================================ */
+let worldTension = 15;
+let dynNationSeq = 0;
+let pendingCrisisSpeed = 1;
+let lastNegoYearMonth = -999;
+let lastIndepYearMonth = -999;
+let activeNegoCtx = null;
+let activeIndepCtx = null;
+
+const worldEcon = {
+  phase: '안정',
+  index: 100,
+  inflation: 2.1,
+  prices: { wood: 1.0, oil: 1.0, ore: 1.0, food: 1.0 },
+  prevPrices: { wood: 1.0, oil: 1.0, ore: 1.0, food: 1.0 },
+  lastEvent: '세계 공급망과 원자재 시장이 균형을 유지하고 있습니다.'
+};
+
+const BASE_RES_PRICE = { wood: 4.5, oil: 7.5, ore: 6.0, food: 4.0 };
+const RES_ICON = { wood:'🪵', oil:'🛢️', ore:'⛏️', food:'🌾' };
+const RES_KO = { wood:'나무', oil:'석유', ore:'광석', food:'식량' };
+
+function initWorldRealism(is1500){
+  worldTension = is1500 ? 8 : 15;
+  dynNationSeq = 0;
+  lastNegoYearMonth = -999;
+  lastIndepYearMonth = -999;
+  worldEcon.phase = '안정';
+  worldEcon.index = 100;
+  worldEcon.inflation = 2.1;
+  worldEcon.prices = { wood:1.0, oil:1.0, ore:1.0, food:1.0 };
+  worldEcon.prevPrices = { wood:1.0, oil:1.0, ore:1.0, food:1.0 };
+  worldEcon.lastEvent = '세계 무역과 원자재 시장이 정상 가동 중입니다.';
+
+  // 🇰🇵 북한 초반 외교 갈등 완화 (한국 -14 · 미국 -20) & 🇺🇸 하와이·괌 미국 군사 기지 기본 배치
+  if(!is1500){
+    setRel('kp', 'kr', -14);
+    setRel('kp', 'us', -20);
+    const us = nationById['us'];
+    if(us && us.alive && typeof addPresetMilitaryBase === 'function'){
+      addPresetMilitaryBase(us, -157.0, 20.3, '하와이 기지');
+      addPresetMilitaryBase(us, 144.8, 13.6, '괌 기지');
+    }
+  }
+}
+
+function addWorldTension(delta, reason){
+  const prev = worldTension;
+  worldTension = Math.max(0, Math.min(100, +(worldTension + delta).toFixed(1)));
+  if(delta >= 4 && reason) addLog(`🔥 [세계 긴장도 ${Math.round(worldTension)}%] ${reason} (+${delta.toFixed(1)}%)`, '#ff8a80');
+  if(prev < 50 && worldTension >= 50) addLog('⚠️ 세계 긴장도 50% 돌파! 각국이 반패권 연합과 긴급 외교 협상을 가동합니다!', '#ffd23f');
+  if(prev < 80 && worldTension >= 80) addLog('🚨 세계 긴장도 80% 돌파! 전 세계가 세계대전 직전 전시 공황에 진입합니다!', '#ff5252');
+}
+
+// ── 1) 복잡하게 움직이는 세계 경제 & 생산/수입품 기반 실시간 자동 무역 ──
+function classifyResKeywords(arr){
+  const txt = (arr || []).join(' ');
+  return {
+    oil: /(석유|원유|LNG|가스|정제유|에너지)/.test(txt),
+    ore: /(광석|철강|구리|금|리튬|우라늄|반도체|기계|자동차|알루미늄|다이아|백금|크롬|니켈|전자|방산)/.test(txt),
+    wood: /(목재|삼림|펄프|고무|종이)/.test(txt),
+    food: /(식량|곡물|쌀|밀|농산물|커피|바나나|소고기|수산물|과일|코코아|와인|대두|설탕|면화)/.test(txt)
+  };
+}
+
+function stepGlobalEconomyAndTrade(dtYears){
+  const alive = nations.filter(n => n.alive);
+  let activeWars = 0, imperialCnt = 0;
+  const shortage = { wood:0, oil:0, ore:0, food:0 };
+  const surplus = { wood:0, oil:0, ore:0, food:0 };
+
+  for(const n of alive){
+    activeWars += n.wars.size;
+    if(n.isImperial) imperialCnt++;
+    for(const k of ['wood','oil','ore','food']){
+      if(n.res[k] < 60) shortage[k]++;
+      else if(n.res[k] > 280) surplus[k]++;
+    }
+    n.lastAutoTrade = { money:0, wood:0, oil:0, ore:0, food:0, items:[] };
+  }
+  activeWars = Math.floor(activeWars / 2);
+
+  // 평화 시 세계 긴장도 서서히 진정
+  if(activeWars <= 1 && worldTension > 10){
+    worldTension = Math.max(8, +(worldTension - 0.55 * Math.max(1, dtYears * 4)).toFixed(1));
+  } else if(activeWars >= 5){
+    worldTension = Math.min(100, +(worldTension + 0.35).toFixed(1));
+  }
+
+  // 거시경제 경기 사이클 & 물가상승률 계산
+  worldEcon.prevPrices = { ...worldEcon.prices };
+  const tensionDrag = Math.max(0, worldTension - 35) * 0.22;
+  const warDrag = activeWars * 1.15;
+  const cycleWave = Math.sin((year * 12 + month) * 0.17) * 6.5;
+  const targetIdx = Math.max(58, Math.min(142, 104 + cycleWave - tensionDrag - warDrag + (Math.random() - 0.5) * 7));
+  worldEcon.index = Math.round(worldEcon.index * 0.72 + targetIdx * 0.28);
+  worldEcon.inflation = Math.max(0.4, Math.min(16.5, +(1.8 + (worldTension * 0.065) + activeWars * 0.35 + (worldEcon.index > 118 ? 1.8 : 0) + (Math.random() - 0.5) * 0.8).toFixed(1)));
+
+  // 원자재별 실시간 수급 시세 업데이트
+  for(const k of ['wood','oil','ore','food']){
+    const warBoost = (k === 'oil' || k === 'ore') ? activeWars * 0.032 : (k === 'food' ? activeWars * 0.022 : 0);
+    const demandPress = (shortage[k] - surplus[k] * 0.45) / Math.max(20, alive.length);
+    const shock = (Math.random() - 0.5) * 0.14;
+    const targetP = Math.max(0.55, Math.min(2.35, 1.0 + demandPress * 0.65 + warBoost + (worldEcon.inflation - 2.0) * 0.025 + shock));
+    worldEcon.prices[k] = +(worldEcon.prices[k] * 0.68 + targetP * 0.32).toFixed(2);
+  }
+
+  if(worldTension >= 75 && worldEcon.index <= 82) worldEcon.phase = '전시공황';
+  else if(worldEcon.index >= 118) worldEcon.phase = '초호황';
+  else if(worldEcon.index >= 106) worldEcon.phase = '호황';
+  else if(worldEcon.inflation >= 7.5) worldEcon.phase = '인플레이션';
+  else if(worldEcon.index <= 84) worldEcon.phase = '침체';
+  else worldEcon.phase = '안정';
+
+  // 간헐적 글로벌 경제 뉴스 이벤트
+  if(Math.random() < 0.075){
+    const evs = [
+      () => { worldEcon.prices.oil = +(Math.min(2.35, worldEcon.prices.oil * 1.24)).toFixed(2); worldEcon.lastEvent = '🛢️ 글로벌 원유 공급 차질로 국제 유가가 급등했습니다!'; },
+      () => { worldEcon.prices.food = +(Math.min(2.3, worldEcon.prices.food * 1.22)).toFixed(2); worldEcon.lastEvent = '🌾 이상 기후로 세계 곡물·식량 가격이 상승했습니다!'; },
+      () => { worldEcon.index = Math.min(142, worldEcon.index + 9); worldEcon.lastEvent = '💻 첨단 기술 투자 붐으로 세계 경기가 호황세에 진입했습니다!'; },
+      () => { worldEcon.index = Math.max(58, worldEcon.index - 9); worldEcon.lastEvent = '📉 주요국 금리 인상과 신용 경색으로 세계 경기가 위축되었습니다.'; },
+      () => { worldEcon.prices.ore = +(Math.min(2.3, worldEcon.prices.ore * 1.22)).toFixed(2); worldEcon.lastEvent = '⛏️ 방산·인프라 수요 폭증으로 광석 시세가 급등했습니다!'; }
+    ];
+    evs[Math.floor(Math.random() * evs.length)]();
+    addLog(`🌐 [세계 경제] ${worldEcon.lastEvent}`, '#fde68a');
+  }
+
+  // 🚢 정기 무역 협정: 양국 생산품(수출)·부족품(수입) 기반 실시간 자동 거래
+  const donePairs = new Set();
+  const keys = ['oil','food','ore','wood'];
+  for(const a of alive){
+    const pSet = tradePacts[a.id];
+    if(!pSet || !pSet.size) continue;
+    const aExp = classifyResKeywords(a.exports), aImp = classifyResKeywords(a.imports);
+    for(const bId of pSet){
+      const b = nationById[bId];
+      if(!b || !b.alive || a.wars.has(bId)) continue;
+      const pk = a.id < bId ? `${a.id}|${bId}` : `${bId}|${a.id}`;
+      if(donePairs.has(pk)) continue;
+      donePairs.add(pk);
+
+      const bExp = classifyResKeywords(b.exports), bImp = classifyResKeywords(b.imports);
+      let tradedAny = false;
+
+      for(const k of keys){
+        const uPrice = BASE_RES_PRICE[k] * worldEcon.prices[k];
+        // A -> B 자동 수출
+        const aCanSell = a.res[k] >= 25 && (aExp[k] || a.baseProd[k] >= 16 || a.res[k] > 180);
+        const bNeeds = (bImp[k] || b.baseProd[k] <= 10 || b.res[k] < 130) && b.res[k] < a.res[k] * 0.85;
+        if(aCanSell && bNeeds && b.res.money >= uPrice * 4){
+          const qty = Math.max(3, Math.min(26, Math.floor(a.res[k] * 0.12), Math.floor(b.res.money / (uPrice * 1.6))));
+          const pay = Math.round(qty * uPrice);
+          const margin = Math.round(pay * (worldEcon.index >= 105 ? 0.08 : 0.03));
+          a.res[k] -= qty; b.res[k] += qty;
+          b.res.money = Math.max(0, b.res.money - pay);
+          a.res.money += pay + margin;
+          a.lastAutoTrade[k] -= qty; a.lastAutoTrade.money += pay + margin;
+          b.lastAutoTrade[k] += qty; b.lastAutoTrade.money -= pay;
+          if(a.lastAutoTrade.items.length < 3) a.lastAutoTrade.items.push(`${b.flag}${RES_ICON[k]}-${qty}(+💰${fmtRes(pay)})`);
+          if(b.lastAutoTrade.items.length < 3) b.lastAutoTrade.items.push(`${a.flag}${RES_ICON[k]}+${qty}(-💰${fmtRes(pay)})`);
+          tradedAny = true;
+        }
+        // B -> A 자동 수출
+        const bCanSell = b.res[k] >= 25 && (bExp[k] || b.baseProd[k] >= 16 || b.res[k] > 180);
+        const aNeeds = (aImp[k] || a.baseProd[k] <= 10 || a.res[k] < 130) && a.res[k] < b.res[k] * 0.85;
+        if(bCanSell && aNeeds && a.res.money >= uPrice * 4){
+          const qty = Math.max(3, Math.min(26, Math.floor(b.res[k] * 0.12), Math.floor(a.res.money / (uPrice * 1.6))));
+          const pay = Math.round(qty * uPrice);
+          const margin = Math.round(pay * (worldEcon.index >= 105 ? 0.08 : 0.03));
+          b.res[k] -= qty; a.res[k] += qty;
+          a.res.money = Math.max(0, a.res.money - pay);
+          b.res.money += pay + margin;
+          b.lastAutoTrade[k] -= qty; b.lastAutoTrade.money += pay + margin;
+          a.lastAutoTrade[k] += qty; a.lastAutoTrade.money -= pay;
+          if(b.lastAutoTrade.items.length < 3) b.lastAutoTrade.items.push(`${a.flag}${RES_ICON[k]}-${qty}(+💰${fmtRes(pay)})`);
+          if(a.lastAutoTrade.items.length < 3) a.lastAutoTrade.items.push(`${b.flag}${RES_ICON[k]}+${qty}(-💰${fmtRes(pay)})`);
+          tradedAny = true;
+        }
+      }
+      if(tradedAny){
+        tradeCounts[a.id][bId] = (tradeCounts[a.id][bId] || 0) + 1;
+        tradeCounts[bId][a.id] = (tradeCounts[bId][a.id] || 0) + 1;
+        if(Math.random() < 0.45) addRel(a.id, bId, 1);
+      }
+    }
+  }
+}
+
+// ── 2) 제국주의 전환(3개국 이상 침략 -> 00제국) ──
+function makeImperialName(name){
+  if(!name) return '제국';
+  if(name.endsWith('제국')) return name;
+  const clean = name.replace(/(공화국|왕국|연방|자치국)$/, '').trim();
+  return (clean || name) + '제국';
+}
+
+function registerInvasion(att, def){
+  if(!att || !def || att.id === def.id) return;
+  if(!att.invadedNations) att.invadedNations = new Set();
+  const isNewTarget = !att.invadedNations.has(def.id);
+  att.invadedNations.add(def.id);
+  if(isNewTarget) addWorldTension(att.id === playerId ? 4.5 : 2.5, `${att.flag}${att.name}의 ${def.flag}${def.name} 침공`);
+
+  if(!att.isImperial && att.invadedNations.size >= 3){
+    att.isImperial = true;
+    att.name = makeImperialName(att.baseName || att.name);
+    addLog(`👑 [제국 선포!] ${att.flag} ${att.name}이 3개국 이상 정복하며 제국으로 승격했습니다!`, '#ffd23f');
+    if(att.id === playerId){
+      const badge = document.getElementById('hudMyNation');
+      if(badge) badge.textContent = `👑 ${att.flag} ${att.name}`;
+      showToast(`👑 3개국 이상 정복! 국호가 [${att.name}]으로 승격되었습니다!`);
+    }
+    mapDirty = true;
+  }
+}
+
+// ── 3) 군사력 급증 감지 -> 긴장도 상승 · 우호도 감소 · 타국 연합 · 리얼 협상 모달 ──
+function formAntiThreatCoalition(threat){
+  const cands = getNearbyNations(threat.id).filter(nb =>
+    nb.alive && nb.id !== threat.id && !alliances[threat.id]?.has(nb.id) && getRel(threat.id, nb.id) < 25
+  );
+  if(cands.length < 2) return null;
+  for(let i = 0; i < cands.length; i++){
+    for(let j = i + 1; j < cands.length; j++){
+      const a = cands[i], b = cands[j];
+      if(!alliances[a.id]?.has(b.id) && !a.wars.has(b.id)){
+        alliances[a.id].add(b.id); alliances[b.id].add(a.id);
+        addRel(a.id, b.id, 18);
+        addLog(`🛡️ [반패권 연합 결성!] ${a.flag}${a.name} ↔ ${b.flag}${b.name}, ${threat.flag}${threat.name} 견제 동맹 체결!`, '#38bdf8');
+        return [a, b];
+      }
+    }
+  }
+  return null;
+}
+
+function checkMilitaryBuildup(n, gain){
+  if(!n || !n.alive || gain <= 0) return;
+  const prev = Math.max(250, n.lastRecordedPower || getCombatPower(n) - gain);
+  const ratio = gain / prev;
+  n.lastRecordedPower = getCombatPower(n);
+  if(gain < 180 && ratio < 0.11) return;
+
+  const tAdd = Math.min(4.5, +(0.8 + ratio * 5.2 + Math.min(2, gain / 1500)).toFixed(1));
+  addWorldTension(tAdd);
+  n.buildupShock = +((n.buildupShock || 0) + tAdd * 5.5).toFixed(1);
+
+  if(n.buildupShock >= 18){
+    const neighbors = getNearbyNations(n.id).filter(nb => !alliances[n.id]?.has(nb.id));
+    const relDrop = Math.min(22, Math.round(5 + n.buildupShock * 0.28));
+    neighbors.forEach(nb => addRel(n.id, nb.id, -relDrop));
+    if(n.id === playerId){
+      addLog(`⚠️ [군비 급증 경계!] 갑작스러운 군사력 팽창으로 세계 긴장도 +${tAdd}% · 주변국 우호도 -${relDrop}!`, '#ffd23f');
+    }
+    if(n.buildupShock >= 28){
+      formAntiThreatCoalition(n);
+      const ym = year * 12 + month;
+      if(n.id === playerId && !isSpectator && ym - lastNegoYearMonth >= 6 && neighbors.length > 0 && !activeNegoCtx && !activeIndepCtx){
+        lastNegoYearMonth = ym;
+        openDiploNegotiation(neighbors[0], neighbors.slice(0, 4));
+      }
+      n.buildupShock = 10;
+    }
+  }
+}
+
+function openDiploNegotiation(envoy, coalition){
+  pendingCrisisSpeed = simSpeed || 1;
+  setSpeed(0);
+  const me = nationById[playerId];
+  const payCost = Math.max(1200, Math.round(me.res.money * 0.12));
+  activeNegoCtx = { envoyId: envoy.id, coalitionIds: coalition.map(x => x.id), payCost };
+  document.getElementById('negoModalTitle').textContent = `🤝 ${envoy.flag} ${envoy.name} 외교 대표단 긴급 협상 요청`;
+  document.getElementById('negoModalBody').innerHTML = `
+    <div class="g-box">
+      <h4>📨 외교 최후통첩 및 협상안</h4>
+      <p><b>${envoy.flag} ${envoy.name}</b> 및 주변국(${coalition.map(x=>x.flag+x.name).join(', ')})이 <b>${me.flag} ${me.name}</b>의 급격한 군비 증강과 세계 긴장도(<b>${Math.round(worldTension)}%</b>) 상승에 심각한 우려를 표하며 긴급 협상을 요청했습니다.</p>
+    </div>
+    <button class="crisis-choice c-ok" onclick="resolveNegotiation('disarm')">
+      <b>📜 1. 군비 통제 협정 서명 (병력·기갑 15% 자진 감축)</b>
+      <small>세계 긴장도 -10% · 주변국 우호도 +18 회복 · 반패권 연합 압박 해소</small>
+    </button>
+    <button class="crisis-choice c-warn" onclick="resolveNegotiation('economic')">
+      <b>💼 2. 외교 해명 및 경제 협력 패키지 제공 (💰${fmtRes(payCost)})</b>
+      <small>군사력 그대로 유지 · 세계 긴장도 -5% · 주변국 우호도 +10 &amp; 대표국과 불가침 체결</small>
+    </button>
+    <button class="crisis-choice c-red" onclick="resolveNegotiation('reject')">
+      <b>🔥 3. 주권 침해! 협상 일축 (강경 노선)</b>
+      <small>세계 긴장도 +8% · 주변국 우호도 -20 · 반패권 군사 동맹 즉시 결성 및 개전 위험 급상승</small>
+    </button>`;
+  document.getElementById('negoModal').style.display = 'flex';
+}
+
+function resolveNegotiation(choice){
+  const ctx = activeNegoCtx;
+  activeNegoCtx = null;
+  document.getElementById('negoModal').style.display = 'none';
+  const me = nationById[playerId];
+  if(!ctx || !me){ setSpeed(pendingCrisisSpeed); return; }
+  const cols = ctx.coalitionIds.map(id => nationById[id]).filter(x => x && x.alive);
+
+  if(choice === 'disarm'){
+    me.soldiers = Math.max(2, +(me.soldiers * 0.85).toFixed(1));
+    me.tanks = Math.floor(me.tanks * 0.85);
+    me.buildupShock = 0;
+    me.lastRecordedPower = getCombatPower(me);
+    worldTension = Math.max(5, +(worldTension - 10).toFixed(1));
+    cols.forEach(nb => addRel(playerId, nb.id, 18));
+    syncNationArmies(me);
+    addLog(`📜 [군비 통제 협정 타결] 병력 15% 감축으로 세계 긴장도 -10%, 주변국 우호도 +18 회복!`, '#2ecc71');
+    showToast('📜 군비 통제 협정 체결! 주변국과의 긴장이 크게 완화되었습니다.');
+  } else if(choice === 'economic'){
+    if(me.res.money < ctx.payCost){
+      showToast(`자금 부족(필요 💰${fmtRes(ctx.payCost)})으로 경제 협상이 결렬되었습니다!`);
+      choice = 'reject';
+    } else {
+      me.res.money -= ctx.payCost;
+      me.buildupShock = 0;
+      worldTension = Math.max(5, +(worldTension - 5).toFixed(1));
+      cols.forEach(nb => addRel(playerId, nb.id, 10));
+      const envoy = nationById[ctx.envoyId];
+      if(envoy && envoy.alive){
+        envoy.res.money += ctx.payCost;
+        napPacts[playerId].add(envoy.id); napPacts[envoy.id].add(playerId);
+      }
+      addLog(`💼 [외교 경제 타협] 💰${fmtRes(ctx.payCost)} 지원으로 군사력을 유지하며 위기를 진정시켰습니다!`, '#ffd23f');
+      showToast('💼 경제 협력 협상 성공! 주변국 경계가 완화되었습니다.');
+    }
+  }
+  if(choice === 'reject'){
+    addWorldTension(8, `${me.flag}${me.name}의 다자 군비 협상 결렬`);
+    cols.forEach(nb => addRel(playerId, nb.id, -20));
+    formAntiThreatCoalition(me);
+    const envoy = nationById[ctx.envoyId];
+    if(envoy && envoy.alive && getRel(playerId, envoy.id) <= -55 && Math.random() < 0.45){
+      addLog(`⚔️ [협상 결렬 후폭풍!] ${envoy.flag}${envoy.name}이 선제 방위 전쟁을 선포했습니다!`, '#ff5252');
+      startWar(envoy.id, playerId, false);
+    } else {
+      showToast('🔥 협상 결렬! 주변국들이 강력히 반발하며 연합을 결성했습니다.');
+    }
+  }
+  updateTopHUD(); renderSidePanel();
+  setSpeed(pendingCrisisSpeed);
+}
+
+// ── 4) 지역 간 갈등 & 새 나라 생성 · 3지선다 독립 협상 · 군사 분할 ──
+const REGIONAL_NEW_NAMES = {
+  kr:['영남 자유국','호남 공화국','강원 자치국','탐라 공화국'],
+  jp:['홋카이도 공화국','간사이 연방','규슈 자유국','류큐 공화국'],
+  cn:['광둥 자유국','만주 공화국','티베트 자치국','신장 공화국','강남 연방'],
+  us:['캘리포니아 공화국','텍사스 공화국','뉴잉글랜드 연방','알래스카 자유국'],
+  ru:['시베리아 공화국','극동 자유국','우랄 연방','타타르스탄 공화국'],
+  dk:['그린란드 공화국','유틀란트 자유국'],
+  uk:['스코틀랜드 왕국','웨일스 공화국','북잉글랜드 자유국'],
+  es:['카탈루냐 공화국','바스크 자유국','안달루시아 공화국'],
+  fr:['브리타뉴 공화국','옥시타니아 연방','코르시카 자유국'],
+  de:['바이에른 공화국','프로이센 자유국','라인란트 연방'],
+  it:['베네치아 공화국','시칠리아 왕국','롬바르디아 연방'],
+  ca:['퀘벡 공화국','앨버타 연방','브리티시 자유국'],
+  br:['아마조니아 연방','상파울루 공화국','히우그란지 자유국'],
+  in:['데칸 연방','벵골 자유국','펀자브 공화국','타밀 자유국'],
+  au:['서호주 공화국','퀸즐랜드 자유국','태즈메이니아 공화국']
+};
+const REBEL_FLAGS = ['🏴','⚜️','🦅','⭐','🌅','🛡️','🏔️','🌊','🔥','🕊️'];
+
+function sootheRegions(){
+  const me = nationById[playerId];
+  if(!me) return;
+  if(me.res.money < 250){ showToast('지역 균형 발전 투자 자금 💰250가 부족합니다.'); return; }
+  me.res.money -= 250;
+  me.regionalFriction = Math.max(0, +((me.regionalFriction || 0) - 22).toFixed(1));
+  me.happiness = Math.min(100, +(me.happiness + 4).toFixed(1));
+  showToast(`🤝 지역 균형 발전 완료! 지역 갈등 -22% (현재 ${Math.round(me.regionalFriction)}%)`);
+  updateTopHUD(); renderSidePanel();
+}
+
+function pickRebelTerritory(parent){
+  const allPx = [];
+  for(let i = 0; i < grid.length; i++) if(grid[i] === parent.idx) allPx.push(i);
+  if(allPx.length < 110) return null;
+
+  let chosenPx = [], regLabel = '';
+  const outerRegs = (parent.regionIds || []).slice(1).map(id => regions[id]).filter(r => r && r.pixels >= 45);
+  if(outerRegs.length > 0){
+    const reg = outerRegs[Math.floor(Math.random() * outerRegs.length)];
+    for(const pi of allPx) if(regionGrid[pi] === reg.id) chosenPx.push(pi);
+    regLabel = reg.name;
+  }
+  if(chosenPx.length < 45){
+    allPx.sort((a, b) => {
+      const da = ((a % MW) - parent.capX) ** 2 + (((a / MW) | 0) - parent.capY) ** 2;
+      const db = ((b % MW) - parent.capX) ** 2 + (((b / MW) | 0) - parent.capY) ** 2;
+      return db - da;
+    });
+    chosenPx = allPx.slice(0, Math.max(45, Math.floor(allPx.length * 0.36)));
+    regLabel = `${parent.name} 외곽 지역`;
+  }
+  return { pixels: chosenPx, regLabel, totalParentPx: allPx.length };
+}
+
+function generateNewNationName(parent, regLabel){
+  const existing = new Set(nations.map(x => x.name));
+  if(regLabel && regLabel.includes('그린란드') && !existing.has('그린란드 공화국')) return { name:'그린란드 공화국', flag:'🇬🇱' };
+  const pool = REGIONAL_NEW_NAMES[parent.id] || [];
+  for(const cand of pool) if(!existing.has(cand)) return { name: cand, flag: REBEL_FLAGS[dynNationSeq % REBEL_FLAGS.length] };
+  const base = (parent.baseName || parent.name).replace(/(제국|공화국|왕국|연방|자치국)$/, '');
+  const dirs = ['북부','남부','동부','서부','자유','신'];
+  const sufs = ['공화국','자유국','연방','자치국'];
+  for(let k = 0; k < 20; k++){
+    const cand = `${base} ${dirs[(dynNationSeq + k) % dirs.length]}${sufs[(k + 1) % sufs.length]}`;
+    if(!existing.has(cand)) return { name: cand, flag: REBEL_FLAGS[(dynNationSeq + k) % REBEL_FLAGS.length] };
+  }
+  return { name: `신생국 #${dynNationSeq + 1}`, flag: '🏴' };
+}
+
+function spawnIndependentNation(parent, givePixels, newName, newFlag, startWarNow){
+  if(!parent || !parent.alive || !givePixels || givePixels.length < 20) return null;
+  const idx = nations.length;
+  const id = 'reb_' + (++dynNationSeq);
+  const ratio = Math.max(0.10, Math.min(0.55, givePixels.length / Math.max(1, parent.pixels)));
+
+  // 군사력 · 자원 · 인구 분할!
+  const splitSoldiers = Math.max(1, +(parent.soldiers * ratio).toFixed(1));
+  const splitTanks = Math.floor(parent.tanks * ratio);
+  const splitPlanes = Math.floor(parent.planes * ratio);
+  const splitShips = Math.floor(parent.ships * ratio);
+  const splitCarriers = Math.floor((parent.carriers || 0) * ratio);
+  const splitMissiles = Math.floor((parent.missiles || 0) * ratio);
+  const splitPop = Math.max(12, Math.round(parent.pop * ratio));
+
+  parent.soldiers = Math.max(1, +(parent.soldiers - splitSoldiers).toFixed(1));
+  parent.tanks = Math.max(0, parent.tanks - splitTanks);
+  parent.planes = Math.max(0, parent.planes - splitPlanes);
+  parent.ships = Math.max(0, parent.ships - splitShips);
+  parent.carriers = Math.max(0, (parent.carriers || 0) - splitCarriers);
+  parent.missiles = Math.max(0, (parent.missiles || 0) - splitMissiles);
+  parent.pop = Math.max(20, parent.pop - splitPop);
+
+  const splitRes = {};
+  for(const k of ['wood','oil','ore','food','money']){
+    const part = Math.max(30, Math.round((parent.res[k] || 0) * ratio * 0.8));
+    splitRes[k] = part;
+    parent.res[k] = Math.max(0, (parent.res[k] || 0) - Math.round(part * 0.6));
+  }
+
+  let sx = 0, sy = 0;
+  for(const pi of givePixels){ grid[pi] = idx; sx += pi % MW; sy += (pi / MW) | 0; }
+  const cx = sx / givePixels.length, cy = sy / givePixels.length;
+  const hCol = [(parent.color[0] + 115) % 235 + 20, (parent.color[1] + 75) % 235 + 20, (parent.color[2] + 155) % 235 + 20];
+
+  const newNat = {
+    idx, id, name: newName, baseName: newName, flag: newFlag, color: hCol,
+    lon: xToLon(cx), lat: yToLat(cy), playable: true, isDynamic: true,
+    pop: splitPop, birth: parent.birth, workPct: parent.workPct, youthPct: parent.youthPct, elderlyPct: parent.elderlyPct,
+    tech: parent.tech, infra: Math.max(1, parent.infra - 1), welfare: parent.welfare,
+    happiness: startWarNow ? 64 : 78, poverty: Math.max(12, parent.poverty - 4), inequality: parent.inequality,
+    tactics: Math.max(18, Math.round(parent.tactics * 0.8)), unrest: 10, strikeMonths: 0,
+    nativeEth: parent.nativeEth, ethPop: { [parent.nativeEth]: splitPop }, ethCohorts: [], conqueredIds: [],
+    capX: Math.round(cx), capY: Math.round(cy), refugeesOut: 0, refugeesIn: 0, colonyOf: null, warScore: 0,
+    soldiers: splitSoldiers, tanks: splitTanks, planes: splitPlanes, ships: splitShips,
+    carriers: splitCarriers, missiles: splitMissiles, nukes: 0,
+    nukeAgreed: false, nukeUnagreedBought: 0, autoNuke: false,
+    invadedNations: new Set(), isImperial: false, regionalFriction: 8, buildupShock: 0, lastRecordedPower: 0,
+    lastAutoTrade: { money:0, wood:0, oil:0, ore:0, food:0, items:[] },
+    res: splitRes,
+    baseProd: {
+      wood: Math.max(6, Math.round(parent.baseProd.wood * ratio)),
+      oil: Math.max(4, Math.round(parent.baseProd.oil * ratio)),
+      ore: Math.max(6, Math.round(parent.baseProd.ore * ratio)),
+      food: Math.max(10, Math.round(parent.baseProd.food * ratio)),
+      money: Math.max(24, Math.round(parent.baseProd.money * ratio))
+    },
+    exports: [...(parent.exports || ['농산물'])], imports: [...(parent.imports || ['석유'])],
+    note: `${parent.name}에서 지역 독립 운동으로 탄생한 신생 국가입니다.`,
+    pixels: givePixels.length, initPixels: givePixels.length, sumX: sx, sumY: sy, cx, cy,
+    minX: MW, maxX: 0, minY: MH, maxY: 0, alive: true, wars: new Set(),
+    armies: [], fleets: [], tankUnits: [], airUnits: [], hasCoast: false, seaX: Math.round(cx), seaY: Math.round(cy), regionIds: []
+  };
+
+  nations.push(newNat);
+  nationById[id] = newNat;
+  relations[id] = {}; tradeCounts[id] = {};
+  tradePacts[id] = new Set(); napPacts[id] = new Set(); alliances[id] = new Set();
+  for(const o of nations){
+    if(o.id === id) continue;
+    relations[id][o.id] = 0; relations[o.id][id] = 0;
+    tradeCounts[id][o.id] = 0; tradeCounts[o.id][id] = 0;
+  }
+
+  // 양국 영토·바운딩박스·수도·지역 재계산
+  parent.pixels = 0; parent.sumX = 0; parent.sumY = 0;
+  parent.minX = MW; parent.maxX = 0; parent.minY = MH; parent.maxY = 0;
+  for(let y = 0; y < MH; y++){
+    const ro = y * MW;
+    for(let x = 0; x < MW; x++){
+      const g = grid[ro + x];
+      if(g === parent.idx){ parent.pixels++; parent.sumX += x; parent.sumY += y; expandNationBox(parent, x, y); }
+      else if(g === idx){ expandNationBox(newNat, x, y); }
+    }
+  }
+  if(parent.pixels > 0){ parent.cx = parent.sumX / parent.pixels; parent.cy = parent.sumY / parent.pixels; }
+  buildRegionsAndCapitals();
+  newNat.lastRecordedPower = getCombatPower(newNat);
+  parent.lastRecordedPower = getCombatPower(parent);
+  syncNationArmies(parent);
+  syncNationArmies(newNat);
+  mapDirty = true;
+
+  if(startWarNow){
+    setRel(parent.id, id, -85);
+    addWorldTension(5.5, `${newFlag} ${newName} 독립 전쟁 발발`);
+    startWar(parent.id, id, false);
+  } else {
+    setRel(parent.id, id, 18);
+  }
+  return newNat;
+}
+
+function openIndependenceModal(parent, terr, newInfo){
+  pendingCrisisSpeed = simSpeed || 1;
+  setSpeed(0);
+  const fric = Math.round(parent.regionalFriction || 70);
+  const splitPct = Math.round(Math.max(10, Math.min(55, (terr.pixels.length / Math.max(1, terr.totalParentPx)) * 100)));
+  const rejectChance = Math.min(85, Math.max(25, Math.round((fric - 42) * 1.45)));
+  activeIndepCtx = { parentId: parent.id, terr, newInfo, fric, rejectChance };
+
+  document.getElementById('indepModalTitle').textContent = `✊ [${newInfo.flag} ${newInfo.name}] 독립 운동 발발!`;
+  document.getElementById('indepModalBody').innerHTML = `
+    <div class="g-box red">
+      <h4>⚠️ 지역 간 갈등 폭발 (${terr.regLabel} · 갈등도 ${fric}%)</h4>
+      <p><b>${terr.regLabel}</b> 주민들이 중앙 정부에 반발하며 신생국 <b>${newInfo.flag} ${newInfo.name}</b> 수립을 선언했습니다!<br>
+      독립이 성사되거나 전쟁이 벌어지면 해당 지역에 주둔한 <b>군사력(보병·탱크·전투기·군함·미사일)의 약 ${splitPct}%</b>도 함께 분리됩니다.</p>
+    </div>
+    <button class="crisis-choice c-ok" onclick="resolveIndependence('accept')">
+      <b>🕊️ 1. 독립 인정 (평화적 분리 독립)</b>
+      <small>${terr.regLabel} 전체 독립 · 군사 약 ${splitPct}% 분할 · 평화 유지 및 지역 갈등 -42%</small>
+    </button>
+    <button class="crisis-choice c-warn" onclick="resolveIndependence('half')">
+      <b>⚖️ 2. 영토 절반만 주면 독립 인정 (타협안 제시)</b>
+      <small>수락 시 영토·군사 손실 절반 축소! 단, 지역 감정이 나빠 <b>상대측 거절 확률 약 ${rejectChance}%</b> (거절 시 즉시 독립 전쟁!)</small>
+    </button>
+    <button class="crisis-choice c-red" onclick="resolveIndependence('war')">
+      <b>⚔️ 3. 독립 불인정 및 독립 전쟁 시작</b>
+      <small>${newInfo.flag} ${newInfo.name} 무장 봉기 · 군사 약 ${splitPct}% 이탈 · 즉시 전면 독립 전쟁 돌입!</small>
+    </button>`;
+  document.getElementById('indepModal').style.display = 'flex';
+}
+
+function resolveIndependence(choice){
+  const ctx = activeIndepCtx;
+  activeIndepCtx = null;
+  document.getElementById('indepModal').style.display = 'none';
+  const parent = ctx ? nationById[ctx.parentId] : null;
+  if(!ctx || !parent || !parent.alive){ setSpeed(pendingCrisisSpeed); return; }
+
+  const { terr, newInfo, rejectChance } = ctx;
+  if(choice === 'accept'){
+    parent.regionalFriction = Math.max(5, +(parent.regionalFriction - 42).toFixed(1));
+    spawnIndependentNation(parent, terr.pixels, newInfo.name, newInfo.flag, false);
+    addLog(`🕊️ [평화 독립] ${parent.flag}${parent.name}이 ${newInfo.flag}${newInfo.name}의 독립을 인정했습니다! (군사 분할)`, '#2ecc71');
+    showToast(`🕊️ ${newInfo.flag} ${newInfo.name} 독립 인정 완료!`);
+  } else if(choice === 'half'){
+    const rejected = (Math.random() * 100) < rejectChance;
+    if(rejected){
+      parent.regionalFriction = Math.max(15, +(parent.regionalFriction - 15).toFixed(1));
+      spawnIndependentNation(parent, terr.pixels, newInfo.name, newInfo.flag, true);
+      addLog(`🔥 [타협안 거절!] ${newInfo.flag}${newInfo.name}이 영토 절반 제안을 거부하고 전면 독립 전쟁을 선포했습니다!`, '#ff5252');
+      showToast(`🔥 상대측이 영토 절반 타협안을 거절! 독립 전쟁 발발!`);
+    } else {
+      // 외곽 50% 영토만 깔끔하게 분리
+      const sorted = [...terr.pixels].sort((a, b) => {
+        const da = ((a % MW) - parent.capX) ** 2 + (((a / MW) | 0) - parent.capY) ** 2;
+        const db = ((b % MW) - parent.capX) ** 2 + (((b / MW) | 0) - parent.capY) ** 2;
+        return db - da;
+      });
+      const halfPx = sorted.slice(0, Math.max(25, Math.floor(sorted.length * 0.5)));
+      parent.regionalFriction = Math.max(8, +(parent.regionalFriction - 32).toFixed(1));
+      spawnIndependentNation(parent, halfPx, newInfo.name, newInfo.flag, false);
+      addLog(`⚖️ [절반 타협 성사!] ${newInfo.flag}${newInfo.name}이 영토 절반 조건을 수락해 평화 독립했습니다!`, '#ffd23f');
+      showToast(`⚖️ 타협 성공! ${newInfo.flag} ${newInfo.name} 절반 영토로 독립!`);
+    }
+  } else {
+    parent.regionalFriction = Math.max(12, +(parent.regionalFriction - 20).toFixed(1));
+    spawnIndependentNation(parent, terr.pixels, newInfo.name, newInfo.flag, true);
+    addLog(`⚔️ [독립 전쟁 발발!] ${parent.flag}${parent.name} vs ${newInfo.flag}${newInfo.name} (군사력 분할 돌입!)`, '#ff5252');
+    showToast(`⚔️ ${newInfo.flag} ${newInfo.name}과(와) 독립 전쟁이 시작되었습니다!`);
+  }
+  updateTopHUD(); renderSidePanel();
+  setSpeed(pendingCrisisSpeed);
+}
+
+// ── 5) 매월 국가별 징병 페널티 · 지역 갈등 · 독립 운동 · AI 급성장 체크 ──
+function stepNationRealism(n, dtYears){
+  if(!n || !n.alive) return;
+
+  // 보병 총인구 50% 하드캡 & 비율 비례 행복도 하락
+  const maxS = Math.max(1, Math.floor(n.pop * 0.50));
+  if(n.soldiers > maxS) n.soldiers = maxS;
+  const milRatio = n.soldiers / Math.max(1, n.pop);
+  if(milRatio > 0.05){
+    const hPen = +((milRatio - 0.05) * 11.5 * Math.max(0.4, dtYears * 4)).toFixed(2);
+    n.happiness = Math.max(5, +(n.happiness - hPen).toFixed(1));
+  }
+
+  // 군비 급증 열기 서서히 냉각 + AI 급증 감지
+  n.buildupShock = Math.max(0, +((n.buildupShock || 0) - 2.2).toFixed(1));
+  if(n.id !== playerId){
+    const curP = getCombatPower(n);
+    if(n.lastRecordedPower > 0 && curP - n.lastRecordedPower >= 350){
+      checkMilitaryBuildup(n, curP - n.lastRecordedPower);
+    } else {
+      n.lastRecordedPower = curP;
+    }
+  }
+
+  // 지역 간 갈등도 계산
+  let fDelta = -0.8;
+  if(n.happiness < 58) fDelta += (58 - n.happiness) * 0.08;
+  if(milRatio > 0.14) fDelta += (milRatio - 0.14) * 14;
+  if(n.unrest > 28) fDelta += (n.unrest - 28) * 0.06;
+  if(n.wars.size >= 2) fDelta += n.wars.size * 0.7;
+  if(n.happiness >= 75 && n.wars.size === 0) fDelta -= 1.2;
+  n.regionalFriction = Math.max(0, Math.min(100, +((n.regionalFriction || 10) + fDelta).toFixed(1)));
+
+  // 지역 갈등 폭발 -> 새 나라 독립 운동!
+  const ym = year * 12 + month;
+  if(n.regionalFriction >= 68 && n.pixels >= 160 && nations.length < 185 && !activeIndepCtx && !activeNegoCtx){
+    const prob = (n.regionalFriction - 62) * 0.0045;
+    if(Math.random() < prob){
+      const terr = pickRebelTerritory(n);
+      if(!terr) return;
+      const newInfo = generateNewNationName(n, terr.regLabel);
+      if(n.id === playerId && !isSpectator && ym - lastIndepYearMonth >= 10){
+        lastIndepYearMonth = ym;
+        openIndependenceModal(n, terr, newInfo);
+      } else if(n.id !== playerId && Math.random() < 0.35){
+        const roll = Math.random();
+        n.regionalFriction = Math.max(15, +(n.regionalFriction - 35).toFixed(1));
+        if(roll < 0.30){
+          spawnIndependentNation(n, terr.pixels, newInfo.name, newInfo.flag, false);
+          addLog(`🕊️ [해외 독립] ${n.flag}${n.name}에서 ${newInfo.flag}${newInfo.name}이 평화 독립했습니다!`, '#86efac');
+        } else if(roll < 0.55){
+          const reject = (Math.random() * 100) < (n.regionalFriction - 25);
+          if(reject){
+            spawnIndependentNation(n, terr.pixels, newInfo.name, newInfo.flag, true);
+            addLog(`⚔️ [해외 독립전쟁] ${newInfo.flag}${newInfo.name}이 영토 절반안을 거부하고 ${n.flag}${n.name}에 봉기했습니다!`, '#ff8a80');
+          } else {
+            const halfPx = terr.pixels.slice(0, Math.max(25, Math.floor(terr.pixels.length * 0.5)));
+            spawnIndependentNation(n, halfPx, newInfo.name, newInfo.flag, false);
+            addLog(`⚖️ [해외 타협 독립] ${newInfo.flag}${newInfo.name}이 영토 절반으로 독립했습니다!`, '#ffd23f');
+          }
+        } else {
+          spawnIndependentNation(n, terr.pixels, newInfo.name, newInfo.flag, true);
+          addLog(`⚔️ [해외 독립전쟁] ${n.flag}${n.name}에서 ${newInfo.flag}${newInfo.name}이 독립 전쟁을 일으켰습니다!`, '#ff8a80');
+        }
+      }
+    }
+  }
+}
+
+// ── 6) 세계 경제 · 긴장도 실시간 현황창 ──
+function openEconModal(){
+  const modal = document.getElementById('econModal');
+  if(!modal) return;
+  const tCol = worldTension >= 70 ? '#ff6b6b' : (worldTension >= 40 ? '#ffd23f' : '#38bdf8');
+  const tTxt = worldTension >= 75 ? '🔥 세계대전 임박' : (worldTension >= 50 ? '⚠️ 국제 위기' : (worldTension >= 25 ? '🌥️ 긴장 고조' : '🕊️ 안정'));
+  const imps = nations.filter(n => n.alive && n.isImperial);
+  const priceRows = ['oil','ore','food','wood'].map(k => {
+    const cur = worldEcon.prices[k], prev = worldEcon.prevPrices[k] || 1;
+    const diff = cur - prev;
+    const arrow = diff > 0.01 ? '<span style="color:#ff8a80">▲</span>' : (diff < -0.01 ? '<span style="color:#55efc4">▼</span>' : '─');
+    return `<div class="stat-item"><label>${RES_ICON[k]} ${RES_KO[k]} 시세</label><b>💰${(BASE_RES_PRICE[k]*cur).toFixed(1)} (${Math.round(cur*100)}% ${arrow})</b></div>`;
+  }).join('');
+
+  document.getElementById('econModalBody').innerHTML = `
+    <div class="g-box red">
+      <h4>🔥 세계 긴장도: <span style="color:${tCol}">${Math.round(worldTension)}% (${tTxt})</span></h4>
+      <div class="bar-bg" style="height:10px;margin:6px 0"><div class="bar-fill" style="width:${Math.min(100,worldTension)}%;background:${tCol}"></div></div>
+      <p>전쟁 선포·제국주의 확장·단기간 군비 급증·무단 핵무장 시 긴장도가 오르며, 높아질수록 타국 연합 결성과 외교 협상 압박이 거세집니다.</p>
+    </div>
+    <div class="g-box gold">
+      <h4>📈 글로벌 경기: ${worldEcon.phase} (경기지수 ${worldEcon.index} · 물가 +${worldEcon.inflation}%)</h4>
+      <p style="margin-bottom:8px">${worldEcon.lastEvent}</p>
+      <div class="stat-grid">${priceRows}</div>
+    </div>
+    <div class="g-box">
+      <h4>👑 현재 제국주의 국가 (${imps.length}개국)</h4>
+      <p>${imps.length ? imps.map(x => `${x.flag} <b>${x.name}</b>`).join(' · ') : '아직 3개국 이상을 침략한 제국주의 국가가 없습니다.'}</p>
+    </div>`;
+  modal.style.display = 'flex';
+}
+function closeEconModal(){
+  const modal = document.getElementById('econModal');
+  if(modal) modal.style.display = 'none';
+}
+
+// ── 7) 기존 전쟁·군비 함수에 제국주의/군비 급증 감지 자동 연결 ──
+const _origStartWar = startWar;
+startWar = function(aId, bId, ...rest){
+  const a = nationById[aId], b = nationById[bId];
+  const wasWar = a && b && a.wars && a.wars.has(bId);
+  const ret = _origStartWar.call(this, aId, bId, ...rest);
+  if(!wasWar && a && b && a.wars && a.wars.has(bId)) registerInvasion(a, b);
+  return ret;
+};
+['buildTanks','buildPlanes','buildShips','buildCarriers','buyMissiles','buyNukes'].forEach(fnName => {
+  const orig = window[fnName];
+  if(typeof orig !== 'function') return;
+  window[fnName] = function(...args){
+    const me = playerId ? nationById[playerId] : null;
+    const prevP = me ? getCombatPower(me) : 0;
+    const r = orig.apply(this, args);
+    if(me) checkMilitaryBuildup(me, getCombatPower(me) - prevP);
+    return r;
+  };
+});
+
+/* ============================================================================
+   13. 군사 기지(+20% 방어 · 주둔) · 하와이/괌 · 부대 분할/균등 배치 · 함대 도착 상륙 & 빈 공간 침략
+============================================================================ */
+let basePlaceMode = false;
+let _captureFocus = null;
+let _basePtrDown = null;
+const _navalWaitLogTick = {};
+
+function snapToNationPixel(n, targetX, targetY){
+  const tx = Math.max(0, Math.min(MW - 1, Math.round(targetX)));
+  const ty = Math.max(0, Math.min(MH - 1, Math.round(targetY)));
+  if(grid[ty * MW + tx] === n.idx) return { x: tx, y: ty };
+  let best = null, bestD = 1e12;
+  for(let dy = -36; dy <= 36; dy++){
+    const py = ty + dy; if(py < 0 || py >= MH) continue;
+    const ro = py * MW;
+    for(let dx = -36; dx <= 36; dx++){
+      const px = tx + dx; if(px < 0 || px >= MW) continue;
+      if(grid[ro + px] === n.idx){
+        const d2 = dx * dx + dy * dy;
+        if(d2 < bestD){ bestD = d2; best = { x: px, y: py }; }
+      }
+    }
+  }
+  return best;
+}
+
+function findNearestSeaFrom(x, y){
+  for(let r = 2; r <= 28; r += 2){
+    for(let a = 0; a < 12; a++){
+      const ang = (a / 12) * Math.PI * 2;
+      const sx = Math.round(x + Math.cos(ang) * r), sy = Math.round(y + Math.sin(ang) * r);
+      if(sx >= 2 && sx < MW - 2 && sy >= 2 && sy < MH - 2 && grid[sy * MW + sx] === -1 && biomeGrid[sy * MW + sx] !== 7){
+        return { x: sx, y: sy };
+      }
+    }
+  }
+  return null;
+}
+
+function addPresetMilitaryBase(n, lon, lat, name){
+  if(!n || !n.alive) return;
+  const pt = snapToNationPixel(n, lonToX(lon), latToY(lat));
+  if(!pt) return;
+  if(!n.militaryBases) n.militaryBases = [];
+  if(n.militaryBases.some(b => Math.hypot(b.x - pt.x, b.y - pt.y) < 18)) return;
+  const sea = findNearestSeaFrom(pt.x, pt.y);
+  n.militaryBases.push({ x: pt.x, y: pt.y, name, seaX: sea ? sea.x : null, seaY: sea ? sea.y : null });
+}
+
+function focusPoint(x, y){
+  window._userMovedCam = true;
+  cam.x = x; cam.y = y;
+  cam.zoom = Math.max(cam.zoom, 2.6);
+}
+
+function setDeployMode(mode){
+  const me = nationById[playerId];
+  if(!me) return;
+  me.deployMode = mode;
+  syncNationArmies(me);
+  const labels = { even:'⚖️ 부대 고르게 배치 완료!', front:'⚔️ 주력 부대 전선 집중 모드!', base:'🛡️ 군사 기지·본토 방어 모드!' };
+  showToast(labels[mode] || '배치 변경 완료');
+  renderSidePanel();
+}
+
+function setArmySplit(cnt){
+  const me = nationById[playerId];
+  if(!me) return;
+  me.armySplitTarget = cnt;
+  syncNationArmies(me);
+  showToast(cnt === 0 ? '🪖 부대 분할: 자동 편제' : `🪖 최대 ${cnt}개 부대로 세분화 배치 완료!`);
+  renderSidePanel();
+}
+
+function toggleBasePlaceMode(){
+  basePlaceMode = !basePlaceMode;
+  canvas.style.cursor = basePlaceMode ? 'crosshair' : 'grab';
+  if(basePlaceMode) showToast('🚩 지도에서 자국 영토(구역·섬)를 클릭해 군사 기지를 지정하세요!');
+  renderSidePanel();
+}
+
+function removeMilitaryBase(idx){
+  const me = nationById[playerId];
+  if(!me || !me.militaryBases) return;
+  const rem = me.militaryBases.splice(idx, 1)[0];
+  syncNationArmies(me);
+  if(rem) showToast(`🛡️ [${rem.name}] 군사 기지 지정 해제`);
+  renderSidePanel();
+}
+
+// 지도 클릭으로 자국 구역/섬에 군사 기지 직접 지정
+canvas.addEventListener('pointerdown', e => {
+  if(basePlaceMode) _basePtrDown = { x: e.clientX, y: e.clientY };
+}, true);
+
+canvas.addEventListener('pointerup', e => {
+  if(!basePlaceMode || phase !== 'play' || isSpectator || !playerId) return;
+  if(_basePtrDown && Math.hypot(e.clientX - _basePtrDown.x, e.clientY - _basePtrDown.y) > 10) return;
+  const me = nationById[playerId];
+  if(!me || !me.alive) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  const gx = Math.floor((sx - canvas.width / 2) / cam.zoom + cam.x);
+  const gy = Math.floor((sy - canvas.height / 2) / cam.zoom + cam.y);
+  if(gx < 0 || gx >= MW || gy < 0 || gy >= MH) return;
+
+  e.stopImmediatePropagation();
+  e.preventDefault();
+
+  if(grid[gy * MW + gx] !== me.idx){
+    showToast('❌ 자국 영토(구역 또는 섬)만 군사 기지로 지정할 수 있습니다!');
+    return;
+  }
+  if(!me.militaryBases) me.militaryBases = [];
+  const existIdx = me.militaryBases.findIndex(b => Math.hypot(b.x - gx, b.y - gy) < 22);
+  if(existIdx >= 0){
+    removeMilitaryBase(existIdx);
+    basePlaceMode = false; canvas.style.cursor = 'grab';
+    return;
+  }
+  if(me.militaryBases.length >= 6){
+    showToast('군사 기지는 최대 6곳까지 지정할 수 있습니다! (기존 기지 해제 후 지정)');
+    basePlaceMode = false; canvas.style.cursor = 'grab';
+    renderSidePanel(); return;
+  }
+  if(me.res.money < 300){
+    showToast('군사 기지 건설 자금 💰300가 부족합니다!');
+    return;
+  }
+  me.res.money -= 300;
+  const rid = regionGrid[gy * MW + gx];
+  const reg = (rid >= 0 && regions[rid]) ? regions[rid] : null;
+  let bName = reg ? reg.name.replace(' (수도)', '') + ' 기지' : `${me.name} 제${me.militaryBases.length + 1}기지`;
+  if(me.id === 'us' && gx < MW * 0.72 && gx > MW * 0.50 && gy > MH * 0.35 && gy < MH * 0.56) bName = '하와이 기지';
+  if(me.id === 'us' && gx > MW * 0.25 && gx < MW * 0.45 && gy > MH * 0.42 && gy < MH * 0.60) bName = '괌 기지';
+  const sea = findNearestSeaFrom(gx, gy);
+  me.militaryBases.push({ x: gx, y: gy, name: bName, seaX: sea ? sea.x : null, seaY: sea ? sea.y : null });
+  basePlaceMode = false; canvas.style.cursor = 'grab';
+  syncNationArmies(me);
+  addLog(`🛡️ [군사 기지 지정!] ${me.flag} ${bName} 건설 완료! (방어율 +20% · 방어 부대 집결)`, '#38bdf8');
+  showToast(`🛡️ [${bName}] 군사 기지 완성! 방어율 +20% · 일부 부대 주둔!`);
+  updateTopHUD(); renderSidePanel();
+}, true);
+
+// 자국 영토 전역에 부대를 고르게 퍼뜨릴 좌표 생성
+function getEvenSpreadPoints(n, count){
+  const pts = [];
+  if(n.regionIds && n.regionIds.length){
+    for(const rid of n.regionIds){
+      const r = regions[rid];
+      if(r && r.pixels > 0) pts.push({ x: r.cx, y: r.cy });
+    }
+  }
+  if(pts.length < count && n.maxX > n.minX && n.maxY > n.minY){
+    const cols = Math.max(2, Math.ceil(Math.sqrt(count * 1.4)));
+    const rows = Math.max(2, Math.ceil(count / cols));
+    for(let ry = 0; ry < rows && pts.length < count * 2; ry++){
+      for(let rx = 0; rx < cols && pts.length < count * 2; rx++){
+        const gx = Math.round(n.minX + ((rx + 0.5) / cols) * (n.maxX - n.minX));
+        const gy = Math.round(n.minY + ((ry + 0.5) / rows) * (n.maxY - n.minY));
+        const pt = snapToNationPixel(n, gx, gy);
+        if(pt && !pts.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 16)) pts.push(pt);
+      }
+    }
+  }
+  if(!pts.length) pts.push({ x: n.capX || n.cx, y: n.capY || n.cy });
+  return pts;
+}
+
+// 특정 적 국가에서 (fx, fy)에 가장 가까운 해안·섬 좌표 탐색 (하와이/괌/본토 해안 자동 타겟)
+function findNearestEnemyCoast(en, fx, fy){
+  let best = { x: en.hasCoast ? en.seaX : en.capX, y: en.hasCoast ? en.seaY : en.capY };
+  let bestD = Math.hypot(best.x - fx, best.y - fy);
+  if(en.militaryBases){
+    for(const b of en.militaryBases){
+      const tx = b.seaX ?? b.x, ty = b.seaY ?? b.y;
+      const d = Math.hypot(tx - fx, ty - fy);
+      if(d < bestD){ bestD = d; best = { x: tx, y: ty }; }
+    }
+  }
+  if(en.regionIds){
+    for(const rid of en.regionIds){
+      const r = regions[rid];
+      if(!r || r.pixels <= 0) continue;
+      const d = Math.hypot(r.cx - fx, r.cy - fy);
+      if(d < bestD){
+        const sea = findNearestSeaFrom(r.cx, r.cy);
+        bestD = d; best = sea || { x: r.cx, y: r.cy };
+      }
+    }
+  }
+  return best;
+}
+
+// ── 부대 세분화 · 군사 기지 주둔 · 고르게 배치 지원 `syncNationArmies` 업그레이드 ──
+syncNationArmies = function(n){
+  if(!n || !n.alive || n.pixels <= 0){ n.armies = []; n.fleets = []; n.tankUnits = []; n.airUnits = []; return; }
+
+  // 점령당한 군사 기지는 자동 정리
+  if(n.militaryBases && n.militaryBases.length){
+    n.militaryBases = n.militaryBases.filter(b => b.x >= 0 && b.x < MW && b.y >= 0 && b.y < MH && grid[b.y * MW + b.x] === n.idx);
+  }
+  const bases = n.militaryBases || [];
+  const warList = Array.from(n.wars || []).map(id => nationById[id]).filter(x => x && x.alive && x.pixels > 0);
+  const mode = n.deployMode || 'even';
+
+  // 부대 분할 수 계산 (더 잘게 나누기 지원: 자동 최대 12 / 수동 최대 16부대)
+  let autoCnt = n.soldiers <= 0 ? 0 : Math.min(12, Math.max(1, Math.floor(Math.sqrt(n.soldiers / 7)) + (n.pixels > 4500 ? 2 : 0) + bases.length));
+  let need = (n.armySplitTarget > 0) ? Math.min(16, Math.max(1, Math.min(Math.floor(n.soldiers) || 1, n.armySplitTarget))) : autoCnt;
+  if(n.soldiers <= 0) need = 0;
+
+  if(!n.armies) n.armies = [];
+  const spreadPts = getEvenSpreadPoints(n, Math.max(4, need));
+  while(n.armies.length < need){
+    const sp = spreadPts[n.armies.length % spreadPts.length];
+    n.armies.push({ x: sp.x, y: sp.y, tx: sp.x, ty: sp.y, size: 1, inCombat: false, atBase: false });
+  }
+  while(n.armies.length > need) n.armies.pop();
+
+  // 병력 분배 (기지 방어 부대는 균등 방어 전력 확보)
+  const wArr = splitWeights(need);
+  // 군사 기지에 배치할 부대 수 (각 기지당 최소 1부대, 최대 전체의 45% / 기지방어 모드 65%)
+  const maxGarrison = Math.min(bases.length * (mode === 'base' ? 2 : 1), Math.max(bases.length ? 1 : 0, Math.floor(need * (mode === 'base' ? 0.65 : 0.45))));
+
+  n.armies.forEach((u, idx) => {
+    u.size = Math.max(0.5, +(n.soldiers * (wArr[idx] || (1 / Math.max(1, need)))).toFixed(1));
+    // 1) 일부 부대는 군사 기지에 집합해 방어!
+    if(idx < maxGarrison && bases.length > 0){
+      const b = bases[idx % bases.length];
+      const ang = (idx * 2.1);
+      u.tx = b.x + Math.cos(ang) * 4;
+      u.ty = b.y + Math.sin(ang) * 4;
+      u.inCombat = warList.length > 0;
+      u.atBase = true;
+      return;
+    }
+    u.atBase = false;
+    const remIdx = idx - maxGarrison;
+    const remTot = Math.max(1, need - maxGarrison);
+
+    if(warList.length > 0){
+      // 고르게 배치 모드: 절반은 자국 각 구역을 지켜 빈 공간을 막고, 절반은 전선 진격!
+      const holdHome = (mode === 'base') || (mode === 'even' && remTot >= 3 && remIdx % 2 === 1);
+      if(holdHome){
+        const sp = spreadPts[idx % spreadPts.length];
+        u.tx = sp.x + Math.cos(idx * 1.7) * 5;
+        u.ty = sp.y + Math.sin(idx * 1.7) * 5;
+        u.inCombat = false;
+      } else {
+        const en = warList[remIdx % warList.length];
+        const ang = remIdx * 1.45 + (n.idx % 4);
+        const rad = Math.min(18, Math.sqrt(en.pixels) * 0.18);
+        u.tx = en.capX + Math.cos(ang) * rad;
+        u.ty = en.capY + Math.sin(ang) * rad;
+        u.inCombat = true;
+      }
+    } else {
+      const sp = spreadPts[idx % spreadPts.length];
+      u.tx = sp.x + Math.cos(idx * 1.9) * 4;
+      u.ty = sp.y + Math.sin(idx * 1.9) * 4;
+      u.inCombat = false;
+    }
+  });
+
+  // 🚢 함대(항공모함·군함) & 🛡️ 탱크 & ✈️ 전투기 동기화 (기지 주둔 + 최근접 적 해안 항해!)
+  syncNationFleetsAndTanks(n, warList);
+
+  // 평시엔 해안 군사 기지(하와이·괌 등)에 함대 일부 배치, 전시엔 가장 가까운 적 해안으로 출항!
+  if(n.fleets && n.fleets.length){
+    const coastalBases = bases.filter(b => b.seaX != null && b.seaY != null);
+    n.fleets.forEach((f, idx) => {
+      if(warList.length > 0){
+        const en = warList[idx % warList.length];
+        const coast = findNearestEnemyCoast(en, f.x, f.y);
+        const ang = idx * 1.3;
+        f.tx = Math.max(2, Math.min(MW - 3, coast.x + Math.cos(ang) * 4));
+        f.ty = Math.max(2, Math.min(MH - 3, coast.y + Math.sin(ang) * 4));
+        f.inCombat = true;
+      } else if(coastalBases.length > 0 && (f.isCarrier || idx % 2 === 0)){
+        const cb = coastalBases[idx % coastalBases.length];
+        const ang = idx * 1.5;
+        f.tx = Math.max(2, Math.min(MW - 3, cb.seaX + Math.cos(ang) * 5));
+        f.ty = Math.max(2, Math.min(MH - 3, cb.seaY + Math.sin(ang) * 5));
+        f.inCombat = false;
+      }
+    });
+  }
+  // 탱크 부대도 군사 기지 방어 참여
+  if(n.tankUnits && n.tankUnits.length && bases.length > 0 && mode !== 'front'){
+    const tk = n.tankUnits[0];
+    const b = bases[0];
+    tk.tx = b.x + 3; tk.ty = b.y - 3;
+  }
+};
+
+// ── 함대/항공모함이 실제로 적 영토(해안·섬)에 도착했는지 확인 ──
+function findArrivedFleet(att, def){
+  if(!att.fleets || !att.fleets.length) return null;
+  for(const f of att.fleets){
+    const fx = Math.round(f.x), fy = Math.round(f.y);
+    for(let dy = -28; dy <= 28; dy += 4){
+      const py = fy + dy; if(py < 0 || py >= MH) continue;
+      const ro = py * MW;
+      for(let dx = -28; dx <= 28; dx += 4){
+        const px = fx + dx; if(px < 0 || px >= MW) continue;
+        if(grid[ro + px] === def.idx) return f;
+      }
+    }
+  }
+  return null;
+}
+
+// ── ✈️ 전투기 편대가 실제로 적 영토 안으로 진입했는지 확인 ──
+function findArrivedAirUnit(att, def){
+  if(year < 1914 || !att.airUnits || !att.airUnits.length) return null;
+  for(const au of att.airUnits){
+    const ax = Math.round(au.x), ay = Math.round(au.y);
+    if(ax >= 0 && ax < MW && ay >= 0 && ay < MH && grid[ay * MW + ax] === def.idx) return au;
+    for(let dy = -12; dy <= 12; dy += 4){
+      const py = ay + dy; if(py < 0 || py >= MH) continue;
+      const ro = py * MW;
+      for(let dx = -12; dx <= 12; dx += 4){
+        const px = ax + dx; if(px < 0 || px >= MW) continue;
+        if(grid[ro + px] === def.idx) return au;
+      }
+    }
+  }
+  return null;
+}
+
+function isNearMilitaryBase(n, x, y){
+  if(!n.militaryBases || !n.militaryBases.length) return null;
+  for(const b of n.militaryBases){
+    if(grid[b.y * MW + b.x] === n.idx && Math.hypot(b.x - x, b.y - y) <= 58) return b;
+  }
+  return null;
+}
+
+// 해당 구역에 방어 부대가 배치되어 있는지 확인 (소국은 1:1 정면전으로 항상 방어권 인정)
+function hasLocalDefenders(def, x, y){
+  if(def.pixels < 1100) return true; // 소국 사이 전쟁은 1:1이라 큰 지장 없음
+  const R = 115;
+  if(def.armies && def.armies.some(u => Math.hypot(u.x - x, u.y - y) <= R)) return true;
+  if(def.tankUnits && def.tankUnits.some(tk => Math.hypot(tk.x - x, tk.y - y) <= R)) return true;
+  return false;
+}
+
+// 상대국에 방어 부대가 비어 있는 국경/해안 틈이 있는지 탐색
+function findAttackSpot(att, def){
+  // 공격국 전진 부대 중 방어국에 가장 가까운 부대 위치 기준
+  let bestUnit = null, bestD = 1e12;
+  const units = [...(att.armies || []), ...(att.tankUnits || [])];
+  for(const u of units){
+    const d = Math.hypot(u.x - def.capX, u.y - def.capY);
+    if(d < bestD){ bestD = d; bestUnit = u; }
+  }
+  return bestUnit ? { x: bestUnit.x, y: bestUnit.y } : { x: att.capX, y: att.capY };
+}
+
+function findEmptyGapPoint(att, def){
+  if(def.pixels < 1100) return null;
+  const attUnits = [...(att.armies || []), ...(att.tankUnits || [])];
+  if(!attUnits.length) return null;
+  // 공격국 부대가 방어국 영토/인근 지역에 닿았는데 방어군 부대가 없는 구역 탐색
+  for(const rid of (def.regionIds || [])){
+    const r = regions[rid];
+    if(!r || r.pixels < 40) continue;
+    const attNear = attUnits.some(u => Math.hypot(u.x - r.cx, u.y - r.cy) <= 135);
+    if(attNear && !hasLocalDefenders(def, r.cx, r.cy)){
+      return { x: r.cx, y: r.cy, name: r.name };
+    }
+  }
+  return null;
+}
+
+function resolveTacticalInvasion(a, b, win, lose, baseGain, naval){
+  const winAir = findArrivedAirUnit(win, lose);
+  const loseAir = findArrivedAirUnit(lose, win);
+
+  // 1) 해상 침공: 군함·항공모함 또는 ✈️ 전투기 편대가 상대 영토에 진입하면 즉시 점령 시작!
+  if(naval){
+    const winFleet = findArrivedFleet(win, lose);
+    const loseFleet = findArrivedFleet(lose, win);
+    const winEntry = winFleet || winAir;
+
+    if(winEntry){
+      const isAirOnly = !winFleet && !!winAir;
+      const base = isNearMilitaryBase(lose, winEntry.x, winEntry.y);
+      const defended = hasLocalDefenders(lose, winEntry.x, winEntry.y);
+      let gain = isAirOnly ? Math.max(1, Math.round(baseGain * 0.85)) : (winAir ? Math.round(baseGain * 1.2) : baseGain);
+      if(base){
+        if(Math.random() < 0.20) return; // 군사 기지 방어 +20%로 강습 저지!
+        gain = Math.max(1, Math.round(gain * 0.80));
+      }
+      if(!defended){
+        gain = Math.round(gain * 1.45);
+        if(lose.id === playerId && Math.random() < 0.35){
+          addLog(isAirOnly
+            ? `✈️ [무방비 공중 강습!] ${win.flag}${win.name} 전투기 편대가 빈 영토에 진입해 점령을 시작했습니다!`
+            : `⚠️ [해안 무방비 상륙!] ${win.flag}${win.name} 함대가 부대가 비어있는 해안에 상륙했습니다!`, '#ff8a80');
+        }
+      } else if(isAirOnly && (win.id === playerId || lose.id === playerId) && Math.random() < 0.28){
+        addLog(`✈️ [전투기 영공 침략!] ${win.flag}${win.name} 전투기 편대가 ${lose.flag}${lose.name} 영토에 진입해 침략을 시작했습니다!`, '#fde047');
+      }
+      _captureFocus = { x: winEntry.x, y: winEntry.y, direct: isAirOnly };
+      capturePixels(win, lose, gain);
+      _captureFocus = null;
+    } else {
+      const lk = `${win.id}>${lose.id}`;
+      const nowT = year * 12 + month;
+      if((win.id === playerId || lose.id === playerId) && (!_navalWaitLogTick[lk] || nowT - _navalWaitLogTick[lk] >= 4)){
+        _navalWaitLogTick[lk] = nowT;
+        addLog(`🚢✈️ [병력 접근 중] ${win.flag}${win.name} 함대·전투기가 ${lose.flag}${lose.name} 영토로 이동 중입니다. (진입 시 점령 시작)`, '#38bdf8');
+      }
+    }
+
+    // 전투력이 낮더라도 상대 빈 영토에 함대 또는 전투기가 먼저 진입하면 기습 점령!
+    const loseEntry = loseFleet || loseAir;
+    if(loseEntry && !hasLocalDefenders(win, loseEntry.x, loseEntry.y)){
+      const base = isNearMilitaryBase(win, loseEntry.x, loseEntry.y);
+      if(!base || Math.random() >= 0.20){
+        const airOnlyL = !loseFleet && !!loseAir;
+        _captureFocus = { x: loseEntry.x, y: loseEntry.y, direct: airOnlyL };
+        capturePixels(lose, win, Math.max(2, Math.round(baseGain * 0.55)));
+        _captureFocus = null;
+        if(win.id === playerId && Math.random() < 0.4){
+          addLog(airOnlyL
+            ? `✈️ [빈 구역 공중 침략!] ${lose.flag}${lose.name} 전투기가 방어 부대가 없는 구역에 진입해 점령했습니다!`
+            : `⚠️ [빈 해안 기습 상륙!] 부대가 없는 구역으로 ${lose.flag}${lose.name} 함대가 상륙했습니다!`, '#ff5252');
+        }
+      }
+    }
+    return;
+  }
+
+  // 2) 육상 침공: 빈 공간 돌파 + ✈️ 전투기 적 영토 진입 강습 점령
+  const emptyGapInWin = findEmptyGapPoint(lose, win);
+  if(emptyGapInWin){
+    const base = isNearMilitaryBase(win, emptyGapInWin.x, emptyGapInWin.y);
+    if(!base || Math.random() >= 0.20){
+      _captureFocus = { x: emptyGapInWin.x, y: emptyGapInWin.y };
+      capturePixels(lose, win, Math.max(2, Math.round(baseGain * 0.5)));
+      _captureFocus = null;
+      if(win.id === playerId && Math.random() < 0.35){
+        addLog(`⚠️ [빈 공간 침략!] ${emptyGapInWin.name}에 방어 부대가 비어 ${lose.flag}${lose.name}이 돌파했습니다! (고르게 배치 권장)`, '#ff8a80');
+      }
+    }
+  } else if(loseAir && !hasLocalDefenders(win, loseAir.x, loseAir.y)){
+    const base = isNearMilitaryBase(win, loseAir.x, loseAir.y);
+    if(!base || Math.random() >= 0.20){
+      _captureFocus = { x: loseAir.x, y: loseAir.y, direct: true };
+      capturePixels(lose, win, Math.max(1, Math.round(baseGain * 0.45)));
+      _captureFocus = null;
+      if(win.id === playerId && Math.random() < 0.35){
+        addLog(`✈️ [전투기 기습 침략!] ${lose.flag}${lose.name} 전투기가 빈 영토에 진입해 점령을 시작했습니다!`, '#ff8a80');
+      }
+    }
+  }
+
+  // 주공격 측 전투기 편대가 적 영토에 진입해 있으면 진입 지점 즉시 공중 강습 점령!
+  if(winAir){
+    const airBase = isNearMilitaryBase(lose, winAir.x, winAir.y);
+    if(!airBase || Math.random() >= 0.20){
+      const airGain = Math.max(1, Math.round(baseGain * (hasLocalDefenders(lose, winAir.x, winAir.y) ? 0.4 : 0.65)));
+      _captureFocus = { x: winAir.x, y: winAir.y, direct: true };
+      capturePixels(win, lose, airGain);
+      _captureFocus = null;
+    }
+  }
+
+  // 주공격 측 지상 점령 (군사 기지 방어 +20% & 빈 공간 가속 반영)
+  const spot = findAttackSpot(win, lose);
+  const loseBase = isNearMilitaryBase(lose, spot.x, spot.y);
+  const loseDefended = hasLocalDefenders(lose, spot.x, spot.y);
+  let gain = baseGain;
+  if(loseBase){
+    if(Math.random() < 0.20) return; // 군사 기지 +20% 방어 성공!
+    gain = Math.max(1, Math.round(gain * 0.80));
+  }
+  if(!loseDefended) gain = Math.round(gain * 1.45);
+  _captureFocus = spot;
+  capturePixels(win, lose, gain);
+  _captureFocus = null;
+}
+
+/* ============================================================================
+   14. 드래그 우선 침략 · 전승 점령 선택 (50% 이하 영토/섬 조약 vs 국가 완전 점령)
+============================================================================ */
+let invadeDragMode = false;
+let invadeTargetHintId = null;
+let treatyDragMode = false;
+let treatyAddMode = false;
+let dragRectState = null;       // { sx, sy, cx, cy } (맵 좌표)
+let _priorityBox = null;
+let activeVictoryCtx = null;    // { winnerId, loserId, eligiblePixels, selectedSet, preSnap, treatyFee }
+let _confirmFullAnnex = false;
+const warSnapshots = {};        // { loserId: { pixels, money, pop, soldiers, tanks, planes, ships, carriers, missiles } }
+
+const treatyOverlayCvs = document.createElement('canvas');
+treatyOverlayCvs.width = MW;
+treatyOverlayCvs.height = MH;
+const treatyOverlayCtx = treatyOverlayCvs.getContext('2d');
+let treatyOverlayDirty = false;
+
+function screenToMapXY(clientX, clientY){
+  const rect = canvas.getBoundingClientRect();
+  const sx = clientX - rect.left, sy = clientY - rect.top;
+  return {
+    x: Math.max(0, Math.min(MW - 1, Math.floor((sx - canvas.width / 2) / cam.zoom + cam.x))),
+    y: Math.max(0, Math.min(MH - 1, Math.floor((sy - canvas.height / 2) / cam.zoom + cam.y)))
+  };
+}
+
+function snapshotNationForWar(n){
+  if(!n || !n.alive) return;
+  if(warSnapshots[n.id] && warSnapshots[n.id].pixels.length > 0) return;
+  const px = [];
+  for(let i = 0; i < grid.length; i++) if(grid[i] === n.idx) px.push(i);
+  warSnapshots[n.id] = {
+    pixels: px,
+    money: Math.max(0, Math.round(n.res?.money || 0)),
+    pop: n.pop || 50,
+    soldiers: n.soldiers || 4,
+    tanks: n.tanks || 0,
+    planes: n.planes || 0,
+    ships: n.ships || 0,
+    carriers: n.carriers || 0,
+    missiles: n.missiles || 0
+  };
+}
+
+function updateDragBanner(){
+  const ban = document.getElementById('dragBanner');
+  if(!ban) return;
+  if(invadeDragMode){
+    ban.className = 'invade-mode';
+    ban.style.display = 'flex';
+    const hint = invadeTargetHintId && nationById[invadeTargetHintId] ? `${nationById[invadeTargetHintId].flag} ${nationById[invadeTargetHintId].name}` : '전쟁 중인 적국';
+    document.getElementById('dragBannerTitle').textContent = `🎯 우선 침략 구역 드래그 모드 (${hint})`;
+    document.getElementById('dragBannerSub').textContent = '지도에서 우선 점령할 적 영토·섬 위를 마우스/손가락으로 드래그하세요.';
+    document.getElementById('dragBannerBtns').innerHTML = `
+      <button class="btn btn-dark" onclick="toggleInvadeDragMode()">✖ 취소</button>`;
+  } else if(treatyDragMode && activeVictoryCtx){
+    const ctx = activeVictoryCtx;
+    const loser = nationById[ctx.loserId];
+    const total = Math.max(1, ctx.eligiblePixels.length);
+    const pct = (ctx.selectedSet.size / total) * 100;
+    const over = pct > 50.0001;
+    const ok = ctx.selectedSet.size > 0 && !over;
+    ban.className = 'treaty-mode';
+    ban.style.display = 'flex';
+    document.getElementById('dragBannerTitle').innerHTML =
+      `🕊️ ${loser?.flag||''} ${loser?.name||''} 할양 영토 선택 — <span style="color:${over?'#ff6b6b':'#55efc4'}">${pct.toFixed(1)}% / 최대 50%</span>`;
+    document.getElementById('dragBannerSub').textContent = over
+      ? '⚠️ 50%를 초과했습니다! 더 작게 드래그하거나 [✂️ 50% 자동 맞춤]을 눌러주세요.'
+      : '영토를 드래그하거나 특정 섬을 클릭해 선택하세요. (민족 갈등 없음 · 행복도 +10% · 상대 자본 10% 획득)';
+    document.getElementById('dragBannerBtns').innerHTML = `
+      <button class="btn btn-green" ${ok?'':'disabled'} onclick="confirmPartialTreaty()">✅ 조약 체결 확정 (+💰${fmtRes(ctx.treatyFee)})</button>
+      ${over ? `<button class="btn btn-gold" onclick="trimTreatyTo50()">✂️ 50% 자동 맞춤</button>` : ''}
+      <button class="btn ${treatyAddMode?'btn-blue':'btn-dark'}" onclick="treatyAddMode=!treatyAddMode;updateDragBanner()">${treatyAddMode?'➕ 추가 선택 ON':'⬜ 새로 선택 모드'}</button>
+      <button class="btn btn-dark" onclick="resetTreatySelection()">🔄 초기화</button>
+      <button class="btn btn-red" onclick="backToVictoryModal()">🔙 선택창으로</button>`;
+  } else {
+    ban.style.display = 'none';
+  }
+}
+
+// ── 1) 🎯 드래그 우선 침략 기능 ──
+function toggleInvadeDragMode(targetId = null){
+  const me = playerId ? nationById[playerId] : null;
+  if(!me || !me.alive || isSpectator) return;
+  if(!invadeDragMode && me.wars.size === 0){
+    showToast('먼저 전쟁을 선포한 뒤 적국 영토를 드래그해 주세요!');
+    return;
+  }
+  invadeDragMode = !invadeDragMode;
+  invadeTargetHintId = invadeDragMode ? targetId : null;
+  if(invadeDragMode && basePlaceMode){ basePlaceMode = false; }
+  dragRectState = null;
+  canvas.style.cursor = invadeDragMode ? 'crosshair' : 'grab';
+  updateDragBanner();
+  renderSidePanel();
+}
+
+function clearPriorityInvasion(enemyId = null){
+  const me = playerId ? nationById[playerId] : null;
+  if(!me || !me.priorityInvasion) return;
+  if(enemyId) delete me.priorityInvasion[enemyId];
+  else me.priorityInvasion = {};
+  syncNationArmies(me);
+  showToast('🎯 우선 침략 구역 지정 해제');
+  renderSidePanel();
+}
+
+function applyPriorityDragRect(x0, y0, x1, y1){
+  const me = nationById[playerId];
+  if(!me) return;
+  const rx0 = Math.max(0, Math.min(x0, x1)), rx1 = Math.min(MW - 1, Math.max(x0, x1));
+  const ry0 = Math.max(0, Math.min(y0, y1)), ry1 = Math.min(MH - 1, Math.max(y0, y1));
+  const pad = (rx1 - rx0 < 8 && ry1 - ry0 < 8) ? 14 : 0;
+  const bx0 = Math.max(0, rx0 - pad), bx1 = Math.min(MW - 1, rx1 + pad);
+  const by0 = Math.max(0, ry0 - pad), by1 = Math.min(MH - 1, ry1 + pad);
+
+  const counts = {};
+  let sumMap = {};
+  for(let y = by0; y <= by1; y += 2){
+    const ro = y * MW;
+    for(let x = bx0; x <= bx1; x += 2){
+      const gi = grid[ro + x];
+      if(gi < 0) continue;
+      const owner = nations[gi];
+      if(owner && me.wars.has(owner.id)){
+        counts[owner.id] = (counts[owner.id] || 0) + 1;
+        if(!sumMap[owner.id]) sumMap[owner.id] = { sx:0, sy:0, n:0 };
+        sumMap[owner.id].sx += x; sumMap[owner.id].sy += y; sumMap[owner.id].n++;
+      }
+    }
+  }
+
+  let bestId = invadeTargetHintId && counts[invadeTargetHintId] ? invadeTargetHintId : null;
+  if(!bestId){
+    let maxC = 0;
+    for(const [eid, c] of Object.entries(counts)) if(c > maxC){ maxC = c; bestId = eid; }
+  }
+  if(!bestId){
+    showToast('❌ 드래그한 구역에 전쟁 중인 적국 영토가 없습니다!');
+    return;
+  }
+  const en = nationById[bestId], sm = sumMap[bestId];
+  const cx = Math.round(sm.sx / sm.n), cy = Math.round(sm.sy / sm.n);
+  if(!me.priorityInvasion) me.priorityInvasion = {};
+  me.priorityInvasion[bestId] = { x0: bx0, y0: by0, x1: bx1, y1: by1, cx, cy, enemyId: bestId };
+  invadeDragMode = false; invadeTargetHintId = null; dragRectState = null;
+  canvas.style.cursor = 'grab';
+  updateDragBanner();
+  syncNationArmies(me);
+  addLog(`🎯 [우선 침략 지정!] ${me.flag}${me.name} ➔ ${en.flag}${en.name} 지정 구역 최우선 진격!`, '#ff8a80');
+  showToast(`🎯 ${en.flag} ${en.name} 우선 침략 구역 설정 완료!`);
+  renderSidePanel();
+}
+
+function hasEnemyPixelInBox(en, box){
+  if(!en || !en.alive || !box) return false;
+  for(let y = box.y0; y <= box.y1; y += 2){
+    const ro = y * MW;
+    for(let x = box.x0; x <= box.x1; x += 2){
+      if(grid[ro + x] === en.idx) return true;
+    }
+  }
+  return false;
+}
+
+// ── 2) 🏆 전승 조약 (50% 이하 드래그/섬 점령 vs 국가 완전 점령) ──
+function rebuildTreatyOverlay(){
+  treatyOverlayCtx.clearRect(0, 0, MW, MH);
+  if(!treatyDragMode || !activeVictoryCtx) return;
+  const img = treatyOverlayCtx.createImageData(MW, MH);
+  const d = img.data;
+  const sel = activeVictoryCtx.selectedSet;
+  const elig = activeVictoryCtx.eligiblePixels;
+  for(let k = 0; k < elig.length; k++){
+    const pi = elig[k], o4 = pi * 4;
+    if(sel.has(pi)){
+      d[o4] = 46; d[o4 + 1] = 240; d[o4 + 2] = 130; d[o4 + 3] = 175; // 선택된 할양 영토 (밝은 초록)
+    } else {
+      d[o4] = 56; d[o4 + 1] = 189; d[o4 + 2] = 248; d[o4 + 3] = 88;  // 선택 가능 적 영토 (청록)
+    }
+  }
+  treatyOverlayCtx.putImageData(img, 0, 0);
+  treatyOverlayDirty = false;
+}
+
+function selectTreatyIslandAt(gx, gy){
+  const ctx = activeVictoryCtx;
+  if(!ctx) return;
+  const startPi = gy * MW + gx;
+  let seed = ctx.eligibleSet.has(startPi) ? startPi : -1;
+  if(seed < 0){
+    // 클릭 지점 반경 14px 이내 가장 가까운 적 영토 탐색
+    let bestD = 1e9;
+    for(let dy = -14; dy <= 14; dy++){
+      const py = gy + dy; if(py < 0 || py >= MH) continue;
+      for(let dx = -14; dx <= 14; dx++){
+        const px = gx + dx; if(px < 0 || px >= MW) continue;
+        const pi = py * MW + px;
+        if(ctx.eligibleSet.has(pi) && dx*dx + dy*dy < bestD){ bestD = dx*dx + dy*dy; seed = pi; }
+      }
+    }
+  }
+  if(seed < 0){ showToast('강조된 점령 영토(청록색)나 섬 위를 클릭/드래그하세요!'); return; }
+
+  // BFS로 연결된 섬(덩어리) 전체 추출
+  const comp = [];
+  const vis = new Set([seed]);
+  const q = [seed];
+  let head = 0;
+  while(head < q.length){
+    const cur = q[head++];
+    comp.push(cur);
+    const x = cur % MW, y = (cur / MW) | 0;
+    const nb = [x > 0 ? cur - 1 : -1, x < MW - 1 ? cur + 1 : -1, y > 0 ? cur - MW : -1, y < MH - 1 ? cur + MW : -1];
+    for(const ni of nb){
+      if(ni >= 0 && !vis.has(ni) && ctx.eligibleSet.has(ni)){ vis.add(ni); q.push(ni); }
+    }
+  }
+
+  if(!treatyAddMode) ctx.selectedSet.clear();
+  for(const pi of comp) ctx.selectedSet.add(pi);
+  treatyOverlayDirty = true;
+  const pct = (ctx.selectedSet.size / Math.max(1, ctx.eligiblePixels.length)) * 100;
+  showToast(pct > 50 ? `⚠️ 선택한 섬/본토가 ${pct.toFixed(1)}%로 50%를 초과합니다! 일부만 드래그해 주세요.` : `🏝️ 섬/구역 선택 완료! (${pct.toFixed(1)}%)`);
+  updateDragBanner();
+}
+
+function applyTreatyDragRect(x0, y0, x1, y1){
+  const ctx = activeVictoryCtx;
+  if(!ctx) return;
+  const rx0 = Math.max(0, Math.min(x0, x1)), rx1 = Math.min(MW - 1, Math.max(x0, x1));
+  const ry0 = Math.max(0, Math.min(y0, y1)), ry1 = Math.min(MH - 1, Math.max(y0, y1));
+  if(rx1 - rx0 < 6 && ry1 - ry0 < 6){
+    selectTreatyIslandAt(Math.round((rx0 + rx1) / 2), Math.round((ry0 + ry1) / 2));
+    return;
+  }
+  if(!treatyAddMode) ctx.selectedSet.clear();
+  for(let y = ry0; y <= ry1; y++){
+    const ro = y * MW;
+    for(let x = rx0; x <= rx1; x++){
+      const pi = ro + x;
+      if(ctx.eligibleSet.has(pi)) ctx.selectedSet.add(pi);
+    }
+  }
+  treatyOverlayDirty = true;
+  updateDragBanner();
+}
+
+function trimTreatyTo50(){
+  const ctx = activeVictoryCtx;
+  if(!ctx) return;
+  const maxPx = Math.max(1, Math.floor(ctx.eligiblePixels.length * 0.50));
+  if(ctx.selectedSet.size <= maxPx) return;
+  const arr = Array.from(ctx.selectedSet);
+  ctx.selectedSet = new Set(arr.slice(0, maxPx));
+  treatyOverlayDirty = true;
+  showToast('✂️ 선택 영토를 정확히 50.0%로 조정했습니다!');
+  updateDragBanner();
+}
+
+function resetTreatySelection(){
+  if(!activeVictoryCtx) return;
+  activeVictoryCtx.selectedSet.clear();
+  treatyOverlayDirty = true;
+  updateDragBanner();
+}
+
+function startTreatyDragMode(){
+  if(!activeVictoryCtx) return;
+  document.getElementById('victoryModal').style.display = 'none';
+  treatyDragMode = true;
+  treatyAddMode = false;
+  dragRectState = null;
+  canvas.style.cursor = 'crosshair';
+  treatyOverlayDirty = true;
+  // 점령지 중심으로 카메라 이동
+  const elig = activeVictoryCtx.eligiblePixels;
+  if(elig.length){
+    let sx = 0, sy = 0;
+    const st = Math.max(1, Math.floor(elig.length / 400));
+    let cnt = 0;
+    for(let i = 0; i < elig.length; i += st){ sx += elig[i] % MW; sy += (elig[i] / MW) | 0; cnt++; }
+    cam.x = sx / cnt; cam.y = sy / cnt;
+    cam.zoom = Math.max(cam.zoom, 1.45);
+  }
+  updateDragBanner();
+  showToast('🕊️ 청록색 영토를 드래그하거나 섬을 클릭해 50% 이하를 선택하세요!');
+}
+
+function backToVictoryModal(){
+  treatyDragMode = false;
+  dragRectState = null;
+  canvas.style.cursor = 'grab';
+  updateDragBanner();
+  if(activeVictoryCtx) document.getElementById('victoryModal').style.display = 'flex';
+}
+
+function openVictoryTreatyModal(winner, loser){
+  if(activeVictoryCtx) return;
+  pendingCrisisSpeed = simSpeed || 1;
+  setSpeed(0);
+  if(invadeDragMode){ invadeDragMode = false; updateDragBanner(); }
+
+  const snap = warSnapshots[loser.id] || loser._preDefeatSnap || {
+    pixels: [], money: 400, pop: 60, soldiers: 5, tanks: 0, planes: 0, ships: 0, carriers: 0, missiles: 0
+  };
+  const preDef = loser._preDefeatSnap || snap;
+  // 이번 전쟁에서 플레이어가 차지한 상대국 픽셀 추출
+  let eligiblePixels = (snap.pixels || []).filter(pi => grid[pi] === winner.idx);
+  if(eligiblePixels.length < 4 && loser._lastLostPixels){
+    eligiblePixels = loser._lastLostPixels.filter(pi => grid[pi] === winner.idx);
+  }
+  const loserCapital = Math.max(preDef.money || 0, Math.round((snap.money || 0) * 0.75), 300);
+  const treatyFee = Math.max(50, Math.round(loserCapital * 0.10));
+  const curInvCnt = (winner.invadedNations ? winner.invadedNations.size : 0);
+  const nextInvCnt = winner.invadedNations && winner.invadedNations.has(loser.id) ? curInvCnt : curInvCnt + 1;
+
+  activeVictoryCtx = {
+    winnerId: winner.id, loserId: loser.id,
+    eligiblePixels, eligibleSet: new Set(eligiblePixels),
+    selectedSet: new Set(), preSnap: snap, preDef, treatyFee
+  };
+
+  document.getElementById('victoryModalTitle').textContent = `🏆 ${loser.flag} ${loser.name} 항복! 점령 방식 선택`;
+  document.getElementById('victoryModalBody').innerHTML = `
+    <div class="g-box gold">
+      <h4>⚔️ ${winner.flag} ${winner.name}의 완전 승리!</h4>
+      <p><b>${loser.flag} ${loser.name}</b>의 저항이 무너졌습니다. 영토와 전후 처리 방식을 선택하세요.</p>
+    </div>
+    <button class="crisis-choice c-ok" ${eligiblePixels.length < 4 ? 'disabled' : ''} onclick="startTreatyDragMode()">
+      <b>🕊️ 1. 50% 이하 특정 영토 / 특정 섬 드래그 점령 (평화 조약)</b>
+      <small>지도에서 원하는 땅·섬만 최대 50% 이하로 선택 · <b>민족 갈등 없음</b> · 행복도 <b>+10%</b> · 조약 체결비 <b>+💰${fmtRes(treatyFee)}</b>(상대 자본 10%)</small>
+    </button>
+    <button class="crisis-choice c-red" onclick="confirmFullAnnexation()">
+      <b>👑 2. 국가 완전 점령 (기존 방식 · 영토 100% 합병)</b>
+      <small>영토 전체 흡수 · 민족 갈등 발생 · 완전 정복 누적 <b>${nextInvCnt}/3개국</b> (3개국 달성 시 <b>👑 ${makeImperialName(winner.baseName||winner.name)}</b>으로 국호 승격 · 제국 패널티 없음)</small>
+    </button>`;
+  document.getElementById('victoryModal').style.display = 'flex';
+}
+
+function confirmPartialTreaty(){
+  const ctx = activeVictoryCtx;
+  if(!ctx) return;
+  const winner = nationById[ctx.winnerId], loser = nationById[ctx.loserId];
+  const total = ctx.eligiblePixels.length;
+  const selCnt = ctx.selectedSet.size;
+  if(!winner || !loser || selCnt <= 0 || selCnt > Math.floor(total * 0.50) + 1){
+    showToast('50% 이하 영토를 선택해야 조약을 체결할 수 있습니다!');
+    return;
+  }
+
+  treatyDragMode = false;
+  dragRectState = null;
+  canvas.style.cursor = 'grab';
+  updateDragBanner();
+  activeVictoryCtx = null;
+
+  const takeRatio = selCnt / Math.max(1, total);
+  const keepRatio = Math.max(0.50, 1 - takeRatio);
+
+  // 선택되지 않은 영토를 상대국에 반환!
+  for(const pi of ctx.eligiblePixels){
+    if(!ctx.selectedSet.has(pi)) grid[pi] = loser.idx;
+  }
+
+  // 상대국 부활 및 잔여 영토 비례 인구·자원·군사 복원
+  loser.alive = true;
+  loser.colonyOf = null;
+  loser.pop = Math.max(15, Math.round((ctx.preSnap.pop || 50) * keepRatio));
+  loser.ethPop = { [loser.nativeEth]: loser.pop };
+  loser.res.money = Math.max(80, Math.round((ctx.preDef.money || ctx.preSnap.money || 300) * 0.90));
+  loser.soldiers = Math.max(2, +(Math.max(4, ctx.preSnap.soldiers || 6) * keepRatio * 0.38).toFixed(1));
+  loser.tanks = Math.floor((ctx.preSnap.tanks || 0) * keepRatio * 0.35);
+  loser.planes = Math.floor((ctx.preSnap.planes || 0) * keepRatio * 0.35);
+  loser.ships = Math.floor((ctx.preSnap.ships || 0) * keepRatio * 0.45);
+  loser.carriers = Math.floor((ctx.preSnap.carriers || 0) * keepRatio * 0.5);
+  loser.missiles = Math.floor((ctx.preSnap.missiles || 0) * 0.3);
+  loser.happiness = Math.max(45, Math.min(72, loser.happiness || 58));
+
+  // 플레이어 보상: 조약 체결비(상대 자본 10%), 행복도 +10%, 민족 갈등 없음, 제국주의 카운트 제외!
+  winner.res.money += ctx.treatyFee;
+  winner.happiness = Math.min(100, +(winner.happiness + 10).toFixed(1));
+  winner.unrest = Math.max(0, +(winner.unrest - 6).toFixed(1));
+  const gainPop = Math.max(1, Math.round((ctx.preSnap.pop || 40) * takeRatio * 0.28));
+  winner.pop = Math.min(getMaxPop(winner), winner.pop + gainPop);
+  winner.ethPop[winner.nativeEth] = +((winner.ethPop[winner.nativeEth] || 0) + gainPop).toFixed(1);
+  if(winner.invadedNations) winner.invadedNations.delete(loser.id);
+  if(winner.priorityInvasion) delete winner.priorityInvasion[loser.id];
+
+  // 종전 및 평화/불가침 협정
+  winner.wars.delete(loser.id); loser.wars.delete(winner.id);
+  napPacts[winner.id].add(loser.id); napPacts[loser.id].add(winner.id);
+  setRel(winner.id, loser.id, -10);
+  delete warSnapshots[loser.id];
+
+  // 양국 영토·바운딩박스·수도·부대 재계산
+  [winner, loser].forEach(n => {
+    n.pixels = 0; n.sumX = 0; n.sumY = 0;
+    n.minX = MW; n.maxX = 0; n.minY = MH; n.maxY = 0;
+  });
+  for(let y = 0; y < MH; y++){
+    const ro = y * MW;
+    for(let x = 0; x < MW; x++){
+      const g = grid[ro + x];
+      if(g === winner.idx){ winner.pixels++; winner.sumX += x; winner.sumY += y; expandNationBox(winner, x, y); }
+      else if(g === loser.idx){ loser.pixels++; loser.sumX += x; loser.sumY += y; expandNationBox(loser, x, y); }
+    }
+  }
+  [winner, loser].forEach(n => {
+    if(n.pixels > 0){ n.cx = n.sumX / n.pixels; n.cy = n.sumY / n.pixels; }
+  });
+  buildRegionsAndCapitals();
+  syncNationArmies(winner);
+  syncNationArmies(loser);
+  mapDirty = true;
+
+  addLog(`🕊️ [강화 조약 체결!] ${winner.flag}${winner.name}, ${loser.flag}${loser.name} 영토 ${(takeRatio*100).toFixed(1)}% 할양 · 조약비 +💰${fmtRes(ctx.treatyFee)} · 행복도 +10% (갈등 없음)`, '#2ecc71');
+  showToast(`🕊️ 조약 체결 완료! 영토 ${(takeRatio*100).toFixed(1)}% 확보 · +💰${fmtRes(ctx.treatyFee)} · 행복도 +10%!`);
+  updateTopHUD(); renderSidePanel();
+  setSpeed(pendingCrisisSpeed);
+}
+
+function confirmFullAnnexation(){
+  const ctx = activeVictoryCtx;
+  if(!ctx) return;
+  const winner = nationById[ctx.winnerId], loser = nationById[ctx.loserId];
+  document.getElementById('victoryModal').style.display = 'none';
+  activeVictoryCtx = null;
+
+  if(winner && loser){
+    if(winner.priorityInvasion) delete winner.priorityInvasion[loser.id];
+    delete warSnapshots[loser.id];
+    _confirmFullAnnex = true;
+    try{ _origFinishAnnexation(winner, loser); } finally { _confirmFullAnnex = false; }
+
+    // 완전 점령 시 제국 승격 체크 (3개국 이상 시 00제국으로 국호 변경 · 추가 패널티 없음)
+    if(!winner.invadedNations) winner.invadedNations = new Set();
+    winner.invadedNations.add(loser.id);
+    addWorldTension(4.5, `${winner.flag}${winner.name}의 ${loser.flag}${loser.name} 완전 점령`);
+    if(!winner.isImperial && winner.invadedNations.size >= 3){
+      winner.isImperial = true;
+      winner.name = makeImperialName(winner.baseName || winner.name);
+      addLog(`👑 [제국 선포!] ${winner.flag} ${winner.name}이 3개국 이상 정복하며 제국으로 승격했습니다!`, '#ffd23f');
+      const badge = document.getElementById('hudMyNation');
+      if(winner.id === playerId && badge) badge.textContent = `👑 ${winner.flag} ${winner.name}`;
+      showToast(`👑 3개국 이상 정복! 국호가 [${winner.name}]으로 승격되었습니다!`);
+    }
+  }
+  mapDirty = true; updateTopHUD(); renderSidePanel();
+  setSpeed(pendingCrisisSpeed);
+}
+
+// ── 3) 지도 오버레이 렌더링 (우선 침략 박스 · 실시간 드래그 사각형 · 50% 조약 영토) ──
+function drawDragAndTreatyOverlay(dx, dy, dw, dh){
+  if(phase !== 'play') return;
+
+  // 50% 조약 영토 하이라이트
+  if(treatyDragMode && activeVictoryCtx){
+    if(treatyOverlayDirty) rebuildTreatyOverlay();
+    ctx.drawImage(treatyOverlayCvs, dx, dy, dw, dh);
+  }
+
+  // 플레이어가 지정한 우선 침략 목표 박스
+  const me = (!isSpectator && playerId) ? nationById[playerId] : null;
+  if(me && me.priorityInvasion){
+    for(const [eid, box] of Object.entries(me.priorityInvasion)){
+      const en = nationById[eid];
+      if(!en || !en.alive || !me.wars.has(eid)){ delete me.priorityInvasion[eid]; continue; }
+      const x0 = dx + box.x0 * cam.zoom, y0 = dy + box.y0 * cam.zoom;
+      const bw = Math.max(8, (box.x1 - box.x0 + 1) * cam.zoom), bh = Math.max(8, (box.y1 - box.y0 + 1) * cam.zoom);
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,68,68,0.18)';
+      ctx.strokeStyle = '#ff5252';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([7, 4]);
+      ctx.fillRect(x0, y0, bw, bh);
+      ctx.strokeRect(x0, y0, bw, bh);
+      ctx.setLineDash([]);
+      ctx.font = `900 ${Math.max(10, Math.min(13, 9 + cam.zoom))}px 'Malgun Gothic', sans-serif`;
+      ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#000';
+      ctx.strokeText(`🎯 우선 침략 (${en.name})`, x0 + bw / 2, y0 - 7);
+      ctx.fillStyle = '#ff8a80';
+      ctx.fillText(`🎯 우선 침략 (${en.name})`, x0 + bw / 2, y0 - 7);
+      ctx.restore();
+    }
+  }
+
+  // 현재 마우스/터치로 드래그 중인 사각형
+  if(dragRectState && (invadeDragMode || treatyDragMode)){
+    const x0 = dx + Math.min(dragRectState.sx, dragRectState.cx) * cam.zoom;
+    const y0 = dy + Math.min(dragRectState.sy, dragRectState.cy) * cam.zoom;
+    const bw = Math.abs(dragRectState.cx - dragRectState.sx) * cam.zoom;
+    const bh = Math.abs(dragRectState.cy - dragRectState.sy) * cam.zoom;
+    ctx.save();
+    ctx.fillStyle = treatyDragMode ? 'rgba(46,204,113,0.22)' : 'rgba(255,82,82,0.22)';
+    ctx.strokeStyle = treatyDragMode ? '#55efc4' : '#ff6b6b';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 4]);
+    ctx.fillRect(x0, y0, bw, bh);
+    ctx.strokeRect(x0, y0, bw, bh);
+    ctx.restore();
+  }
+}
+
+// ── 4) 캔버스 캡처 포인터 이벤트 (드래그 중 카메라 이동 차단 & 사각형 선택) ──
+canvas.addEventListener('pointerdown', e => {
+  if(!invadeDragMode && !treatyDragMode) return;
+  if(e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  const pt = screenToMapXY(e.clientX, e.clientY);
+  dragRectState = { sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y };
+}, true);
+
+canvas.addEventListener('pointermove', e => {
+  if(!dragRectState || (!invadeDragMode && !treatyDragMode)) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  const pt = screenToMapXY(e.clientX, e.clientY);
+  dragRectState.cx = pt.x; dragRectState.cy = pt.y;
+}, true);
+
+window.addEventListener('pointerup', e => {
+  if(!dragRectState || (!invadeDragMode && !treatyDragMode)) return;
+  const st = dragRectState;
+  dragRectState = null;
+  if(invadeDragMode) applyPriorityDragRect(st.sx, st.sy, st.cx, st.cy);
+  else if(treatyDragMode) applyTreatyDragRect(st.sx, st.sy, st.cx, st.cy);
+}, true);
+
+// ── 5) 기존 전쟁 · 부대 · 침공 · 합병 함수 자동 연동 래퍼 ──
+const _origRegisterInvasion = registerInvasion;
+registerInvasion = function(att, def){
+  snapshotNationForWar(att);
+  snapshotNationForWar(def);
+  // 플레이어는 완전 점령(옵션 2)을 선택할 때만 제국주의 카운트가 오르도록 보류 (50% 조약 시 안전!)
+  if(att && att.id === playerId && !isSpectator){
+    addWorldTension(4.0, `${att.flag}${att.name}의 ${def.flag}${def.name} 선전포고`);
+    return;
+  }
+  return _origRegisterInvasion.call(this, att, def);
+};
+
+const _origSyncArmies14 = syncNationArmies;
+syncNationArmies = function(n){
+  _origSyncArmies14.call(this, n);
+  if(!n || !n.alive || !n.priorityInvasion) return;
+  const warIds = Array.from(n.wars || []).filter(eid => n.priorityInvasion[eid]);
+  if(!warIds.length) return;
+  const pBoxes = warIds.map(eid => n.priorityInvasion[eid]);
+
+  // 공격 부대 · 탱크 · 함대를 드래그한 우선 침략 구역으로 집중 유도!
+  if(n.armies){
+    let k = 0;
+    for(const u of n.armies){
+      if(u.inCombat && !u.atBase){
+        const pb = pBoxes[k % pBoxes.length];
+        const ang = k * 1.4;
+        u.tx = Math.max(2, Math.min(MW - 3, pb.cx + Math.cos(ang) * Math.min(14, (pb.x1 - pb.x0) * 0.3)));
+        u.ty = Math.max(2, Math.min(MH - 3, pb.cy + Math.sin(ang) * Math.min(14, (pb.y1 - pb.y0) * 0.3)));
+        k++;
+      }
+    }
+  }
+  if(n.tankUnits){
+    n.tankUnits.forEach((tk, idx) => {
+      if(tk.inCombat){
+        const pb = pBoxes[idx % pBoxes.length];
+        tk.tx = pb.cx + Math.cos(idx * 1.8) * 6;
+        tk.ty = pb.cy + Math.sin(idx * 1.8) * 6;
+      }
+    });
+  }
+  if(n.fleets){
+    n.fleets.forEach((f, idx) => {
+      if(f.inCombat){
+        const pb = pBoxes[idx % pBoxes.length];
+        const sea = findNearestSeaFrom(pb.cx, pb.cy);
+        const dest = sea || { x: pb.cx, y: pb.cy };
+        f.tx = Math.max(2, Math.min(MW - 3, dest.x + Math.cos(idx * 1.3) * 4));
+        f.ty = Math.max(2, Math.min(MH - 3, dest.y + Math.sin(idx * 1.3) * 4));
+      }
+    });
+  }
+  if(n.airUnits){
+    n.airUnits.forEach((au, idx) => {
+      if(au.inCombat){
+        const pb = pBoxes[idx % pBoxes.length];
+        au.tx = Math.max(2, Math.min(MW - 3, pb.cx + Math.cos(idx * 1.7) * 8));
+        au.ty = Math.max(2, Math.min(MH - 3, pb.cy + Math.sin(idx * 1.7) * 8));
+      }
+    });
+  }
+};
+
+const _origResolveTactical14 = resolveTacticalInvasion;
+resolveTacticalInvasion = function(a, b, win, lose, baseGain, naval){
+  const pb = (win && win.priorityInvasion && win.priorityInvasion[lose.id]) ? win.priorityInvasion[lose.id] : null;
+  if(pb){
+    if(!hasEnemyPixelInBox(lose, pb)){
+      delete win.priorityInvasion[lose.id];
+      if(win.id === playerId) addLog(`🎯 [우선 침략 완료!] ${lose.flag}${lose.name} 지정 영토를 완전히 확보했습니다!`, '#55efc4');
+      syncNationArmies(win);
+      _priorityBox = null;
+    } else {
+      _priorityBox = pb;
+      // 해상 상륙 시에도 지정 구역(섬 등)으로 함대 또는 전투기가 도착했으면 우선 침략 박스 중심으로 즉시 점령!
+      if(naval){
+        const winFleet = findArrivedFleet(win, lose);
+        const winAir = findArrivedAirUnit(win, lose);
+        if(winFleet || winAir){
+          _captureFocus = { x: pb.cx, y: pb.cy, direct: !winFleet && !!winAir };
+          capturePixels(win, lose, baseGain);
+          _captureFocus = null; _priorityBox = null;
+          return;
+        }
+      }
+    }
+  }
+  const ret = _origResolveTactical14.call(this, a, b, win, lose, baseGain, naval);
+  _priorityBox = null;
+  return ret;
+};
+
+const _origCapturePixels14 = capturePixels;
+capturePixels = function(winner, loser, count){
+  if(winner && loser && winner.id === playerId && !isSpectator && loser.alive){
+    snapshotNationForWar(loser);
+    loser._preDefeatSnap = {
+      money: Math.max(0, Math.round(loser.res?.money || 0)),
+      pop: loser.pop, soldiers: loser.soldiers, tanks: loser.tanks,
+      planes: loser.planes, ships: loser.ships, carriers: loser.carriers || 0, missiles: loser.missiles || 0
+    };
+  }
+  const wasAlive = loser ? loser.alive : false;
+  const ret = _origCapturePixels14.call(this, winner, loser, count);
+  if(wasAlive && loser && !loser.alive && winner && winner.id === playerId && !isSpectator && !activeVictoryCtx && !_confirmFullAnnex && eraMode !== '1500'){
+    openVictoryTreatyModal(winner, loser);
+  }
+  return ret;
+};
+
+const _origFinishAnnexation = finishAnnexation;
+finishAnnexation = function(winner, loser, ...rest){
+  if(winner && loser && winner.id === playerId && !isSpectator && !_confirmFullAnnex){
+    openVictoryTreatyModal(winner, loser);
+    return;
+  }
+  return _origFinishAnnexation.call(this, winner, loser, ...rest);
+};
+
+window.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeGuideModal(); closeSaveModal(); closeEconModal();
+    if(basePlaceMode){ basePlaceMode = false; canvas.style.cursor = 'grab'; renderSidePanel(); }
+    if(invadeDragMode){ toggleInvadeDragMode(); }
+    if(treatyDragMode){ backToVictoryModal(); }
+  }
+});
 
 initNationsAndMap();
 applyPortalLinks();
