@@ -217,38 +217,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   padding:8px 9px;border-radius:9px;background:rgba(0,0,0,0.32);margin-bottom:6px;
   font-size:0.84rem;
 }
-
-:root{--u:1;--cu:1}
-#mapControls{transform-origin:bottom left;transform:scale(var(--u))}
-.end-card,.col-card{transform-origin:center;transform:scale(var(--cu))}
-
-@media (max-width:860px), (max-height:540px){
-  #topBar{padding:4px 6px;gap:4px;background:transparent!important;border-bottom:none!important;backdrop-filter:none!important;pointer-events:none}
-  .hud-left,.hud-res{pointer-events:none;gap:4px}
-  .hud-right{pointer-events:auto;gap:4px}
-  .my-badge{font-size:calc(0.8rem * var(--u));padding:2px 6px;background:transparent!important}
-  .date-box{font-size:calc(0.76rem * var(--u));padding:2px 5px;background:transparent!important;text-shadow:0 1px 4px #000}
-  .res-pill{font-size:calc(0.72rem * var(--u));padding:1px 4px;background:transparent!important;text-shadow:0 1px 4px #000,0 0 6px #000}
-  .spd-btn{font-size:calc(0.76rem * var(--u));padding:4px 7px}
-  #sidePanel{width:min(340px, calc(100vw - 16px));right:8px;top:auto;bottom:54px;height:46vh;border-radius:13px}
-  #sidePanel.collapsed{height:40px;bottom:54px}
-  .p-tab{font-size:0.72rem;padding:8px 2px}
-  .panel-body{padding:8px;gap:7px}
-  .stat-item{padding:5px 6px}
-  .stat-item b{font-size:0.8rem}
-  .btn{padding:7px 8px;font-size:0.78rem}
-  #logFeed{display:none!important}
-  #selectOverlay{padding:8px}
-  .sel-header{padding:8px 12px;transform-origin:top center;transform:scale(var(--cu))}
-  .sel-header h1{font-size:1.2rem}
-  .sel-header p{font-size:0.74rem}
-  .era-btn{padding:4px 10px;font-size:0.74rem}
-  .sel-bottom{flex-direction:column;align-items:stretch;gap:6px}
-  .playable-bar{padding:6px;gap:4px;max-height:76px;overflow-y:auto}
-  .nation-pick-btn{padding:5px 8px;font-size:0.74rem}
-  .sel-preview{width:100%;padding:9px 10px;max-height:42vh;overflow-y:auto}
-  #mapControls{left:8px;bottom:8px}
-}
 .sel-bottom{justify-content:flex-end}
 
 /* 🦅 Birds 로고 타이틀 & 게임 시작 오버레이 */
@@ -447,20 +415,49 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 @keyframes birdsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes birdsShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
 
-@media (max-height:500px) and (orientation:landscape){
-  #sidePanel{top:68px;bottom:8px;height:auto;width:min(300px, 44vw)}
-  #sidePanel.collapsed{top:68px;bottom:auto;height:40px}
-  .sel-bottom{flex-direction:row;align-items:flex-end;justify-content:flex-end}
-  .sel-preview{width:48%;max-height:66vh}
-  .title-box{padding:14px 18px}
-  .birds-emblem{width:84px}
-  .birds-sub{margin:0 0 8px 0.55em}
-  .game-main-sub{margin-bottom:12px}
+/* 🖥️ 렌 모래시계 방식 1280x720 고정 비율 컨테이너 & 전체화면 버튼 */
+html,body{
+  width:100%;height:100%;margin:0;padding:0;overflow:hidden;
+  background:#000;display:flex;justify-content:center;align-items:center;
 }
+#game-wrapper{
+  width:1280px;height:720px;position:relative;overflow:hidden;
+  background:var(--bg);transform-origin:center center;flex-shrink:0;
+  box-shadow:0 0 40px rgba(0,0,0,0.9);
+}
+#mapCanvas,#topBar,#sidePanel,#mapControls,#logFeed,
+#selectOverlay,#endModal,#colonyModal,#titleOverlay,
+#guideModal,#saveModal,.crisis-modal,#dragBanner,#toast{
+  position:absolute;
+}
+#topBar{padding-left:118px}
+#sidePanel{width:356px;max-width:calc(100% - 24px);top:62px;right:12px;bottom:14px}
+#logFeed{max-width:calc(100% - 28px)}
+#dragBanner{max-width:min(94%, 620px)}
+.guide-card,.save-card,.crisis-card{max-height:88%}
+.sel-header h1{font-size:1.85rem}
+.birds-emblem{width:142px}
+.birds-word{font-size:4.2rem}
+.game-main-title{font-size:2.2rem}
+.title-start-btn{font-size:1.2rem}
+
+#btnFullscreen{
+  position:absolute;top:8px;left:8px;z-index:120;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:9px;
+  background:rgba(12,18,30,0.88);color:var(--gold);
+  border:1.5px solid rgba(255,210,63,0.58);
+  font-family:inherit;font-size:0.82rem;font-weight:900;
+  cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.55);
+  backdrop-filter:blur(6px);transition:0.15s;
+}
+#btnFullscreen:hover{background:rgba(255,210,63,0.2);transform:scale(1.04)}
+#btnFullscreen:active{transform:scale(0.96)}
 </style>
 </head>
 <body>
-
+<div id="game-wrapper">
+<button id="btnFullscreen" type="button" onclick="toggleFullscreen()" title="전체화면 전환">⛶ 전체화면</button>
 <canvas id="mapCanvas"></canvas>
 
 <!-- 게임 진행 중 상단 바 -->
@@ -657,6 +654,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 </div>
 
 <div id="toast">알림</div>
+</div><!-- /#game-wrapper -->
 
 <script>
 /* ============================================================================
@@ -2810,7 +2808,7 @@ function triggerGameOver(win, desc){
     if(modal) modal.remove();
     modal = document.createElement('div'); modal.id = 'endModal';
     modal.innerHTML = `<div class="end-card"><h1 id="endTitle" style="color:var(--gold);font-size:1.95rem;margin-bottom:10px"></h1><p id="endDesc" style="color:#cbd5e1;line-height:1.7;margin-bottom:18px;font-size:0.93rem"></p><button class="btn btn-gold" style="width:100%;padding:12px;font-size:1.02rem" onclick="location.reload()">🔄 새 세계 정복 시작하기</button></div>`;
-    document.body.appendChild(modal);
+    (document.getElementById('game-wrapper') || document.body).appendChild(modal);
   }
   document.getElementById('endTitle').textContent = win ? '👑 세계의 지배자 등극!' : '💀 국가 멸망';
   document.getElementById('endDesc').textContent = desc;
@@ -3111,26 +3109,63 @@ const imgData = offCtx.createImageData(MW, MH);
 
 const cam = { x: MW / 2, y: MH / 2, zoom: 5 };
 
-function applyMobileScale(){
-  const w = window.innerWidth, h = window.innerHeight;
-  const isLand = w > h;
-  const u = (w <= 860 || h <= 540)
-    ? Math.max(0.68, Math.min(1, isLand ? Math.min(w / 780, h / 430) : Math.min(w / 420, h / 660)))
-    : 1;
-  const cu = (w <= 860 || h <= 540)
-    ? Math.max(0.72, Math.min(1, isLand ? Math.min(w / 720, h / 440) : Math.min(w / 400, h / 640)))
-    : 1;
-  document.documentElement.style.setProperty('--u', u.toFixed(3));
-  document.documentElement.style.setProperty('--cu', cu.toFixed(3));
-}
+const BASE_W = 1280, BASE_H = 720;
 
-function resizeCanvas(){
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  applyMobileScale();
+function autoResize(){
+  const wrapper = document.getElementById('game-wrapper');
+  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const scale = Math.min(vw / BASE_W, vh / BASE_H);
+  if(wrapper) wrapper.style.transform = `scale(${scale})`;
+  if(canvas.width !== BASE_W || canvas.height !== BASE_H){
+    canvas.width = BASE_W;
+    canvas.height = BASE_H;
+  }
   if(phase === 'select' && !window._userMovedCam) resetCamera();
 }
-window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
+window.autoResize = autoResize;
+function resizeCanvas(){ autoResize(); }
+
+function clientToCanvas(clientX, clientY){
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (clientX - rect.left) * (canvas.width / (rect.width || 1)),
+    y: (clientY - rect.top) * (canvas.height / (rect.height || 1))
+  };
+}
+
+function updateFullscreenBtn(){
+  const btn = document.getElementById('btnFullscreen');
+  if(!btn) return;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  btn.textContent = isFs ? '🗗 축소' : '⛶ 전체화면';
+}
+
+function toggleFullscreen(){
+  const docEl = document.documentElement;
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if(!isFs){
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+    if(req){
+      Promise.resolve(req.call(docEl)).then(() => {
+        if(screen.orientation && screen.orientation.lock){
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+        setTimeout(autoResize, 120);
+      }).catch(() => showToast('⚠️ 브라우저 설정에서 전체화면이 차단되었습니다.'));
+    } else {
+      showToast('📱 이 브라우저(iOS Safari 등)는 공유 ➔ 홈 화면에 추가 시 전체화면으로 실행됩니다.');
+    }
+  } else {
+    const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if(ex) Promise.resolve(ex.call(document)).then(() => setTimeout(autoResize, 120)).catch(() => {});
+  }
+}
+
+document.addEventListener('fullscreenchange', () => { updateFullscreenBtn(); setTimeout(autoResize, 120); });
+document.addEventListener('webkitfullscreenchange', () => { updateFullscreenBtn(); setTimeout(autoResize, 120); });
+window.addEventListener('orientationchange', () => setTimeout(autoResize, 150));
+if(window.visualViewport) window.visualViewport.addEventListener('resize', autoResize);
 
 function resetCamera(){
   cam.x = MW / 2; cam.y = MH / 2;
@@ -3856,21 +3891,24 @@ function updateArmyMovement(dt){
 
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
-  zoomAt(e.deltaY < 0 ? 1.18 : 0.85, e.clientX, e.clientY);
+  const pt = clientToCanvas(e.clientX, e.clientY);
+  zoomAt(e.deltaY < 0 ? 1.18 : 0.85, pt.x, pt.y);
 }, { passive:false });
 
 canvas.addEventListener('dragstart', e => e.preventDefault());
 canvas.addEventListener('mousedown', e => {
   if(e.button !== 0) return;
   e.preventDefault();
+  const pt = clientToCanvas(e.clientX, e.clientY);
   isDragging = true; dragMoved = false;
-  dragStartX = e.clientX; dragStartY = e.clientY;
+  dragStartX = pt.x; dragStartY = pt.y;
   camStartX = cam.x; camStartY = cam.y;
 });
 window.addEventListener('mousemove', e => {
   if(!isDragging) return;
   if((e.buttons & 1) === 0){ isDragging = false; canvas.style.cursor = 'grab'; return; }
-  const mx = e.clientX - dragStartX, my = e.clientY - dragStartY;
+  const pt = clientToCanvas(e.clientX, e.clientY);
+  const mx = pt.x - dragStartX, my = pt.y - dragStartY;
   if(!dragMoved && Math.hypot(mx, my) > 6){
     dragMoved = true;
     canvas.style.cursor = 'grabbing';
@@ -3887,7 +3925,8 @@ window.addEventListener('mouseup', e => {
   isDragging = false;
   canvas.style.cursor = 'grab';
   if(!dragMoved && e.target === canvas){
-    const hit = pickNationAt(e.clientX, e.clientY);
+    const pt = clientToCanvas(e.clientX, e.clientY);
+    const hit = pickNationAt(pt.x, pt.y);
     if(hit) onClickNation(hit.id);
   }
 });
@@ -3895,23 +3934,24 @@ window.addEventListener('blur', () => { isDragging = false; canvas.style.cursor 
 
 canvas.addEventListener('touchstart', e => {
   if(e.touches.length === 1){
+    const pt = clientToCanvas(e.touches[0].clientX, e.touches[0].clientY);
     isDragging = true; dragMoved = false;
-    dragStartX = e.touches[0].clientX; dragStartY = e.touches[0].clientY;
+    dragStartX = pt.x; dragStartY = pt.y;
     camStartX = cam.x; camStartY = cam.y;
   } else if(e.touches.length === 2){
     isDragging = false;
-    pinchDist = Math.hypot(
-      e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
-    );
+    const p0 = clientToCanvas(e.touches[0].clientX, e.touches[0].clientY);
+    const p1 = clientToCanvas(e.touches[1].clientX, e.touches[1].clientY);
+    pinchDist = Math.hypot(p0.x - p1.x, p0.y - p1.y);
   }
 }, { passive:true });
 
 canvas.addEventListener('touchmove', e => {
   e.preventDefault();
   if(e.touches.length === 1 && isDragging){
-    const mx = e.touches[0].clientX - dragStartX;
-    const my = e.touches[0].clientY - dragStartY;
+    const pt = clientToCanvas(e.touches[0].clientX, e.touches[0].clientY);
+    const mx = pt.x - dragStartX;
+    const my = pt.y - dragStartY;
     if(Math.hypot(mx, my) > 6) dragMoved = true;
     if(dragMoved){
       window._userMovedCam = true;
@@ -3920,14 +3960,11 @@ canvas.addEventListener('touchmove', e => {
       clampCam();
     }
   } else if(e.touches.length === 2){
-    const nd = Math.hypot(
-      e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
-    );
+    const p0 = clientToCanvas(e.touches[0].clientX, e.touches[0].clientY);
+    const p1 = clientToCanvas(e.touches[1].clientX, e.touches[1].clientY);
+    const nd = Math.hypot(p0.x - p1.x, p0.y - p1.y);
     if(pinchDist > 0){
-      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-      const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-      zoomAt(nd / pinchDist, cx, cy);
+      zoomAt(nd / pinchDist, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
     }
     pinchDist = nd;
   }
@@ -3936,7 +3973,8 @@ canvas.addEventListener('touchmove', e => {
 canvas.addEventListener('touchend', e => {
   if(e.touches.length === 0 && isDragging && !dragMoved){
     const t = e.changedTouches[0];
-    const hit = pickNationAt(t.clientX, t.clientY);
+    const pt = clientToCanvas(t.clientX, t.clientY);
+    const hit = pickNationAt(pt.x, pt.y);
     if(hit) onClickNation(hit.id);
   }
   if(e.touches.length < 2) pinchDist = 0;
@@ -6081,10 +6119,9 @@ canvas.addEventListener('pointerup', e => {
   if(_basePtrDown && Math.hypot(e.clientX - _basePtrDown.x, e.clientY - _basePtrDown.y) > 10) return;
   const me = nationById[playerId];
   if(!me || !me.alive) return;
-  const rect = canvas.getBoundingClientRect();
-  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
-  const gx = Math.floor((sx - canvas.width / 2) / cam.zoom + cam.x);
-  const gy = Math.floor((sy - canvas.height / 2) / cam.zoom + cam.y);
+  const pt = clientToCanvas(e.clientX, e.clientY);
+  const gx = Math.floor((pt.x - canvas.width / 2) / cam.zoom + cam.x);
+  const gy = Math.floor((pt.y - canvas.height / 2) / cam.zoom + cam.y);
   if(gx < 0 || gx >= MW || gy < 0 || gy >= MH) return;
 
   e.stopImmediatePropagation();
@@ -6486,11 +6523,10 @@ const treatyOverlayCtx = treatyOverlayCvs.getContext('2d');
 let treatyOverlayDirty = false;
 
 function screenToMapXY(clientX, clientY){
-  const rect = canvas.getBoundingClientRect();
-  const sx = clientX - rect.left, sy = clientY - rect.top;
+  const pt = clientToCanvas(clientX, clientY);
   return {
-    x: Math.max(0, Math.min(MW - 1, Math.floor((sx - canvas.width / 2) / cam.zoom + cam.x))),
-    y: Math.max(0, Math.min(MH - 1, Math.floor((sy - canvas.height / 2) / cam.zoom + cam.y)))
+    x: Math.max(0, Math.min(MW - 1, Math.floor((pt.x - canvas.width / 2) / cam.zoom + cam.x))),
+    y: Math.max(0, Math.min(MH - 1, Math.floor((pt.y - canvas.height / 2) / cam.zoom + cam.y)))
   };
 }
 
